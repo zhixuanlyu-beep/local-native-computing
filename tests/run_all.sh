@@ -84,3 +84,6 @@ python tests/m15_integrity.py
 python ic_m15_baseline.py --replay
 python tests/m16_integrity.py
 python -m ic_m16 --verify-report results/m16_end_to_end.json.gz
+python -m unittest tests.m17_attribution_integrity -v
+python -m unittest tests.m17_runner_integrity -v
+python -m unittest tests.m18_campaign_integrity tests.m18_runtime_integrity -v

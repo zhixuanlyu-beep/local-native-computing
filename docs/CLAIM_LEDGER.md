@@ -1089,3 +1089,27 @@ peaks. The measured case wall-time sums were 3,381.31 seconds for native and
 2,738.87 seconds for host. These sums reflect the recorded runs. The
 interaction and allocation results apply to the declared matrix and cost
 boundary. [Measurements and replay](M16_END_TO_END.md)
+
+## AH. M17 native cost attribution
+
+The frozen M15 matrix isolates costs for single-stage runs, runs with actual
+`SQ` handoff, and runs with cleanup after `BR`. Construction provenance and
+primitive pair attribution describe where work falls within the native
+graph. All 54 cases reproduced the full M15 pair streams, graphs, events,
+and resources. Mixed origins accounted for **18,109,491** of **34,635,123**
+interactions. The program-code and stage-activation pair accounted for
+**14,746,062** of those. [Methods and replay commands](M17_M18_NATIVE_COST.md) ·
+[Profile evidence](../results/m17_profile.json.gz)
+
+## AI. M18 local changes to native dataflow
+
+The direct assembly variant removes the first suspension codec. The prewired
+distribution variant supplies stage-local gates through one `!Gamma` fanout.
+Each variant keeps one external numeral, native result handoff, stage output,
+cleanup, the retained library, and completion at the declared boundaries.
+Both variants passed 54 matrix executions and 54 independent replays each.
+Direct assembly qualifies against M15 with **3,006 fewer interactions**,
+**6,012 fewer symbolic allocations**, and a peak of **123,580**. Prewired
+distribution reduced interactions by six and raised the worst peak to
+**130,042**, outside the resource criterion. [Methods and replay commands](M17_M18_NATIVE_COST.md) ·
+[Cost evidence](../results/m18_cost_experiments.json.gz)

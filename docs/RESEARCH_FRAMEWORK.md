@@ -174,10 +174,11 @@ archived component supply and explicit local interface lifts. Its evidence is
 scoped in [ledger W](CLAIM_LEDGER.md#w-result-controlled-complete-programs-e_result_controlled).
 [M15](M15_NATIVE_DATAFLOW.md) transfers the actual result numeral into the next
 prewired program and cleans up subsequent stages after `BR`. [M16](M16_END_TO_END.md)
-measures this path against host reconstruction. The same 54 cases provide a
-baseline for attributing native costs and measuring local changes. The remaining
-agenda includes broader representation adaptation, discovery, and reuse-cost
-evaluation across complete computations.
+measures this path against host reconstruction. The [M17–M18 campaign](M17_M18_NATIVE_COST.md)
+uses the same 54 cases to attribute primitive costs by construction lineage and
+measure the effects of direct first-stage assembly and prewired code distribution.
+The remaining agenda includes broader representation adaptation, discovery, and
+reuse-cost evaluation across complete computations.
 
 - Native adapters between the relevant unary, path, tag, and control protocols, with interface and resource certificates.
 - Broader composition/replacement results beyond the explicit hypotheses of [the M3 arguments](COMPOSITION_LEMMAS.md), including implementation-conformance proofs and stronger observational environments.

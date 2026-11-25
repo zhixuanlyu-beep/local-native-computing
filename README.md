@@ -20,7 +20,10 @@ claim to all 16,384 Boolean inputs and measures a `cycle4` extension pilot.
 [M14](docs/M14_CYCLE4.md) provides the full-domain `cycle4` proof workflow.
 [M15](docs/M15_NATIVE_DATAFLOW.md) verifies native numeric handoff and
 branch cleanup on 54 cases. [M16](docs/M16_END_TO_END.md) reports their
-end-to-end comparison with host reconstruction.
+end-to-end comparison with host reconstruction. The [M15 baseline pack](docs/M15_BASELINE.md)
+restores the original primitive trace from a clean checkout. The
+[M17–M18 campaign](docs/M17_M18_NATIVE_COST.md) profiles that trace and measures
+two native changes on the same matrix.
 
 The earlier route supplies the underlying obligations:
 
@@ -250,7 +253,7 @@ The earlier `ic_feedback_audit_bundle.zip` figures are obsolete. Its accounting 
 5. Keep physical-inventory, optimality, and arbitrary-context claims separate from symbolic allocation and measured concrete runs.
 6. Extend safe activation beyond its finite validated case list and representation bounds, and study structure reuse across continuous tasks without collapsing the E_code boundary into full-program semantics.
 7. Extend the delivered, evidence-scoped structure library beyond its frozen sources and finite schedules without turning no measured benefit into a universal failure result; reuse may have no net benefit under the current contract.
-8. Attribute the costs of M15’s native result-numeral transfer, measure local reductions in overhead, and extend representation adaptation and discovery under complete computation contracts.
+8. Extend the M17–M18 cost analysis to broader representations, discovery workflows, and complete computation contracts. The frozen matrix establishes the measured effects of direct first-stage assembly and prewired code distribution.
 
 ## Source
 

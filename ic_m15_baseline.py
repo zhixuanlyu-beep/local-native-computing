@@ -143,7 +143,11 @@ def _restore_for_existing_verifier(*, manifest_path: Path = MANIFEST):
     source, parts = verify_pack(manifest_path=manifest_path)
     canonical = RESULTS / source["path"]
     if canonical.exists():
-        raise ValueError("M15 flat trace already exists at the canonical path")
+        if (not canonical.is_file() or canonical.stat().st_size != source["size"]
+                or _sha256(canonical) != source["sha256"]):
+            raise ValueError("existing M15 flat trace differs from the accepted bytes")
+        yield canonical
+        return
     for part in parts:
         source_part = manifest_path.parent / part["path"]
         if source_part.resolve().parent != canonical.parent.resolve():
@@ -250,15 +254,19 @@ def restored_trace(*, manifest_path: Path = MANIFEST,
             raise ValueError("M15 restore destination already exists")
         target.parent.mkdir(parents=True, exist_ok=True)
         digest = hashlib.sha256()
-        with target.open("wb") as output:
-            for part in parts:
-                with (manifest_path.parent / part["path"]).open("rb") as stream:
-                    while block := stream.read(1024 * 1024):
-                        output.write(block)
-                        digest.update(block)
-        if target.stat().st_size != source["size"] or digest.hexdigest() != source["sha256"]:
+        output = target.open("xb")
+        try:
+            with output:
+                for part in parts:
+                    with (manifest_path.parent / part["path"]).open("rb") as stream:
+                        while block := stream.read(1024 * 1024):
+                            output.write(block)
+                            digest.update(block)
+            if target.stat().st_size != source["size"] or digest.hexdigest() != source["sha256"]:
+                raise ValueError("M15 restored trace differs from the original bytes")
+        except BaseException:
             target.unlink(missing_ok=True)
-            raise ValueError("M15 restored trace differs from the original bytes")
+            raise
         try:
             yield target
         finally:

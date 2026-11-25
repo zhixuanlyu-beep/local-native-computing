@@ -67,6 +67,18 @@ class BaselinePack(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "path"):
             baseline.verify_pack(manifest_path=self.manifest)
 
+    def test_replay_reuses_an_existing_flat_trace_only_if_it_matches(self):
+        self.pack()
+        with patch.object(baseline, "RESULTS", self.directory):
+            with baseline._restore_for_existing_verifier(manifest_path=self.manifest) as target:
+                self.assertEqual(target, self.trace)
+            self.assertEqual(self.trace.read_bytes(), self.original)
+            self.trace.write_bytes(self.original[:-1])
+            with self.assertRaisesRegex(ValueError, "existing M15 flat trace differs"):
+                with baseline._restore_for_existing_verifier(manifest_path=self.manifest):
+                    self.fail("altered trace was accepted")
+            self.assertEqual(self.trace.read_bytes(), self.original[:-1])
+
     def test_failed_publication_leaves_no_manifest(self):
         with patch.object(baseline, "_write_atomic", side_effect=OSError("publication")), \
              self.assertRaises(OSError):

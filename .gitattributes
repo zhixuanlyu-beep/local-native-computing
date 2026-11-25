@@ -24,6 +24,7 @@ ic_observation_contracts.py -text
 ic_program_suspension.py -text
 ic_result_controlled_execution.py -text
 ic_result_controlled_library.py -text
+ic_result_controlled_trace.py -text
 ic_program_code_bridge.py -text
 ic_structure_capsules.py -text
 ic_package_codec.py -text

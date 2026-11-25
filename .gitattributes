@@ -1,0 +1,34 @@
+* text=auto
+*.py text eol=lf
+*.sh text eol=lf
+*.md text eol=lf
+*.json text eol=lf
+*.txt text eol=lf
+*.c text eol=lf
+
+# These source snapshots are bound byte for byte by the accepted M15 and M16
+# reports. Keep their checked-out bytes identical to the evidence-producing
+# worktree across platforms.
+ic_native_result_reader.py -text
+ic_native_control_packets.py -text
+ic_coherent_feedback.py -text
+ic_coherent_output_decoder.py -text
+ic_fast_reducer.py -text
+ic_primitive_port_verifier.py -text
+ic_research_artifacts.py -text
+ic_safe_program_activation.py -text
+ic_schedule_audit.py -text
+source_feedback_audit.py -text
+source_ic_coherent_compiler.py -text
+ic_observation_contracts.py -text
+ic_program_suspension.py -text
+ic_result_controlled_execution.py -text
+ic_result_controlled_library.py -text
+ic_program_code_bridge.py -text
+ic_structure_capsules.py -text
+ic_package_codec.py -text
+ic_bounded_execution.py -text
+ic_bounded_synthesis.py -text
+ic_signed_branch_pruning.py -text
+ic_evidence_json.py -text
+lafont_ic_macro_builder.py -text

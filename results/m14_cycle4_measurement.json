@@ -1,0 +1,1163 @@
+{
+  "contract": "M14-measurement-v1",
+  "computed_wall_seconds": 73124.9102679,
+  "archive_sha256": "44314e26a0135f8982d2e6c62e1e70a202e804ebd54748e997d7367f9ac98448",
+  "archive_bytes": 1696916,
+  "summary": {
+    "status": "exact",
+    "best_known_worst_fifo_interactions": 266,
+    "winners": [
+      "Q154",
+      "Q155",
+      "Q156",
+      "Q157",
+      "Q158",
+      "Q159",
+      "Q160",
+      "Q161",
+      "Q178",
+      "Q179",
+      "Q180",
+      "Q181",
+      "Q182",
+      "Q183",
+      "Q184",
+      "Q185",
+      "Q186",
+      "Q187",
+      "Q188",
+      "Q189",
+      "Q190",
+      "Q191",
+      "Q192",
+      "Q193",
+      "Q250",
+      "Q251",
+      "Q252",
+      "Q253",
+      "Q254",
+      "Q255",
+      "Q256",
+      "Q257",
+      "Q282",
+      "Q283",
+      "Q284",
+      "Q285",
+      "Q286",
+      "Q287",
+      "Q288",
+      "Q289",
+      "Q338",
+      "Q339",
+      "Q340",
+      "Q341",
+      "Q342",
+      "Q343",
+      "Q344",
+      "Q345",
+      "Q346",
+      "Q347",
+      "Q348",
+      "Q349",
+      "Q350",
+      "Q351",
+      "Q352",
+      "Q353",
+      "Q378",
+      "Q379",
+      "Q380",
+      "Q381",
+      "Q382",
+      "Q383",
+      "Q384",
+      "Q385"
+    ],
+    "unresolved_candidates": []
+  },
+  "phase_totals": {
+    "build": {
+      "wall_seconds": 37580.228002599964,
+      "workers": 4,
+      "engine": "python",
+      "constructor": "template",
+      "completed_batches": 32768,
+      "complete_correct_inputs": 8388608,
+      "fifo_interactions": 2229023968,
+      "raw_candidates": 770,
+      "classes": 242,
+      "replayed_classes": 32
+    },
+    "verify": {
+      "wall_seconds": 35418.65928020005,
+      "workers": 4,
+      "engine": "python",
+      "constructor": "literal",
+      "completed_batches": 32768,
+      "complete_correct_inputs": 8388608,
+      "fifo_interactions": 2229023968,
+      "raw_candidates": 770,
+      "classes": 242,
+      "replayed_classes": 32
+    }
+  },
+  "calibration": {
+    "contract": "M14-v1",
+    "freeze_sha256": "e4605cb653a144940eaa0603469db541f2845f7da8d0951c5242003ab3584017",
+    "workers": 4,
+    "phases": [
+      {
+        "phase": "build",
+        "engine": "python",
+        "constructor": "template",
+        "wall_seconds": 47.166595099988626,
+        "projected_replay_seconds": 48298.59338238835,
+        "metrics": {
+          "class_wall_seconds": 175.6155856999976,
+          "compile_calls": 0,
+          "graph_constructions": 8192,
+          "execution_calls": 8192,
+          "complete_replays": 8192,
+          "fifo_steps": 2179072,
+          "prefix_replays": 0,
+          "prefix_steps": 0,
+          "incorrect_replays": 0,
+          "budget_cutoffs": 0,
+          "compile_seconds": 0.0,
+          "construction_seconds": 15.324453901237575,
+          "execution_seconds": 156.22259670007043,
+          "template_setups": 32,
+          "literal_layout_fallbacks": 0,
+          "template_setup_seconds": 3.5919755999639165,
+          "template_builds": 8192,
+          "template_build_seconds": 15.324453901237575
+        },
+        "witnesses": []
+      },
+      {
+        "phase": "verify",
+        "engine": "python",
+        "constructor": "literal",
+        "wall_seconds": 41.54515510000056,
+        "projected_replay_seconds": 42542.23882240057,
+        "metrics": {
+          "class_wall_seconds": 161.54567769984715,
+          "compile_calls": 0,
+          "graph_constructions": 8192,
+          "execution_calls": 8192,
+          "complete_replays": 8192,
+          "fifo_steps": 2179072,
+          "prefix_replays": 0,
+          "prefix_steps": 0,
+          "incorrect_replays": 0,
+          "budget_cutoffs": 0,
+          "compile_seconds": 0.0,
+          "construction_seconds": 36.307106897002086,
+          "execution_seconds": 124.51973340037512
+        },
+        "witnesses": []
+      }
+    ],
+    "projected_replay_seconds": 90840.83220478892,
+    "wall_budget_seconds": 172800
+  },
+  "segments": [
+    {
+      "contract": "M14-v1",
+      "phase": "build",
+      "freeze_sha256": "e4605cb653a144940eaa0603469db541f2845f7da8d0951c5242003ab3584017",
+      "engine": "python",
+      "constructor": "template",
+      "native_sha256": null,
+      "workers": 4,
+      "m11_wall_seconds": 109.59164040000178,
+      "m10_archive_present": true,
+      "python_version": "3.13.3",
+      "seed_classes": 32,
+      "planned_seed_inputs": 8388608,
+      "candidate_count": 770,
+      "status": "paused",
+      "wall_seconds": 28713.77759859999,
+      "catalog": {
+        "compile_calls": 770,
+        "compile_seconds": 0.35233299958053976,
+        "class_count": 242,
+        "host_seconds": 0.3684975999931339
+      },
+      "metrics": {
+        "class_scans": 32,
+        "completed_class_scans": 20,
+        "witnesses": {},
+        "new_batches": 24061,
+        "resumed_batches": 0,
+        "new_inputs": 6159616,
+        "resumed_inputs": 0,
+        "compile_calls": 0,
+        "graph_constructions": 6159616,
+        "execution_calls": 6159616,
+        "complete_replays": 6159616,
+        "fifo_steps": 1636775267,
+        "prefix_replays": 0,
+        "prefix_steps": 0,
+        "incorrect_replays": 0,
+        "budget_cutoffs": 0,
+        "compile_seconds": 0.0,
+        "construction_seconds": 9730.789621146338,
+        "execution_seconds": 103632.5075720037,
+        "template_setups": 24,
+        "literal_layout_fallbacks": 0,
+        "template_setup_seconds": 2.257847800035961,
+        "template_builds": 6159616,
+        "template_build_seconds": 9730.789621146338,
+        "batch_wall_seconds": 113690.9084570012
+      },
+      "coverage_by_bound": {
+        "266": {
+          "Q338": {
+            "visited_inputs": 262144,
+            "complete_correct_inputs": 262144,
+            "completed_scan": true
+          },
+          "Q180": {
+            "visited_inputs": 262144,
+            "complete_correct_inputs": 262144,
+            "completed_scan": true
+          },
+          "Q178": {
+            "visited_inputs": 262144,
+            "complete_correct_inputs": 262144,
+            "completed_scan": true
+          },
+          "Q340": {
+            "visited_inputs": 262144,
+            "complete_correct_inputs": 262144,
+            "completed_scan": true
+          },
+          "Q342": {
+            "visited_inputs": 262144,
+            "complete_correct_inputs": 262144,
+            "completed_scan": true
+          },
+          "Q184": {
+            "visited_inputs": 262144,
+            "complete_correct_inputs": 262144,
+            "completed_scan": true
+          },
+          "Q182": {
+            "visited_inputs": 262144,
+            "complete_correct_inputs": 262144,
+            "completed_scan": true
+          },
+          "Q344": {
+            "visited_inputs": 262144,
+            "complete_correct_inputs": 262144,
+            "completed_scan": true
+          },
+          "Q154": {
+            "visited_inputs": 262144,
+            "complete_correct_inputs": 262144,
+            "completed_scan": true
+          },
+          "Q250": {
+            "visited_inputs": 262144,
+            "complete_correct_inputs": 262144,
+            "completed_scan": true
+          },
+          "Q186": {
+            "visited_inputs": 262144,
+            "complete_correct_inputs": 262144,
+            "completed_scan": true
+          },
+          "Q282": {
+            "visited_inputs": 262144,
+            "complete_correct_inputs": 262144,
+            "completed_scan": true
+          },
+          "Q346": {
+            "visited_inputs": 262144,
+            "complete_correct_inputs": 262144,
+            "completed_scan": true
+          },
+          "Q378": {
+            "visited_inputs": 262144,
+            "complete_correct_inputs": 262144,
+            "completed_scan": true
+          },
+          "Q156": {
+            "visited_inputs": 262144,
+            "complete_correct_inputs": 262144,
+            "completed_scan": true
+          },
+          "Q188": {
+            "visited_inputs": 262144,
+            "complete_correct_inputs": 262144,
+            "completed_scan": true
+          },
+          "Q252": {
+            "visited_inputs": 262144,
+            "complete_correct_inputs": 262144,
+            "completed_scan": true
+          },
+          "Q284": {
+            "visited_inputs": 262144,
+            "complete_correct_inputs": 262144,
+            "completed_scan": true
+          },
+          "Q348": {
+            "visited_inputs": 262144,
+            "complete_correct_inputs": 262144,
+            "completed_scan": true
+          },
+          "Q380": {
+            "visited_inputs": 262144,
+            "complete_correct_inputs": 262144,
+            "completed_scan": true
+          },
+          "Q190": {
+            "visited_inputs": 229888,
+            "complete_correct_inputs": 229888,
+            "completed_scan": false
+          },
+          "Q350": {
+            "visited_inputs": 0,
+            "complete_correct_inputs": 0,
+            "completed_scan": false
+          },
+          "Q382": {
+            "visited_inputs": 0,
+            "complete_correct_inputs": 0,
+            "completed_scan": false
+          },
+          "Q160": {
+            "visited_inputs": 0,
+            "complete_correct_inputs": 0,
+            "completed_scan": false
+          },
+          "Q192": {
+            "visited_inputs": 0,
+            "complete_correct_inputs": 0,
+            "completed_scan": false
+          },
+          "Q256": {
+            "visited_inputs": 0,
+            "complete_correct_inputs": 0,
+            "completed_scan": false
+          },
+          "Q288": {
+            "visited_inputs": 0,
+            "complete_correct_inputs": 0,
+            "completed_scan": false
+          },
+          "Q352": {
+            "visited_inputs": 0,
+            "complete_correct_inputs": 0,
+            "completed_scan": false
+          },
+          "Q384": {
+            "visited_inputs": 0,
+            "complete_correct_inputs": 0,
+            "completed_scan": false
+          },
+          "Q158": {
+            "visited_inputs": 231936,
+            "complete_correct_inputs": 231936,
+            "completed_scan": false
+          },
+          "Q286": {
+            "visited_inputs": 227072,
+            "complete_correct_inputs": 227072,
+            "completed_scan": false
+          },
+          "Q254": {
+            "visited_inputs": 227840,
+            "complete_correct_inputs": 227840,
+            "completed_scan": false
+          }
+        }
+      },
+      "remaining_seed_inputs": 2228992
+    },
+    {
+      "contract": "M14-v1",
+      "phase": "build",
+      "freeze_sha256": "e4605cb653a144940eaa0603469db541f2845f7da8d0951c5242003ab3584017",
+      "engine": "python",
+      "constructor": "template",
+      "native_sha256": null,
+      "workers": 4,
+      "m11_wall_seconds": 104.34226560001844,
+      "m10_archive_present": true,
+      "python_version": "3.13.3",
+      "seed_classes": 32,
+      "planned_seed_inputs": 8388608,
+      "candidate_count": 770,
+      "status": "built",
+      "summary": {
+        "status": "exact",
+        "best_known_worst_fifo_interactions": 266,
+        "winners": [
+          "Q154",
+          "Q155",
+          "Q156",
+          "Q157",
+          "Q158",
+          "Q159",
+          "Q160",
+          "Q161",
+          "Q178",
+          "Q179",
+          "Q180",
+          "Q181",
+          "Q182",
+          "Q183",
+          "Q184",
+          "Q185",
+          "Q186",
+          "Q187",
+          "Q188",
+          "Q189",
+          "Q190",
+          "Q191",
+          "Q192",
+          "Q193",
+          "Q250",
+          "Q251",
+          "Q252",
+          "Q253",
+          "Q254",
+          "Q255",
+          "Q256",
+          "Q257",
+          "Q282",
+          "Q283",
+          "Q284",
+          "Q285",
+          "Q286",
+          "Q287",
+          "Q288",
+          "Q289",
+          "Q338",
+          "Q339",
+          "Q340",
+          "Q341",
+          "Q342",
+          "Q343",
+          "Q344",
+          "Q345",
+          "Q346",
+          "Q347",
+          "Q348",
+          "Q349",
+          "Q350",
+          "Q351",
+          "Q352",
+          "Q353",
+          "Q378",
+          "Q379",
+          "Q380",
+          "Q381",
+          "Q382",
+          "Q383",
+          "Q384",
+          "Q385"
+        ],
+        "unresolved_candidates": []
+      },
+      "archive_bytes": 1696916,
+      "proof_sha256": "c56db6334678515b71db263901bb998ddb4cdcd4049a21155a4b78a27e2a7c58",
+      "replayed_classes": 32,
+      "wall_seconds": 8866.450403999974,
+      "catalog": {
+        "compile_calls": 770,
+        "compile_seconds": 0.36562700010836124,
+        "class_count": 242,
+        "host_seconds": 0.3809987000131514
+      },
+      "metrics": {
+        "class_scans": 32,
+        "completed_class_scans": 32,
+        "witnesses": {},
+        "new_batches": 8707,
+        "resumed_batches": 24061,
+        "new_inputs": 2228992,
+        "resumed_inputs": 6159616,
+        "compile_calls": 0,
+        "graph_constructions": 8388608,
+        "execution_calls": 8388608,
+        "complete_replays": 8388608,
+        "fifo_steps": 2229023968,
+        "prefix_replays": 0,
+        "prefix_steps": 0,
+        "incorrect_replays": 0,
+        "budget_cutoffs": 0,
+        "compile_seconds": 0.0,
+        "construction_seconds": 12705.449177519273,
+        "execution_seconds": 135258.3345047831,
+        "template_setups": 36,
+        "literal_layout_fallbacks": 0,
+        "template_setup_seconds": 3.2795448999968357,
+        "template_builds": 8388608,
+        "template_build_seconds": 12705.449177519273,
+        "batch_wall_seconds": 148396.3657637017
+      },
+      "coverage_by_bound": {
+        "266": {
+          "Q178": {
+            "visited_inputs": 262144,
+            "complete_correct_inputs": 262144,
+            "completed_scan": true
+          },
+          "Q180": {
+            "visited_inputs": 262144,
+            "complete_correct_inputs": 262144,
+            "completed_scan": true
+          },
+          "Q338": {
+            "visited_inputs": 262144,
+            "complete_correct_inputs": 262144,
+            "completed_scan": true
+          },
+          "Q340": {
+            "visited_inputs": 262144,
+            "complete_correct_inputs": 262144,
+            "completed_scan": true
+          },
+          "Q182": {
+            "visited_inputs": 262144,
+            "complete_correct_inputs": 262144,
+            "completed_scan": true
+          },
+          "Q184": {
+            "visited_inputs": 262144,
+            "complete_correct_inputs": 262144,
+            "completed_scan": true
+          },
+          "Q342": {
+            "visited_inputs": 262144,
+            "complete_correct_inputs": 262144,
+            "completed_scan": true
+          },
+          "Q154": {
+            "visited_inputs": 262144,
+            "complete_correct_inputs": 262144,
+            "completed_scan": true
+          },
+          "Q344": {
+            "visited_inputs": 262144,
+            "complete_correct_inputs": 262144,
+            "completed_scan": true
+          },
+          "Q186": {
+            "visited_inputs": 262144,
+            "complete_correct_inputs": 262144,
+            "completed_scan": true
+          },
+          "Q250": {
+            "visited_inputs": 262144,
+            "complete_correct_inputs": 262144,
+            "completed_scan": true
+          },
+          "Q282": {
+            "visited_inputs": 262144,
+            "complete_correct_inputs": 262144,
+            "completed_scan": true
+          },
+          "Q346": {
+            "visited_inputs": 262144,
+            "complete_correct_inputs": 262144,
+            "completed_scan": true
+          },
+          "Q378": {
+            "visited_inputs": 262144,
+            "complete_correct_inputs": 262144,
+            "completed_scan": true
+          },
+          "Q156": {
+            "visited_inputs": 262144,
+            "complete_correct_inputs": 262144,
+            "completed_scan": true
+          },
+          "Q188": {
+            "visited_inputs": 262144,
+            "complete_correct_inputs": 262144,
+            "completed_scan": true
+          },
+          "Q252": {
+            "visited_inputs": 262144,
+            "complete_correct_inputs": 262144,
+            "completed_scan": true
+          },
+          "Q284": {
+            "visited_inputs": 262144,
+            "complete_correct_inputs": 262144,
+            "completed_scan": true
+          },
+          "Q348": {
+            "visited_inputs": 262144,
+            "complete_correct_inputs": 262144,
+            "completed_scan": true
+          },
+          "Q380": {
+            "visited_inputs": 262144,
+            "complete_correct_inputs": 262144,
+            "completed_scan": true
+          },
+          "Q158": {
+            "visited_inputs": 262144,
+            "complete_correct_inputs": 262144,
+            "completed_scan": true
+          },
+          "Q190": {
+            "visited_inputs": 262144,
+            "complete_correct_inputs": 262144,
+            "completed_scan": true
+          },
+          "Q254": {
+            "visited_inputs": 262144,
+            "complete_correct_inputs": 262144,
+            "completed_scan": true
+          },
+          "Q286": {
+            "visited_inputs": 262144,
+            "complete_correct_inputs": 262144,
+            "completed_scan": true
+          },
+          "Q382": {
+            "visited_inputs": 262144,
+            "complete_correct_inputs": 262144,
+            "completed_scan": true
+          },
+          "Q350": {
+            "visited_inputs": 262144,
+            "complete_correct_inputs": 262144,
+            "completed_scan": true
+          },
+          "Q160": {
+            "visited_inputs": 262144,
+            "complete_correct_inputs": 262144,
+            "completed_scan": true
+          },
+          "Q192": {
+            "visited_inputs": 262144,
+            "complete_correct_inputs": 262144,
+            "completed_scan": true
+          },
+          "Q256": {
+            "visited_inputs": 262144,
+            "complete_correct_inputs": 262144,
+            "completed_scan": true
+          },
+          "Q288": {
+            "visited_inputs": 262144,
+            "complete_correct_inputs": 262144,
+            "completed_scan": true
+          },
+          "Q352": {
+            "visited_inputs": 262144,
+            "complete_correct_inputs": 262144,
+            "completed_scan": true
+          },
+          "Q384": {
+            "visited_inputs": 262144,
+            "complete_correct_inputs": 262144,
+            "completed_scan": true
+          }
+        }
+      },
+      "remaining_seed_inputs": 0
+    },
+    {
+      "contract": "M14-v1",
+      "phase": "verify",
+      "freeze_sha256": "e4605cb653a144940eaa0603469db541f2845f7da8d0951c5242003ab3584017",
+      "engine": "python",
+      "constructor": "literal",
+      "native_sha256": null,
+      "workers": 4,
+      "m11_wall_seconds": 90.97186240000883,
+      "m10_archive_present": false,
+      "python_version": "3.13.3",
+      "seed_classes": 32,
+      "planned_seed_inputs": 8388608,
+      "candidate_count": 770,
+      "status": "paused",
+      "wall_seconds": 28713.571057500027,
+      "catalog": {
+        "compile_calls": 770,
+        "compile_seconds": 0.2543737997475546,
+        "class_count": 242,
+        "host_seconds": 0.26442570000654086
+      },
+      "metrics": {
+        "class_scans": 32,
+        "completed_class_scans": 24,
+        "witnesses": {},
+        "new_batches": 26346,
+        "resumed_batches": 0,
+        "new_inputs": 6744576,
+        "resumed_inputs": 0,
+        "compile_calls": 0,
+        "graph_constructions": 6744576,
+        "execution_calls": 6744576,
+        "complete_replays": 6744576,
+        "fifo_steps": 1792239981,
+        "prefix_replays": 0,
+        "prefix_steps": 0,
+        "incorrect_replays": 0,
+        "budget_cutoffs": 0,
+        "compile_seconds": 0.0,
+        "construction_seconds": 25441.428325600136,
+        "execution_seconds": 88189.48507719091,
+        "batch_wall_seconds": 114152.7639235022
+      },
+      "coverage_by_bound": {
+        "266": {
+          "Q154": {
+            "visited_inputs": 262144,
+            "complete_correct_inputs": 262144,
+            "completed_scan": true
+          },
+          "Q160": {
+            "visited_inputs": 262144,
+            "complete_correct_inputs": 262144,
+            "completed_scan": true
+          },
+          "Q156": {
+            "visited_inputs": 262144,
+            "complete_correct_inputs": 262144,
+            "completed_scan": true
+          },
+          "Q158": {
+            "visited_inputs": 262144,
+            "complete_correct_inputs": 262144,
+            "completed_scan": true
+          },
+          "Q178": {
+            "visited_inputs": 262144,
+            "complete_correct_inputs": 262144,
+            "completed_scan": true
+          },
+          "Q180": {
+            "visited_inputs": 262144,
+            "complete_correct_inputs": 262144,
+            "completed_scan": true
+          },
+          "Q184": {
+            "visited_inputs": 262144,
+            "complete_correct_inputs": 262144,
+            "completed_scan": true
+          },
+          "Q182": {
+            "visited_inputs": 262144,
+            "complete_correct_inputs": 262144,
+            "completed_scan": true
+          },
+          "Q186": {
+            "visited_inputs": 262144,
+            "complete_correct_inputs": 262144,
+            "completed_scan": true
+          },
+          "Q188": {
+            "visited_inputs": 262144,
+            "complete_correct_inputs": 262144,
+            "completed_scan": true
+          },
+          "Q190": {
+            "visited_inputs": 262144,
+            "complete_correct_inputs": 262144,
+            "completed_scan": true
+          },
+          "Q192": {
+            "visited_inputs": 262144,
+            "complete_correct_inputs": 262144,
+            "completed_scan": true
+          },
+          "Q250": {
+            "visited_inputs": 262144,
+            "complete_correct_inputs": 262144,
+            "completed_scan": true
+          },
+          "Q252": {
+            "visited_inputs": 262144,
+            "complete_correct_inputs": 262144,
+            "completed_scan": true
+          },
+          "Q256": {
+            "visited_inputs": 262144,
+            "complete_correct_inputs": 262144,
+            "completed_scan": true
+          },
+          "Q254": {
+            "visited_inputs": 262144,
+            "complete_correct_inputs": 262144,
+            "completed_scan": true
+          },
+          "Q282": {
+            "visited_inputs": 262144,
+            "complete_correct_inputs": 262144,
+            "completed_scan": true
+          },
+          "Q284": {
+            "visited_inputs": 262144,
+            "complete_correct_inputs": 262144,
+            "completed_scan": true
+          },
+          "Q288": {
+            "visited_inputs": 262144,
+            "complete_correct_inputs": 262144,
+            "completed_scan": true
+          },
+          "Q286": {
+            "visited_inputs": 262144,
+            "complete_correct_inputs": 262144,
+            "completed_scan": true
+          },
+          "Q338": {
+            "visited_inputs": 262144,
+            "complete_correct_inputs": 262144,
+            "completed_scan": true
+          },
+          "Q340": {
+            "visited_inputs": 262144,
+            "complete_correct_inputs": 262144,
+            "completed_scan": true
+          },
+          "Q342": {
+            "visited_inputs": 262144,
+            "complete_correct_inputs": 262144,
+            "completed_scan": true
+          },
+          "Q344": {
+            "visited_inputs": 262144,
+            "complete_correct_inputs": 262144,
+            "completed_scan": true
+          },
+          "Q348": {
+            "visited_inputs": 114688,
+            "complete_correct_inputs": 114688,
+            "completed_scan": false
+          },
+          "Q378": {
+            "visited_inputs": 0,
+            "complete_correct_inputs": 0,
+            "completed_scan": false
+          },
+          "Q380": {
+            "visited_inputs": 0,
+            "complete_correct_inputs": 0,
+            "completed_scan": false
+          },
+          "Q382": {
+            "visited_inputs": 0,
+            "complete_correct_inputs": 0,
+            "completed_scan": false
+          },
+          "Q384": {
+            "visited_inputs": 0,
+            "complete_correct_inputs": 0,
+            "completed_scan": false
+          },
+          "Q350": {
+            "visited_inputs": 111616,
+            "complete_correct_inputs": 111616,
+            "completed_scan": false
+          },
+          "Q346": {
+            "visited_inputs": 115712,
+            "complete_correct_inputs": 115712,
+            "completed_scan": false
+          },
+          "Q352": {
+            "visited_inputs": 111104,
+            "complete_correct_inputs": 111104,
+            "completed_scan": false
+          }
+        }
+      },
+      "remaining_seed_inputs": 1644032
+    },
+    {
+      "contract": "M14-v1",
+      "phase": "verify",
+      "freeze_sha256": "e4605cb653a144940eaa0603469db541f2845f7da8d0951c5242003ab3584017",
+      "engine": "python",
+      "constructor": "literal",
+      "native_sha256": null,
+      "workers": 4,
+      "m11_wall_seconds": 85.36523070000112,
+      "m10_archive_present": false,
+      "python_version": "3.13.3",
+      "seed_classes": 32,
+      "planned_seed_inputs": 8388608,
+      "candidate_count": 770,
+      "status": "verified",
+      "summary": {
+        "status": "exact",
+        "best_known_worst_fifo_interactions": 266,
+        "winners": [
+          "Q154",
+          "Q155",
+          "Q156",
+          "Q157",
+          "Q158",
+          "Q159",
+          "Q160",
+          "Q161",
+          "Q178",
+          "Q179",
+          "Q180",
+          "Q181",
+          "Q182",
+          "Q183",
+          "Q184",
+          "Q185",
+          "Q186",
+          "Q187",
+          "Q188",
+          "Q189",
+          "Q190",
+          "Q191",
+          "Q192",
+          "Q193",
+          "Q250",
+          "Q251",
+          "Q252",
+          "Q253",
+          "Q254",
+          "Q255",
+          "Q256",
+          "Q257",
+          "Q282",
+          "Q283",
+          "Q284",
+          "Q285",
+          "Q286",
+          "Q287",
+          "Q288",
+          "Q289",
+          "Q338",
+          "Q339",
+          "Q340",
+          "Q341",
+          "Q342",
+          "Q343",
+          "Q344",
+          "Q345",
+          "Q346",
+          "Q347",
+          "Q348",
+          "Q349",
+          "Q350",
+          "Q351",
+          "Q352",
+          "Q353",
+          "Q378",
+          "Q379",
+          "Q380",
+          "Q381",
+          "Q382",
+          "Q383",
+          "Q384",
+          "Q385"
+        ],
+        "unresolved_candidates": []
+      },
+      "archive_bytes": 1696916,
+      "proof_sha256": "c56db6334678515b71db263901bb998ddb4cdcd4049a21155a4b78a27e2a7c58",
+      "replayed_classes": 32,
+      "wall_seconds": 6705.088222700026,
+      "catalog": {
+        "compile_calls": 770,
+        "compile_seconds": 0.24567740020575002,
+        "class_count": 242,
+        "host_seconds": 0.2552618000190705
+      },
+      "metrics": {
+        "class_scans": 32,
+        "completed_class_scans": 32,
+        "witnesses": {},
+        "new_batches": 6422,
+        "resumed_batches": 26346,
+        "new_inputs": 1644032,
+        "resumed_inputs": 6744576,
+        "compile_calls": 0,
+        "graph_constructions": 8388608,
+        "execution_calls": 8388608,
+        "complete_replays": 8388608,
+        "fifo_steps": 2229023968,
+        "prefix_replays": 0,
+        "prefix_steps": 0,
+        "incorrect_replays": 0,
+        "budget_cutoffs": 0,
+        "compile_seconds": 0.0,
+        "construction_seconds": 31270.20707808048,
+        "execution_seconds": 108492.43245189634,
+        "batch_wall_seconds": 140396.17607830392
+      },
+      "coverage_by_bound": {
+        "266": {
+          "Q154": {
+            "visited_inputs": 262144,
+            "complete_correct_inputs": 262144,
+            "completed_scan": true
+          },
+          "Q158": {
+            "visited_inputs": 262144,
+            "complete_correct_inputs": 262144,
+            "completed_scan": true
+          },
+          "Q156": {
+            "visited_inputs": 262144,
+            "complete_correct_inputs": 262144,
+            "completed_scan": true
+          },
+          "Q160": {
+            "visited_inputs": 262144,
+            "complete_correct_inputs": 262144,
+            "completed_scan": true
+          },
+          "Q178": {
+            "visited_inputs": 262144,
+            "complete_correct_inputs": 262144,
+            "completed_scan": true
+          },
+          "Q180": {
+            "visited_inputs": 262144,
+            "complete_correct_inputs": 262144,
+            "completed_scan": true
+          },
+          "Q182": {
+            "visited_inputs": 262144,
+            "complete_correct_inputs": 262144,
+            "completed_scan": true
+          },
+          "Q184": {
+            "visited_inputs": 262144,
+            "complete_correct_inputs": 262144,
+            "completed_scan": true
+          },
+          "Q186": {
+            "visited_inputs": 262144,
+            "complete_correct_inputs": 262144,
+            "completed_scan": true
+          },
+          "Q188": {
+            "visited_inputs": 262144,
+            "complete_correct_inputs": 262144,
+            "completed_scan": true
+          },
+          "Q190": {
+            "visited_inputs": 262144,
+            "complete_correct_inputs": 262144,
+            "completed_scan": true
+          },
+          "Q192": {
+            "visited_inputs": 262144,
+            "complete_correct_inputs": 262144,
+            "completed_scan": true
+          },
+          "Q250": {
+            "visited_inputs": 262144,
+            "complete_correct_inputs": 262144,
+            "completed_scan": true
+          },
+          "Q252": {
+            "visited_inputs": 262144,
+            "complete_correct_inputs": 262144,
+            "completed_scan": true
+          },
+          "Q254": {
+            "visited_inputs": 262144,
+            "complete_correct_inputs": 262144,
+            "completed_scan": true
+          },
+          "Q256": {
+            "visited_inputs": 262144,
+            "complete_correct_inputs": 262144,
+            "completed_scan": true
+          },
+          "Q282": {
+            "visited_inputs": 262144,
+            "complete_correct_inputs": 262144,
+            "completed_scan": true
+          },
+          "Q284": {
+            "visited_inputs": 262144,
+            "complete_correct_inputs": 262144,
+            "completed_scan": true
+          },
+          "Q286": {
+            "visited_inputs": 262144,
+            "complete_correct_inputs": 262144,
+            "completed_scan": true
+          },
+          "Q288": {
+            "visited_inputs": 262144,
+            "complete_correct_inputs": 262144,
+            "completed_scan": true
+          },
+          "Q338": {
+            "visited_inputs": 262144,
+            "complete_correct_inputs": 262144,
+            "completed_scan": true
+          },
+          "Q340": {
+            "visited_inputs": 262144,
+            "complete_correct_inputs": 262144,
+            "completed_scan": true
+          },
+          "Q342": {
+            "visited_inputs": 262144,
+            "complete_correct_inputs": 262144,
+            "completed_scan": true
+          },
+          "Q344": {
+            "visited_inputs": 262144,
+            "complete_correct_inputs": 262144,
+            "completed_scan": true
+          },
+          "Q346": {
+            "visited_inputs": 262144,
+            "complete_correct_inputs": 262144,
+            "completed_scan": true
+          },
+          "Q348": {
+            "visited_inputs": 262144,
+            "complete_correct_inputs": 262144,
+            "completed_scan": true
+          },
+          "Q350": {
+            "visited_inputs": 262144,
+            "complete_correct_inputs": 262144,
+            "completed_scan": true
+          },
+          "Q352": {
+            "visited_inputs": 262144,
+            "complete_correct_inputs": 262144,
+            "completed_scan": true
+          },
+          "Q378": {
+            "visited_inputs": 262144,
+            "complete_correct_inputs": 262144,
+            "completed_scan": true
+          },
+          "Q380": {
+            "visited_inputs": 262144,
+            "complete_correct_inputs": 262144,
+            "completed_scan": true
+          },
+          "Q382": {
+            "visited_inputs": 262144,
+            "complete_correct_inputs": 262144,
+            "completed_scan": true
+          },
+          "Q384": {
+            "visited_inputs": 262144,
+            "complete_correct_inputs": 262144,
+            "completed_scan": true
+          }
+        }
+      },
+      "remaining_seed_inputs": 0
+    }
+  ]
+}

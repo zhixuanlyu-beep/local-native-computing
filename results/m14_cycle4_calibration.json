@@ -1,0 +1,67 @@
+{
+  "contract": "M14-v1",
+  "freeze_sha256": "e4605cb653a144940eaa0603469db541f2845f7da8d0951c5242003ab3584017",
+  "workers": 4,
+  "phases": [
+    {
+      "phase": "build",
+      "engine": "python",
+      "constructor": "template",
+      "wall_seconds": 47.166595099988626,
+      "projected_replay_seconds": 48298.59338238835,
+      "metrics": {
+        "class_wall_seconds": 175.6155856999976,
+        "compile_calls": 0,
+        "graph_constructions": 8192,
+        "execution_calls": 8192,
+        "complete_replays": 8192,
+        "fifo_steps": 2179072,
+        "prefix_replays": 0,
+        "prefix_steps": 0,
+        "incorrect_replays": 0,
+        "budget_cutoffs": 0,
+        "compile_seconds": 0.0,
+        "construction_seconds": 15.324453901237575,
+        "execution_seconds": 156.22259670007043,
+        "template_setups": 32,
+        "literal_layout_fallbacks": 0,
+        "template_setup_seconds": 3.5919755999639165,
+        "template_builds": 8192,
+        "template_build_seconds": 15.324453901237575
+      },
+      "witnesses": []
+    },
+    {
+      "phase": "verify",
+      "engine": "python",
+      "constructor": "literal",
+      "wall_seconds": 41.54515510000056,
+      "projected_replay_seconds": 42542.23882240057,
+      "metrics": {
+        "class_wall_seconds": 161.54567769984715,
+        "compile_calls": 0,
+        "graph_constructions": 8192,
+        "execution_calls": 8192,
+        "complete_replays": 8192,
+        "fifo_steps": 2179072,
+        "prefix_replays": 0,
+        "prefix_steps": 0,
+        "incorrect_replays": 0,
+        "budget_cutoffs": 0,
+        "compile_seconds": 0.0,
+        "construction_seconds": 36.307106897002086,
+        "execution_seconds": 124.51973340037512
+      },
+      "witnesses": []
+    }
+  ],
+  "projected_replay_seconds": 90840.83220478892,
+  "wall_budget_seconds": 172800,
+  "template_admission": {
+    "archive": "results/m13_construction_template.json.gz",
+    "archive_sha256": "5f56da0ded6575c6050223ba5198a54919a4a42bf633c88b436e22cd4ebe9649",
+    "checked_cases": 131072,
+    "engine": "python",
+    "workers": 4
+  }
+}

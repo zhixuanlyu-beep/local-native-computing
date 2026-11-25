@@ -2,3 +2,12 @@ __pycache__/
 *.py[cod]
 .venv/
 .pytest_cache/
+.m12_full_domain.json.gz.work/
+.m14_cycle4_proof.json.gz.work/
+results/m15_native_checkpoint/
+results/m15_native_dataflow.ictrace/
+results/m15_native_dataflow.ictrace.gz
+results/m17_profile_checkpoint/
+results/m18_checkpoint/
+results/m16_host_checkpoint/
+results/m16_native_checkpoint/

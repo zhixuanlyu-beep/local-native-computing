@@ -1,0 +1,37 @@
+﻿M16 final current-source verification
+Date: 2026-11-25 (Asia/Shanghai)
+
+FINAL SOURCE BINDINGS
+host   34ec4a57ea5a53e8f20f19899e9bf4e3a1830dcd5529a70e28f7e3d6d527668c
+native 47ac8f1c132d1d8285a4e510eaa637e5f2bfda41bc55042c0648ddb1401793f2
+ic_m16.py file SHA-256 c61bbbe3d1278ba637edcf3e5f1c8f89c191e51e61b194e692913f8662bef2a1
+
+FINAL ARTIFACTS
+results/m16_end_to_end.json.gz  14284067 bytes  c06b43e2bde4ee6190696ed0e5ed6b4da60180ee8d95530c2fb495b9779e549c
+results/m16_replay_trace.json.gz  447055 bytes  bf3e0963fb9a56eac7c3b59be25d609f85bc8829cc04d9f8810f181628afa872
+results/m16_host.json.gz  321723 bytes  bf2c0b4125315aa79793203c1c31b388455e0671cbb890c0b38076c0e4b73ae9
+results/m16_native.json.gz  13964920 bytes  4b6d0236f5446ecafba5e5d4c8e9ddf3cde63e481c55dce854aeee38663de7fa
+
+FRESH FOUR-WORKER MATRICES
+Both matrices were run from empty current-source checkpoints. They overlapped.
+native start 2026-11-25T12:24:37.5758969+08:00
+native finish 2026-11-25T12:40:57.4334244+08:00
+native elapsed 979.8575275 s
+native result {"cases": 54, "new": 54, "resumed": 0, "status": "passed"}
+
+host start 2026-11-25T12:26:22.1017232+08:00
+host finish 2026-11-25T12:38:36.2097141+08:00
+host elapsed 734.1079909 s
+host result {"cases": 54, "new": 54, "passed": 54, "resumed": 0, "stale_source_revalidated": 0, "status": "passed"}
+
+REPLAY AND ACCEPTANCE
+Both fresh 54/54 matrices matched the prior deterministic replay evidence.
+The current canonical report and trace passed:
+python -m ic_m16 --verify-report results/m16_end_to_end.json.gz
+PASS: M16 report bindings and acceptance
+
+TESTS
+python -m unittest tests.m16_integrity -v
+Ran 28 tests in 355.393s
+OK
+All 28 tests passed.

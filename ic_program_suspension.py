@@ -33,6 +33,18 @@ class Suspension:
     code: GraphSpec
 
 
+@dataclass(frozen=True)
+class InputSuspension:
+    """A dormant feedback program whose source INIT input stays external."""
+
+    source_cells: int
+    width: int
+    package: GraphSpec
+    code: GraphSpec
+    init_port: int = 0
+    output_port: int = 1
+
+
 def append_spec(spec, net, bindings):
     """Append exact GraphSpec syntax while the enclosing builder has holes.
 
@@ -100,6 +112,71 @@ def _wire_source_edges(net, cells, adjacency, init_name):
     return cutA, cutB, output
 
 
+def _wire_input_source_edges(net, cells, adjacency, init_name):
+    """Wire the source's non-INIT edge and return its two interface slots."""
+    output = None
+    handled = set()
+    for left, right in adjacency.items():
+        if left in handled:
+            continue
+        handled.update((left, right))
+        if left[0] == "OUT" or right[0] == "OUT":
+            if output is not None:
+                raise ValueError("the source graph has multiple outputs")
+            output = _source_endpoint(
+                cells, left if right == ("OUT", 0) else right)
+            continue
+        macro_connect(net, _source_endpoint(cells, left),
+                      _source_endpoint(cells, right))
+    if output is None:
+        raise ValueError("feedback input lacks the output wire")
+    return output
+
+
+def suspend_feedback_input(compiler):
+    """Build one dormant source program with INIT.1 as a package input.
+
+    The numeral is intentionally absent.  The package slots are the source
+    INIT principal, the INIT data input, the program output, and one bare
+    code input per source cell.  Activation restores the INIT cell and wires
+    its data port to the supplied native numeral.
+    """
+    if not isinstance(compiler, CoherentICCompiler):
+        raise TypeError("compiler must be a CoherentICCompiler")
+    source_types, adjacency = make_sim(0)
+    init_names = [name for name, kind in source_types.items() if kind == "INIT"]
+    if len(init_names) != 1:
+        raise ValueError("the feedback input must contain exactly one INIT cell")
+    init_name = init_names[0]
+    # Remove the literal zero numeral.  INIT.0 remains an unpaired principal
+    # interface; activation connects the supplied numeral there.
+    numeral_names = {name for name, kind in source_types.items() if kind == "Z"}
+    if len(numeral_names) != 1:
+        raise ValueError("the zero numeral shape changed")
+    source_types = {name: kind for name, kind in source_types.items()
+                    if name not in numeral_names}
+    adjacency = {endpoint: neighbor for endpoint, neighbor in adjacency.items()
+                 if endpoint[0] not in numeral_names and neighbor[0] not in numeral_names}
+    net = Net()
+    cells = {name: compiler._extension(net, kind)
+             for name, kind in source_types.items()}
+    output = _wire_input_source_edges(net, cells, adjacency, init_name)
+    # Slot 0 is INIT.0, the active-pair cut.  Slot 1 is INIT.1, the source
+    # output.  Code slots follow.
+    slots = [cells[init_name].principal, output]
+    slots.extend(cell.code_port for cell in cells.values())
+    frame = build_M(net, len(slots))
+    for slot, leaf in zip(slots, frame.auxiliaries):
+        macro_connect(net, slot, leaf)
+    root = net.boundary("ROOT")
+    macro_connect(net, frame.principal, root)
+    net.check()
+    validate_package(net)
+    return InputSuspension(source_cells=len(source_types), width=len(slots),
+                           package=GraphSpec.from_net(net),
+                           code=GraphSpec.from_net(encode_package(net, label="ROOT")))
+
+
 def suspend_feedback(compiler, number):
     if not isinstance(compiler, CoherentICCompiler):
         raise TypeError("compiler must be a CoherentICCompiler")
@@ -142,24 +219,36 @@ def _take_boundary(net, boundary):
 
 
 def build_activation(net, width, code_endpoint, program_endpoint,
-                     output_endpoint):
+                     output_endpoint, input_endpoint=None, *, input_slot=0,
+                     input_is_principal=False):
     if not isinstance(net, Net):
         raise TypeError("activation must be appended to a primitive IC Net")
-    if type(width) is not int or width < 5:
+    if type(width) is not int or width < 3:
         raise ValueError("invalid suspension width")
-    code_count = width - 3
+    code_count = width - (2 if input_is_principal else 3)
     if code_count and program_endpoint is None:
         raise ValueError("a suspension with code slots needs program code")
+    if type(input_slot) is not int or not 0 <= input_slot < 3:
+        raise ValueError("activation input slot must be the source INIT slot")
+    if input_endpoint is not None and not input_is_principal:
+        raise ValueError("external-input suspension requires a principal numeral")
 
     frame = build_M_star(net, width)
     decoder = build_decoder(net)
     macro_connect(net, code_endpoint, decoder.principal)
     macro_connect(net, decoder.auxiliaries[0], frame.principal)
 
-    macro_connect(net, frame.auxiliaries[0], frame.auxiliaries[1])
-    macro_connect(net, frame.auxiliaries[2], output_endpoint)
+    if input_endpoint is None:
+        macro_connect(net, frame.auxiliaries[0], frame.auxiliaries[1])
+    elif input_is_principal:
+        macro_connect(net, frame.auxiliaries[input_slot], input_endpoint)
+    else:
+        macro_connect(net, frame.auxiliaries[1], input_endpoint)
+    output_slot = 1 if input_is_principal else 2
+    macro_connect(net, frame.auxiliaries[output_slot], output_endpoint)
 
-    code_ports = [_take_boundary(net, leaf) for leaf in frame.auxiliaries[3:]]
+    code_start = 2 if input_is_principal else 3
+    code_ports = [_take_boundary(net, leaf) for leaf in frame.auxiliaries[code_start:]]
     if code_ports:
         fan = build_C_n(net, code_ports)
         macro_connect(net, fan.principal, program_endpoint)

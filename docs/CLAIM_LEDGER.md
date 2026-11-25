@@ -977,3 +977,115 @@ preserves negative observations. The validation scope is the frozen
 chain grammar at sizes 2 and 3. The analyses of native costs use M7's
 Boolean evaluation archive. The [M8 guide](COUNTING_AND_CONCEPTS.md)
 gives the cost ranges and independent reconstruction command.
+
+## AC. M11 and M12 exact FIFO optimization
+
+[M11 proof](M11_EXACT_PROOF.md) · [M11 freeze](M11_FREEZE.json) ·
+[M12 guide](M12_FULL_DOMAIN.md) · [M12 freeze](M12_FREEZE.json)
+
+M11 established the exact minimum and complete tie set over the 64 frozen
+search inputs for `star4` and `cycle4`. Its default-Python independent check
+replayed **10,240** complete search cases, **1,380** exclusions, and **512**
+holdout cases. The isolated verification used the bound M11 artifacts without
+the M10 archive. The **19** short M11 integrity tests pass. Exact costs and
+tied candidate IDs match the M10 archive.
+
+M12 binds those accepted artifacts and extends the `star4` domain to all
+**16,384** Boolean input vectors. Compiling all **770** candidates yields
+**242** exact ordered-IR classes, of which **48** contain M11 winners. The
+small-domain class check exhaustively replays all 770 candidates on the all
+false and all true vectors and independently replays the corresponding
+branch-and-bound class result. Both produce an optimum of **82** and the same
+**96** ties, providing a check of class sharing on those two inputs.
+
+The full-domain archive records **82** steps and the same **96** ties. Its 48
+winner classes cover all 16,384 inputs with correct terminals, using **786,432**
+complete class-input replays and **64,190,640** FIFO steps. The other 194
+classes reuse M11 exclusions and no class is unresolved. The C build took
+**631.139** wall seconds with eight workers and produced a **143,236-byte**
+compressed archive. Independent verification reran all 786,432 cases and
+passed in **1,395.536** wall seconds using four default-Python workers. Both
+runs verified M11 first in a source tree without the M10 results archive.
+
+The separate `cycle4` pilot measured 32 M11 winner classes over 4,096 new
+inputs. All **131,072** cases completed correctly at or below 266 steps. The
+pilot used **34,830,176** FIFO steps and took **374.099** replay seconds under
+concurrent load. A direct projection over the 32 classes gives about
+**6.65 hours** for the full 8,388,608-case domain. That figure is a load-based
+estimate. The exact M12 claim remains scoped to `star4`, the frozen candidates,
+the full input domain, FIFO, and the frozen resource budget.
+
+## AD. M13 ordered-IR construction
+
+The bounded construction-template check covered 131,072 cases on the M12
+cycle4 pilot. All 512 replay batch digests matched the literal path and
+the archived M12 pilot. Boundary checks compared ordered syntax and complete
+FIFO terminal records on 968 cases across all 242 exact ordered-IR classes
+and both representations. The 32 pilot classes use S templates. The 121
+P classes have input-dependent layouts and use literal construction.
+
+Under the matched four-worker Python run, construction through the template
+path took **542.936 wall seconds** end to end, compared with **653.602**
+seconds for the literal path. A separate 32-input timing sample measured
+construction, execution, and digest separately. M14 uses the template for
+construction with the measured Python configuration and verifies through
+literal construction. [M13 acceptance archive](../results/m13_construction_template.json.gz)
+· [Boundary FIFO evidence](../results/m13_boundary_fifo.json.gz)
+· [Cost measurements](../results/m13_cost_breakdown.json.gz)
+
+## AE. M14 cycle4 full-domain acceptance
+
+The minimum worst-case FIFO cost is **266 interactions**, with
+**64 tied raw candidates** among the 770 frozen candidates. Independent
+default-Python verification began at an empty checkpoint in a source tree
+without the M10 results archive. Each winning ordered-IR class reached the
+correct terminal on all 262,144 inputs and attained a maximum of 266.
+[Compressed proof and full tie set](../results/m14_cycle4_proof.json.gz) ·
+[Measured replay report](../results/m14_cycle4_measurement.json)
+
+The independent verifier accounted for all 770 raw
+IDs and replayed 8,388,608 correct complete
+cases in 32 classes, using
+2,229,023,968 FIFO interactions. Build and independent
+replay took 37,580.228 and 35,418.659
+wall seconds across their resumable four-worker segments. The verified claim
+applies to the frozen catalog, Boolean domain, FIFO schedule, and resource budget.
+
+[M14 protocol and scope](M14_CYCLE4.md)
+
+## AF. M15 native result-number transfer and termination
+
+One external numeral starts each prewired chain. The native bounded reader
+preserves every active-stage result and reconstructs the actual unary
+argument of an `SQ` for the next INIT input. Its completion event precedes
+the next activation. A completed `BR` retains its interval and triggers
+native cleanup of later stages. The accepted complete terminal includes
+the declared epsilon placeholders for skipped outputs.
+
+All 54 cases passed over six initial inputs, three chain lengths, and
+FIFO, LIFO, and seeded scheduling with seed 17. The matrix covers 84
+activated stages, 30 numeric handoffs, and 24 skipped stages. Under all
+three schedules, the chain starting at 9 with length three produced
+`SQ(3)` then `BR(1,2)` and left the last stage unactivated. The trace
+contains all 34,635,123 primitive interactions. A four-worker independent
+replay checked every pair and matched the graph, event, and resource
+evidence for all 54 cases. Archived counterexamples
+cover premature handoff, a wrong unary constructor, missing cleanup
+evidence, and a malformed terminal. [Matrix, commands, and scope](M15_NATIVE_DATAFLOW.md)
+
+## AG. M16 native transfer versus host reconstruction
+
+All 54 matched cases agreed on the observable result sequence and
+termination stage. The host baseline executes every enabled stage and
+installs the next input from that stage's decoded terminal. The measurements
+include native program supply and continuation cleanup, and host graph
+construction, decoding, and graph release.
+
+Across the matrix, native dataflow used **34,635,123** primitive interactions
+and **70,722,438** cumulative symbolic allocations. The host path used
+**27,681,252** and **56,640,090**, respectively. Native dataflow started with
+fewer symbolic cells in aggregate and had a larger sum of per-case live-cell
+peaks. The measured case wall-time sums were 3,381.31 seconds for native and
+2,738.87 seconds for host. These sums reflect the recorded runs. The
+interaction and allocation results apply to the declared matrix and cost
+boundary. [Measurements and replay](M16_END_TO_END.md)

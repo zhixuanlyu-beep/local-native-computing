@@ -10,7 +10,23 @@ instance. M1–M6 supply its native execution, audit and replay foundation. The
 earlier observation-semantics/local-constraints/materials route below specifies
 the obligations for those transforms. [M8](COUNTING_AND_CONCEPTS.md) adds
 bounded host counting and evidence-backed concept induction. M9–M10 cover
-held-out transfer and search comparisons and expanded transform spaces.
+held-out transfer and search comparisons and expanded transform spaces. M11
+reduces exact FIFO verification to tied candidates, witness prefixes, and
+static exclusions. M12 establishes the 82-step `star4` optimum and 96 ties
+on the full 16,384-vector domain and measures a `cycle4` extension pilot.
+[M11 proof](M11_EXACT_PROOF.md) · [M12 results](M12_FULL_DOMAIN.md)
+
+[M13](M13_ORDERED_TEMPLATE.md) measures construction templates against the
+literal ordered-IR path.
+[M14](M14_CYCLE4.md) extends the proof protocol to the full 262,144-vector
+`cycle4` domain, with an independently verified optimum of 266
+FIFO interactions and 64 tied candidates. [M15](M15_NATIVE_DATAFLOW.md)
+extends M6 with native transmission of the actual result numeral and
+terminal cleanup on `BR`. [M16](M16_END_TO_END.md) compares that path with
+host reconstruction over the same 54 cases. The two paths agree on the
+observable results. Native dataflow starts with fewer symbolic cells in
+aggregate and uses more primitive interactions and cumulative allocations
+on this matrix.
 
 Here, *materials* means computational building blocks: primitive Interaction Combinator (IC) cells, wires, representations, and component interfaces. A constrained material is a building block together with its admissible states, connections, and interactions. This terminology makes no claim about a finite physical inventory or a material implementation.
 
@@ -156,9 +172,12 @@ The [M6 result-control protocol](RESULT_CONTROLLED_EXECUTION.md) now connects
 complete feedback results to subsequent task enable/skip decisions, using the
 archived component supply and explicit local interface lifts. Its evidence is
 scoped in [ledger W](CLAIM_LEDGER.md#w-result-controlled-complete-programs-e_result_controlled).
-The next connection is result numerals as subsequent numerical inputs, followed
-by broader representation adaptation/discovery and renewed full-computation
-reuse-cost evaluation.
+[M15](M15_NATIVE_DATAFLOW.md) transfers the actual result numeral into the next
+prewired program and cleans up subsequent stages after `BR`. [M16](M16_END_TO_END.md)
+measures this path against host reconstruction. The same 54 cases provide a
+baseline for attributing native costs and measuring local changes. The remaining
+agenda includes broader representation adaptation, discovery, and reuse-cost
+evaluation across complete computations.
 
 - Native adapters between the relevant unary, path, tag, and control protocols, with interface and resource certificates.
 - Broader composition/replacement results beyond the explicit hypotheses of [the M3 arguments](COMPOSITION_LEMMAS.md), including implementation-conformance proofs and stronger observational environments.

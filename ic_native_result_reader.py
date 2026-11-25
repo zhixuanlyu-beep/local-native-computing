@@ -10,7 +10,7 @@ from dataclasses import dataclass
 from ic_primitive_port_verifier import Net
 from ic_research_artifacts import GraphSpec
 from ic_program_suspension import append_spec
-from lafont_ic_macro_builder import build_M_star, build_menu, macro_connect
+from lafont_ic_macro_builder import build_M, build_M_star, build_menu, macro_connect
 from source_ic_coherent_compiler import CoherentICCompiler
 
 
@@ -36,7 +36,7 @@ def _take_proxy(net, endpoint):
 
 
 def build_reader(net, compiler, gate, depth, *, value_out, ready_out, kind="result",
-                 result_progress=None):
+                 result_progress=None, mirror_out=None):
     if not isinstance(net, Net) or not isinstance(compiler, CoherentICCompiler):
         raise TypeError("native reader requires Net and CoherentICCompiler")
     if not isinstance(gate, GraphSpec) or set(gate.boundaries) != {"CTRL", "DATA", "OUT"} or len(gate.kinds) != 1:
@@ -47,24 +47,36 @@ def build_reader(net, compiler, gate, depth, *, value_out, ready_out, kind="resu
         raise ValueError("value and readiness need distinct output ports")
     if result_progress is not None and (kind != "result" or not callable(result_progress)):
         raise ValueError("result progress adapter requires the result grammar and a callable")
+    if mirror_out is not None and mirror_out in (value_out, ready_out):
+        raise ValueError("the native numeral requires a distinct mirror port")
+
+    mirrored = mirror_out is not None
 
     observer, splitter = net.cell("d"), net.cell("g")
     net.link((observer, 1), (splitter, 0))
     net.link((splitter, 2), (net.cell("e"), 0))
-    extraction = build_M_star(net, 2)
+    extraction = build_M_star(net, 3 if mirrored else 2)
     macro_connect(net, (observer, 2), extraction.principal)
     macro_connect(net, extraction.auxiliaries[0], value_out)
+    if mirror_out is not None:
+        macro_connect(net, extraction.auxiliaries[2], mirror_out)
     macro_connect(net, extraction.auxiliaries[1], ready_out)
     metadata = {"head_observer": observer, "ready_emitters": [], "join_gates": [],
                 "kind": kind, "unary_depth": depth, "embedded_program_copies": 0}
+    if mirrored:
+        metadata["mirror_frames"] = {}
 
     def collect(child):
         metadata["ready_emitters"].extend(child.metadata["ready_emitters"])
         metadata["join_gates"].extend(child.metadata["join_gates"])
+        if mirrored:
+            metadata["mirror_frames"].update(child.metadata.get("mirror_frames", {}))
 
-    def unary_child(frame_port, header_port, ready_port, child_depth):
+    def unary_child(frame_port, header_port, ready_port, child_depth, mirror=None):
         child = build_reader(net, compiler, gate, child_depth,
-                             value_out=header_port, ready_out=ready_port, kind="unary")
+                             value_out=header_port,
+                             ready_out=ready_port, kind="unary",
+                             mirror_out=mirror)
         macro_connect(net, frame_port, child.principal)
         collect(child)
 
@@ -74,11 +86,30 @@ def build_reader(net, compiler, gate, depth, *, value_out, ready_out, kind="resu
         header = compiler._extension(net, symbol)
         # Reuse the original source symbol's stored !Gamma via native D and
         # projection in the new bare header. No literal !Gamma is allocated.
-        macro_connect(net, frame.auxiliaries[0], header.code_port)
-        packet = net.cell("g")
-        net.link((packet, 1), header.principal)
-        macro_connect(net, frame.auxiliaries[-1], (packet, 0))
-        readiness = (packet, 2)
+        if not mirrored:
+            packet = net.cell("g")
+            net.link((packet, 1), header.principal)
+            macro_connect(net, frame.auxiliaries[-1], (packet, 0))
+            readiness = (packet, 2)
+            mirror = None
+        else:
+            output = build_M(net, 3)
+            macro_connect(net, frame.auxiliaries[-1], output.principal)
+            macro_connect(net, output.auxiliaries[0], header.principal)
+            readiness = output.auxiliaries[1]
+            mirror = None
+            if kind == "unary":
+                metadata["mirror_frames"][frame.principal[0]] = symbol
+                mirrored_header = compiler._extension(net, symbol)
+                copier = net.cell("d")
+                macro_connect(net, frame.auxiliaries[0], (copier, 0))
+                macro_connect(net, (copier, 1), header.code_port)
+                macro_connect(net, (copier, 2), mirrored_header.code_port)
+                macro_connect(net, output.auxiliaries[2], mirrored_header.principal)
+                mirror = (mirrored_header.auxiliaries[0]
+                          if symbol == "S" else None)
+        if not mirrored or kind != "unary":
+            macro_connect(net, frame.auxiliaries[0], header.code_port)
         if result_progress is not None and symbol in ("SQ", "BR"):
             readiness = result_progress(symbol, readiness)
         if symbol == "Z":
@@ -87,8 +118,12 @@ def build_reader(net, compiler, gate, depth, *, value_out, ready_out, kind="resu
             metadata["ready_emitters"].append(ready[0])
         elif symbol in ("S", "SQ"):
             unary_child(frame.auxiliaries[1], header.auxiliaries[0], readiness,
-                        depth - 1 if symbol == "S" else depth)
+                        depth - 1 if symbol == "S" else depth,
+                        mirror if symbol == "S" else
+                        output.auxiliaries[2] if mirrored else None)
         elif symbol == "BR":
+            if mirrored:
+                macro_connect(net, output.auxiliaries[2], (net.cell("e"), 0))
             serial = getattr(net, "_reader_join_serial", 0)
             net._reader_join_serial = serial + 1
             left = net.boundary(f"reader-join-{serial}-left")

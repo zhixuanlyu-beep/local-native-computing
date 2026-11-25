@@ -71,3 +71,17 @@ python tests/localization_integrity.py
 python -m ic_localization --verify-report results/localization.json.gz --trace results/localization.ictrace.gz --workers 2
 python tests/m8_integrity.py
 python -m ic_m8 --verify-report results/m8_concept_library.json.gz
+python tests/m11_integrity.py
+python tests/m12_integrity.py
+python tests/m13_integrity.py
+python -m ic_m13_accept --verify
+python -m ic_m13_boundary --verify
+python -m ic_m13_cost --verify
+python tests/m14_integrity.py
+python tests/m15_baseline_integrity.py
+python ic_m15_baseline.py --verify
+python tests/m15_integrity.py
+python -m ic_m15_evidence --verify-report results/m15_native_dataflow.json.gz
+python ic_m15_baseline.py --replay
+python tests/m16_integrity.py
+python -m ic_m16 --verify-report results/m16_end_to_end.json.gz

@@ -88,3 +88,5 @@ python -m unittest tests.m17_attribution_integrity -v
 python -m unittest tests.m17_runner_integrity -v
 python -m unittest tests.m18_campaign_integrity tests.m18_runtime_integrity -v
 python -m unittest tests.m19_campaign_integrity tests.m19_evidence_integrity -v
+python -m unittest tests.m20_campaign_integrity -v
+python -m unittest tests.m22_scale_integrity -v

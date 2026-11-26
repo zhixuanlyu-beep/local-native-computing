@@ -26,6 +26,13 @@ restores the original primitive trace from a clean checkout. The
 two native changes on the same matrix.
 [M19](docs/M19_SINGLE_STAGE_COST.md) measures program supply, native readout,
 and stage protocol costs on the 18 single-stage cases.
+[M20](docs/M20_COMPILED_FIRST.md) measures the cost of compiling the first
+stage in advance on the 54 native dataflow cases.
+[M21](docs/M21_INTERNAL_OBSERVER.md) measures which component rules a native
+observer can distinguish with passive, fixed, and response-driven probes.
+[M22–M25](docs/M22_M25_SCALE_BENCHMARK.md) extends these measurements across
+observer depth, reuse volume, and dataflow length with independent replay and
+budget-based strategy selection.
 
 The earlier route supplies the underlying obligations:
 

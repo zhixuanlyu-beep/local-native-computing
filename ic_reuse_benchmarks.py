@@ -207,10 +207,12 @@ def producer(packet: GraphSpec) -> BuiltProducer:
     return BuiltProducer(net, source_ids, fan, eraser)
 
 
-def _validate_common(packet, n, strategy, disposition, input_vectors, gate):
+def _validate_common(packet, n, strategy, disposition, input_vectors, gate, max_tasks):
     _validate_data(packet)
-    if type(n) is not int or not 1 <= n <= MAX_TASKS:
-        raise ValueError("n must be an integer in 1..4")
+    if type(max_tasks) is not int or not MAX_TASKS <= max_tasks <= 64:
+        raise ValueError("max_tasks must be an integer in 4..64")
+    if type(n) is not int or not 1 <= n <= max_tasks:
+        raise ValueError(f"n must be an integer in 1..{max_tasks}")
     if strategy not in STRATEGIES:
         raise ValueError("unknown reuse strategy")
     if disposition not in DISPOSITIONS:
@@ -224,12 +226,12 @@ def _validate_common(packet, n, strategy, disposition, input_vectors, gate):
 
 
 def build_benchmark(workload, packet, n, strategy, disposition,
-                    input_vectors, gate=None) -> BuiltBenchmark:
+                    input_vectors, gate=None, *, max_tasks=MAX_TASKS) -> BuiltBenchmark:
     """Construct the whole experiment before any native interaction."""
     if gate is None:
         gate = load_discovery()[1][0][0]
     _validate_workload(workload, n)
-    _validate_common(packet, n, strategy, disposition, input_vectors, gate)
+    _validate_common(packet, n, strategy, disposition, input_vectors, gate, max_tasks)
     if any(len(bits) != len(workload["input_labels"]) for bits in input_vectors):
         raise ValueError("task input width differs from the workload interface")
     capsule = workload.get("capsule") or build_capsule(workload["component"])

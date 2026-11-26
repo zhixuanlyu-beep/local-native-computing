@@ -1,0 +1,26 @@
+{
+  "failures": [],
+  "format": "M21-INTERNAL-OBSERVER-v1-FAILURES",
+  "negative_controls": [
+    {
+      "name": "low_budget",
+      "reason": "per-case primitive interaction or live-cell budget exceeded",
+      "status": "incomplete",
+      "trace_sha256": "ae463229313b50328f4d448e6ab132ae49d6a0103734b8c4a59b2dbd4cad11b6"
+    },
+    {
+      "name": "reversed_branch",
+      "reason": "native terminal record differs from the frozen rule table and strategy",
+      "status": "incomplete",
+      "trace_sha256": "dcc5c5f37af61935b70e96db226168c987b17dfc50b87762b342700adccbbfd0"
+    },
+    {
+      "name": "tampered_trace",
+      "reason": "archived primitive pair is not active at step 2",
+      "status": "incomplete",
+      "trace_sha256": "d404e1bd9739e46776424da45ecadbe7d693e9045932b8a326fb503af1b48a0d"
+    }
+  ],
+  "report_sha256": "8a741270711c893feaf6c27d7b17d6dd9e0f5a68656809275942dced32124781",
+  "status": "passed"
+}

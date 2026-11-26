@@ -10,5 +10,6 @@ results/m15_native_dataflow.ictrace.gz
 results/m17_profile_checkpoint/
 results/m18_checkpoint/
 results/m19_checkpoint/
+results/m20_checkpoint/
 results/m16_host_checkpoint/
 results/m16_native_checkpoint/

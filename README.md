@@ -24,6 +24,8 @@ end-to-end comparison with host reconstruction. The [M15 baseline pack](docs/M15
 restores the original primitive trace from a clean checkout. The
 [M17–M18 campaign](docs/M17_M18_NATIVE_COST.md) profiles that trace and measures
 two native changes on the same matrix.
+[M19](docs/M19_SINGLE_STAGE_COST.md) measures program supply, native readout,
+and stage protocol costs on the 18 single-stage cases.
 
 The earlier route supplies the underlying obligations:
 

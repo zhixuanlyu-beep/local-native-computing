@@ -7,7 +7,30 @@ the [M16 report](M16_END_TO_END.md) supplies the host comparison.
 
 ## Reproduce the experiments
 
-Run from the research repository root.
+The accepted M17-M18 source, reports, and compact traces are sealed in commit
+`a2a655f` (`Seal verified M17-M18 native cost evidence`). Run these checks
+from an existing clean checkout at that commit, or create a disposable worktree
+first. The flat M15 trace is ignored and must be absent before restoration.
+
+```sh
+git worktree add --detach ../m19-baseline a2a655f
+cd ../m19-baseline
+git status --short
+python ic_m15_baseline.py --verify
+python ic_m15_baseline.py --restore results/m15_native_dataflow.ictrace.gz
+python -m ic_m15_evidence --verify-report results/m15_native_dataflow.json.gz
+python -m ic_m17 --verify-report results/m17_profile.json.gz --verify-trace results/m17_profile_trace.json.gz
+python -m ic_m18 --verify-report results/m18_cost_experiments.json.gz
+```
+
+`git status --short` must print nothing. The restore command refuses to
+overwrite an existing trace. The remaining commands verify the archived
+reports and compact traces. Add
+`--replay-trace results/m15_native_dataflow.ictrace.gz` to the M15 command
+to replay its restored primitive stream. Add `--rerun` to the M18 command
+to reexecute every archived case and compare the new records with the archive.
+
+Run the campaign commands from the research repository root.
 
 ```sh
 python -m ic_m17 --profile

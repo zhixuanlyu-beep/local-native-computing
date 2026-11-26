@@ -33,3 +33,6 @@ ic_bounded_synthesis.py -text
 ic_signed_branch_pruning.py -text
 ic_evidence_json.py -text
 lafont_ic_macro_builder.py -text
+
+# M19 binds this ruleset by its original on-disk bytes.
+lafont_15_rules_phi_psi_split.json -text

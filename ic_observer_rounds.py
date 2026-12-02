@@ -5,6 +5,7 @@ from __future__ import annotations
 import argparse
 import json
 from collections.abc import Callable, Iterator
+from functools import cache
 from itertools import product
 from pathlib import Path
 
@@ -49,9 +50,41 @@ def minimum_cuts(depth: int, capacity: int) -> int:
     return 2 ** (depth - suffix_bits) - 1
 
 
-def two_round_optimum(depth: int) -> int:
-    """Exact worst-case query count with at most two batches."""
-    return block_cost(depth, 2)
+def binomial_exclusion_cuts(depth: int, forbidden_rank: int) -> int:
+    """Fewest cuts that remove every rooted copy of B_forbidden_rank."""
+    return 2 ** max(0, depth - forbidden_rank + 1) - 1
+
+
+def _rank(child_ranks) -> int:
+    """Largest binomial tree embedded at a root with these children."""
+    rank = 0
+    for child_rank in sorted(child_ranks):
+        if child_rank >= rank:
+            rank += 1
+    return rank
+
+
+def rank_exclusion_dp(depth: int, forbidden_rank: int) -> int:
+    """Check structural survival by retaining every feasible root-rank option."""
+    subtree_costs = [{0: 0}]
+    for _ in range(depth):
+        options = {(): 0}
+        for child_costs in subtree_costs:
+            detach = min(child_costs.values()) + 1
+            updated = {ranks: cuts + detach for ranks, cuts in options.items()}
+            for ranks, cuts in options.items():
+                for rank, child_cuts in child_costs.items():
+                    combined = tuple(sorted((*ranks, rank)))
+                    if _rank(combined) < forbidden_rank:
+                        total = cuts + child_cuts
+                        updated[combined] = min(total, updated.get(combined, total))
+            options = updated
+        root_costs: dict[int, int] = {}
+        for ranks, cuts in options.items():
+            rank = _rank(ranks)
+            root_costs[rank] = min(cuts, root_costs.get(rank, cuts))
+        subtree_costs.append(root_costs)
+    return min(subtree_costs[-1].values())
 
 
 def block_search(
@@ -96,7 +129,7 @@ def partition_cut_dp(depth: int, capacity: int) -> int:
     return min(subtree_costs[-1].values())
 
 
-def exhaustive_two_rounds(depth: int) -> dict:
+def exhaustive_first_batches(depth: int) -> dict:
     """Enumerate every first batch by direct reply grouping, without the tree proof."""
     if not 1 <= depth <= 4:
         raise ValueError("exhaustive search covers depths 1 through 4")
@@ -104,9 +137,26 @@ def exhaustive_two_rounds(depth: int) -> dict:
     probes = tuple(prefix for size in range(depth) for prefix in words(size))
     columns = tuple(sum(_prefix_reply(word, probe) << index
                         for index, word in enumerate(hidden_words)) for probe in probes)
+
+    @cache
+    def largest_rooted_copy(group: int) -> int:
+        child_ranks: list[list[int]] = [[] for _ in hidden_words]
+        largest = 0
+        remaining = group
+        while remaining:
+            vertex = remaining.bit_length() - 1
+            remaining ^= 1 << vertex
+            rank = _rank(child_ranks[vertex])
+            largest = max(largest, rank)
+            parent = vertex & (vertex - 1)
+            if vertex and group & (1 << parent):
+                child_ranks[parent].append(rank)
+        return largest
+
     # Index each answer vector by a bit mask over its hidden words.
     reply_sets: list[tuple[int, ...]] = [(2 ** len(hidden_words) - 1,)]
     minimum_by_capacity: list[int | None] = [None] * (len(hidden_words) + 1)
+    minimum_rank_by_first_size = [depth] * (len(probes) + 1)
     exact_cost = len(probes)
     count_by_optimal_first_size: dict[int, int] = {}
     for mask in range(2 ** len(probes)):
@@ -118,6 +168,10 @@ def exhaustive_two_rounds(depth: int) -> dict:
                                     for part in (group & yes, group & ~yes) if part))
         worst_group = max(group.bit_count() for group in reply_sets[mask])
         first_size = mask.bit_count()
+        surviving_rank = max(largest_rooted_copy(group) for group in reply_sets[mask])
+        minimum_rank_by_first_size[first_size] = min(
+            minimum_rank_by_first_size[first_size], surviving_rank
+        )
         previous = minimum_by_capacity[worst_group]
         if previous is None or first_size < previous:
             minimum_by_capacity[worst_group] = first_size
@@ -142,6 +196,7 @@ def exhaustive_two_rounds(depth: int) -> dict:
         "depth": depth,
         "first_batches": len(reply_sets),
         "minimum_first_batch_by_capacity": cuts,
+        "minimum_largest_rooted_copy_by_first_size": minimum_rank_by_first_size,
         "optimal_first_batch_counts": sorted(count_by_optimal_first_size.items()),
         "optimum": exact_cost,
     }
@@ -153,22 +208,23 @@ def make_report() -> dict:
         for rounds in range(1, depth + 1):
             lower = transcript_lower_bound(depth, rounds)
             upper = block_cost(depth, rounds)
-            proven = upper if rounds == 2 or lower == upper else None
             bounds.append({"depth": depth, "rounds": rounds, "transcript_lower": lower,
-                           "block_upper": upper, "exact": proven})
+                           "exact": upper})
 
     exhaustive = []
     for depth in range(1, 5):
-        result = exhaustive_two_rounds(depth)
+        result = exhaustive_first_batches(depth)
         expected_cuts = [minimum_cuts(depth, size) for size in range(1, 2**depth + 1)]
+        expected_ranks = [depth - (budget + 1).bit_length() + 1 for budget in range(2**depth)]
         if (result["minimum_first_batch_by_capacity"] != expected_cuts
-                or result["optimum"] != two_round_optimum(depth)):
+                or result["minimum_largest_rooted_copy_by_first_size"] != expected_ranks
+                or result["optimum"] != block_cost(depth, 2)):
             raise ValueError(f"exhaustive reply audit falsified the formula at depth {depth}")
         exhaustive.append(result)
 
     capacity_checks = []
     for depth in (7, 9):
-        upper = two_round_optimum(depth)
+        upper = block_cost(depth, 2)
         # A larger capacity has second-batch cost alone above the upper bound.
         cuts = [partition_cut_dp(depth, size) for size in range(1, upper + 2)]
         expected = [minimum_cuts(depth, size) for size in range(1, upper + 2)]
@@ -176,6 +232,13 @@ def make_report() -> dict:
             raise ValueError(f"dynamic partition audit falsified the formula at depth {depth}")
         capacity_checks.append({"depth": depth, "minimum_first_batch_by_capacity": cuts,
                                 "optimum": upper})
+
+    structural_checks = []
+    for depth in (7, 10):
+        cuts = [rank_exclusion_dp(depth, rank) for rank in range(1, depth + 1)]
+        if cuts != [binomial_exclusion_cuts(depth, rank) for rank in range(1, depth + 1)]:
+            raise ValueError(f"rooted-copy audit falsified the formula at depth {depth}")
+        structural_checks.append({"depth": depth, "exclusion_cuts_for_ranks_1_to_depth": cuts})
 
     replays = 0
     for depth in range(1, 9):
@@ -188,8 +251,9 @@ def make_report() -> dict:
                 if result != (hidden, block_cost(depth, rounds)):
                     raise ValueError(f"block replay failed for {hidden!r} in {rounds} rounds")
                 replays += 1
-    return {"schema": 1, "bounds": bounds, "exhaustive_two_rounds": exhaustive,
-            "partition_dp_checks": capacity_checks, "block_replays": replays}
+    return {"schema": 1, "bounds": bounds, "exhaustive_first_batches": exhaustive,
+            "partition_dp_checks": capacity_checks, "rank_dp_checks": structural_checks,
+            "block_replays": replays}
 
 
 def main() -> None:

@@ -34,8 +34,8 @@ observer can distinguish with passive, fixed, and response-driven probes.
 observer depth, reuse volume, and dataflow length with independent replay and
 budget-based strategy selection.
 [Observer round complexity](docs/OBSERVER_ROUND_COMPLEXITY.md) proves the
-exact two-round query cost of the prefix interface at every depth and archives
-finite checks of the proof and the batch strategy.
+exact query cost of the prefix interface at every depth and round budget.
+It archives finite checks of the proof and the batch strategy.
 
 The earlier route supplies the underlying obligations:
 

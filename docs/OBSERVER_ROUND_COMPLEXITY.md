@@ -3,8 +3,9 @@
 [M21](M21_INTERNAL_OBSERVER.md) implements response-driven probing in primitive
 interaction nets. [M22–M25](M22_M25_SCALE_BENCHMARK.md#observation-results)
 compares fully adaptive and fixed probing. This result determines the exact
-two-round query cost for the same observation interface at every depth and
-gives bounds for an arbitrary number of rounds.
+worst-case query cost for the same observation interface at every depth and
+round budget. For `d = ar + t` with `0 ≤ t < r`, the optimum with at most `r`
+rounds is **`(r−t)(2^a−1) + t(2^(a+1)−1)`**.
 
 ## Observation contract
 
@@ -47,10 +48,63 @@ For an upper bound, divide the `d` bit positions into `r` blocks as evenly
 as possible. To read a block of length `b`, query the entire binary
 continuation tree of the prefix already identified. The `2^b−1` replies
 are available together, and following them from the known prefix reads
-the next `b` bits. Writing `d = ar + t` with `0 ≤ t < r`, the total is
-`(r−t)(2^a−1) + t(2^(a+1)−1)`. If `r` divides `d`, it is exact by the
-transcript lower bound. In particular one round costs `2^d−1` and `d`
-rounds cost `d`.
+the next `b` bits. This gives the claimed cost as an upper bound. If `r`
+divides `d`, it is already exact by the transcript lower bound. One round
+costs `2^d−1`, and `d` or more rounds cost `d`.
+
+## Every batch leaves a hard instance
+
+A rooted copy of `B_h` uses actual edges directed away from the original
+root. Its own root can be any vertex of a surviving component. Call the
+largest index of a copy rooted at a given vertex its rank. A root of rank
+at least `h` must have `h` distinct children that can provide rooted copies
+of `B_0, …, B_(h−1)`. Increasing a child's rank or adding a child can only
+increase the parent's rank.
+
+Fix `h ≥ 1` and let `C_h(j)` be the fewest cuts to remove every rooted
+copy of `B_h` from `B_j`. Among optimal cut sets, minimize the residual
+rank at the root of `B_j`. If `j < h`, no cuts are needed and the residual
+rank is `j`. Suppose `j ≥ h` and apply the optimal child partitions to
+the `j` children, whose original trees are `B_0, …, B_(j−1)`.
+
+This restriction to optimal child partitions preserves the optimum. If
+a child already detached from the parent uses extra cuts, replace its
+partition by an optimal one. If a child still attached to the parent uses
+extra cuts, replace its partition by an optimal one and cut its edge to
+the parent. This removes the child from the parent and uses no more cuts.
+For all remaining attached children, choose an optimal child partition
+with the smallest residual rank. This cannot create a copy at the parent.
+These replacements preserve validity, never increase the number of cuts,
+and never increase the root's rank.
+
+By induction, the residual ranks of the child trees are `min(i, h−1)`
+for `i = 0, …, j−1`. Any `h` of those children, ordered by rank, can supply
+the `h` distinct root branches of `B_h`. Exactly `h−1` attached children
+give the parent rank `h−1` by the same ordering argument. Thus an optimum
+uses each child's internal optimum and detaches `j−h+1` children at the
+root. This proves the rank induction and the recurrence
+`C_h(j) = ∑_(i<j) C_h(i) + j−h+1` for `j ≥ h`. Starting at `C_h(h) = 1`,
+consecutive terms satisfy `C_h(j+1) = 2 C_h(j) + 1`. Therefore
+`C_h(j) = 2^(j−h+1)−1` for `j ≥ h`.
+
+Consider a first batch of `k` distinct probes. Write `b = floor(log2(k+1))`.
+If `b < d`, the batch uses fewer than `2^(b+1)−1` cuts, so some reply
+component still contains a rooted `B_(d−b)`. If `b = d`, any singleton
+serves as `B_0`. Restrict the adversary's hidden word to the surviving
+copy. Any later probe outside the copy gives a constant reply on it.
+Every internal probe is an edge test of that copy. Hence the remaining
+cost on this branch is at least the optimum for depth `d−b` with one
+fewer round.
+
+The first batch therefore costs at least `2^b−1` and leaves a problem at
+least as hard as depth `d−b`. Querying the first `b` bits as a complete
+batch attains both bounds, since every reply component is then a copy of
+`B_(d−b)`. For `r ≥ 2`, this gives the exact recurrence
+`T(d,r) = min_(0≤b≤d) [2^b−1 + T(d−b,r−1)]`, with `T(0,r) = 0` and
+`T(d,1) = 2^d−1`. Equivalently, minimize the sum of `2^b−1` over `r` bit
+blocks with total length `d`. Transferring a bit from a longer block to
+a shorter one lowers the sum whenever the lengths differ by two or more.
+This proves that balanced blocks are optimal for every round budget.
 
 ## The exact two-round cost
 
@@ -87,6 +141,9 @@ leaves. The tree permits no such strategy. An optimal first batch can use
 7 probes and leave groups of 16, or use 15 and leave groups of 8. Both
 strategies cost 22 in the worst case.
 
+At depth 10 with three rounds, transcript counting allows 28 probes, but
+the structural bound forces 29. Blocks of lengths 3, 3, and 4 attain 29.
+
 ## Reproduce and challenge the result
 
 Run from the repository root with Python 3.11 or later.
@@ -100,13 +157,14 @@ python -m unittest tests.observer_round_integrity -v
 The [archived report](../results/observer_rounds.json) enumerates all 32,906
 possible first batches across depths 1 through 4, including empty batches.
 The enumerator groups literal answer vectors and checks the minimum first
-batch size at every possible capacity. A second checker enumerates cut and
-keep options by dynamic programming on residual component size and verifies
-the capacity formula at all relevant sizes for depths 7 and 9. The report
-also checks 3,586 path replays
-of the constructive strategy over every word and round budget through
-depth 8, and records the bounds through depth 12. An integration test
-compares the literal reply predicate against the existing M22 oracle.
+batch size at every possible capacity, as well as the smallest surviving
+rank for each first-batch size. A dynamic program retains every possible
+residual root rank and verifies the exclusion threshold at depths 7 and
+10. A separate dynamic program checks the two-round capacity formula at
+depths 7 and 9. The report also checks 3,586 path replays of the constructive
+strategy over every word and round budget through depth 8, and records
+the exact costs through depth 12. An integration test compares the
+literal reply predicate against the existing M22 oracle.
 
 An independent implementation can challenge the depth-7 result by
 finding a set of `k` valid first-round prefixes whose largest reply
@@ -114,10 +172,13 @@ group has at most `22−k` words. This would give a strategy costing at most
 21. To challenge the capacity formula directly at any depth, report the
 depth, capacity, queried prefix list, and largest reply-group size. A
 smaller first batch under the same capacity would refute the formula.
+To challenge the general lower bound, give fewer than `2^(d−h+1)−1`
+distinct first-round prefixes at depth `d` for which no reply component
+contains a rooted copy of `B_h`. The prefixes and reply groups suffice
+for a reviewer to check the rooted-copy claim independently.
 
 The deduction and the finite report apply to worst-case noiseless
 identification in the declared interface. The measured M21–M25 primitive
 interactions and live cells concern their existing strategies. A native
 implementation of the intermediate rounds, including the cost to store
-and erase unused branches, and external replication remain open. Exact
-costs for `r ≥ 3` where the displayed bounds differ also remain open.
+and erase unused branches, and external replication remain open.

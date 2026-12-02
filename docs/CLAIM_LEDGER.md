@@ -1117,16 +1117,15 @@ distribution reduced interactions by six and raised the worst peak to
 ## AJ. Round complexity of the prefix observer
 
 For the M22 stateless prefix reply function, deterministic identification
-of every hidden depth-`d` word in at most two batches costs exactly
-`2^floor(d/2) + 2^ceil(d/2) − 2` probes in the worst case. The proof reduces
-the first batch to a known tree partition problem and evaluates it on the
-specific tree induced by the prefix probes. Bounds with an arbitrary round
-budget are exact when the transcript lower bound meets the constructive
-upper bound, including all divisors of `d`. Literal enumeration covers
-32,906 first batches through depth 4. A separate partition recurrence
-checks the relevant capacities at depths 7 and 9. The depth-7 instance
-excludes a two-batch strategy of cost 21 and exhibits cost 22. The query
-counts concern the declared observation interface. Intermediate-round IC
-resource measurements and external replication remain open.
+of every hidden depth-`d` word in at most `r` batches has an exact worst-case
+cost. With `d = ar + t` and `0 ≤ t < r`, it is
+`(r−t)(2^a−1) + t(2^(a+1)−1)` probes. A surviving rooted binomial subtree
+gives the adversary's hard branch at each round. Literal enumeration covers
+32,906 first batches through depth 4. Separate dynamic programs check the
+rooted-copy exclusion threshold at depths 7 and 10, and the two-round
+capacity criterion at depths 7 and 9. Depth 7 with two rounds requires 22
+probes, while depth 10 with three rounds requires 29. These query counts
+concern the declared observation interface. Intermediate-round IC resource
+measurements and external replication remain open.
 [Proof and challenge protocol](OBSERVER_ROUND_COMPLEXITY.md) ·
 [Recomputable evidence](../results/observer_rounds.json)

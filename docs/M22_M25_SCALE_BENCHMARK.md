@@ -28,8 +28,8 @@ All cases use FIFO, LIFO, or the repository's seeded schedule with seed 17. The 
 Observation queries are indexed by their binary prefix in breadth-first order. The fixed-depth strategy takes the first `d` prefixes. For each prefix `p`, the zero-padded hidden strings `p0` and `p1` can only be distinguished by `Q_p`. Full fixed identification therefore needs `2^d−1` queries. An adaptive observer follows its observed bit at each step and uses `d` queries. The dataset carries the actual probe record and the candidate set it identifies. Full identification can be compared across strategies with different probe transcripts.
 
 The [round-complexity analysis](OBSERVER_ROUND_COMPLEXITY.md) gives the
-exact worst-case query count for two batches and bounds at other round
-budgets for this same observation contract.
+exact worst-case query count for every round budget under this same
+observation contract.
 
 ## Accounting and replay
 

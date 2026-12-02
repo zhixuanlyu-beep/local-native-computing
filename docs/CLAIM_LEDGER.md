@@ -1113,3 +1113,20 @@ Direct assembly qualifies against M15 with **3,006 fewer interactions**,
 distribution reduced interactions by six and raised the worst peak to
 **130,042**, outside the resource criterion. [Methods and replay commands](M17_M18_NATIVE_COST.md) ·
 [Cost evidence](../results/m18_cost_experiments.json.gz)
+
+## AJ. Round complexity of the prefix observer
+
+For the M22 stateless prefix reply function, deterministic identification
+of every hidden depth-`d` word in at most two batches costs exactly
+`2^floor(d/2) + 2^ceil(d/2) − 2` probes in the worst case. The proof reduces
+the first batch to a known tree partition problem and evaluates it on the
+specific tree induced by the prefix probes. Bounds with an arbitrary round
+budget are exact when the transcript lower bound meets the constructive
+upper bound, including all divisors of `d`. Literal enumeration covers
+32,906 first batches through depth 4. A separate partition recurrence
+checks the relevant capacities at depths 7 and 9. The depth-7 instance
+excludes a two-batch strategy of cost 21 and exhibits cost 22. The query
+counts concern the declared observation interface. Intermediate-round IC
+resource measurements and external replication remain open.
+[Proof and challenge protocol](OBSERVER_ROUND_COMPLEXITY.md) ·
+[Recomputable evidence](../results/observer_rounds.json)

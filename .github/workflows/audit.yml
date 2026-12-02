@@ -16,3 +16,16 @@ jobs:
         run: python -m pip install -r requirements.txt
       - name: Run formal graph and source-system audits
         run: bash tests/run_all.sh
+  observer-rounds:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7.0.1
+      - uses: actions/setup-python@v7.1.0
+        with:
+          python-version: '3.11'
+      - name: Reconstruct the query audit
+        run: python -m ic_observer_rounds --verify results/observer_rounds.json
+      - name: Run observer integration checks
+        run: |
+          python -m pip install -r requirements.txt
+          python -m unittest tests.observer_round_integrity tests.m22_scale_integrity -v

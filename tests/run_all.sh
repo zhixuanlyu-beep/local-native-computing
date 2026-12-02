@@ -90,3 +90,5 @@ python -m unittest tests.m18_campaign_integrity tests.m18_runtime_integrity -v
 python -m unittest tests.m19_campaign_integrity tests.m19_evidence_integrity -v
 python -m unittest tests.m20_campaign_integrity -v
 python -m unittest tests.m22_scale_integrity -v
+python -m ic_observer_rounds --verify results/observer_rounds.json
+python -m unittest tests.observer_round_integrity -v

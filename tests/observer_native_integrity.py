@@ -9,7 +9,7 @@ from ic_primitive_port_verifier import Net
 from ic_research_artifacts import GraphSpec
 from ic_scale.audit import Audit, PAIR
 from observer_native.campaign import execute_case, validate_observation
-from observer_native.runtime import _continuation_menu, run
+from observer_native.runtime import _continuation_menu, build_observer, run
 
 
 BUDGET = {'interactions': 100_000, 'live_cells': 10_000}
@@ -101,6 +101,15 @@ class ObserverNativeIntegrity(unittest.TestCase):
         self.assertEqual(row['status'], 'failed')
         self.assertIn('terminal transcript differs', row['reason'])
         self.assertTrue(row['stages'][0]['terminal'])
+
+    def test_initial_cells_depend_on_final_block_size_at_fixed_query_count(self):
+        for first, second in (((1, 2), (2, 1)), ((2, 3), (3, 2)),
+                              ((1, 2, 3), (3, 2, 1)), ((3, 4), (4, 3))):
+            with self.subTest(first=first, second=second):
+                first_net, _, _ = build_observer(sum(first), first)
+                second_net, _, _ = build_observer(sum(second), second)
+                self.assertEqual(len(second_net.nodes) - len(first_net.nodes),
+                                 2 * (2**second[-1] - 2**first[-1]))
 
 
 if __name__ == '__main__':

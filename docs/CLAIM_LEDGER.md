@@ -1125,7 +1125,21 @@ gives the adversary's hard branch at each round. Literal enumeration covers
 rooted-copy exclusion threshold at depths 7 and 10, and the two-round
 capacity criterion at depths 7 and 9. Depth 7 with two rounds requires 22
 probes, while depth 10 with three rounds requires 29. These query counts
-concern the declared observation interface. Intermediate-round IC resource
-measurements and external replication remain open.
+concern the declared observation interface. The native resource counts
+are recorded separately. Third-party replication remains open.
 [Proof and challenge protocol](OBSERVER_ROUND_COMPLEXITY.md) ·
 [Recomputable evidence](../results/observer_rounds.json)
+
+## AK. Primitive resources for batched prefix observation
+
+A single primitive interaction net implements logically batched requests
+using serialized ready gates and native continuation selection. The
+protocol and implementation were published before the main and holdout
+runs. All 408 main cases and 168 holdout cases passed under the declared
+three schedules. Reversing equally query-optimal blocks changed both work
+and peak cells in all 54 paired cases. In this compiler, plans with the
+same depth, probe count, and round count have an exact difference in
+initial size of `2(2^b' − 2^b)` for final block lengths `b` and `b'`.
+The measured peak equals initial size in the archived runs. The evidence
+concerns symbolic primitive resources for the specified implementations.
+[Protocol](OBSERVER_NATIVE_PROTOCOL.md) · [Results and replay](OBSERVER_NATIVE_RESULTS.md)

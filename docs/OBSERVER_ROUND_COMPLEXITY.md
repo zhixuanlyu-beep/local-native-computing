@@ -179,7 +179,7 @@ contains a rooted copy of `B_h`. The prefixes and reply groups suffice
 for a reviewer to check the rooted-copy claim independently.
 
 The deduction and the finite report apply to worst-case noiseless
-identification in the declared interface. The measured M21–M25 primitive
-interactions and live cells concern their existing strategies. A native
-implementation of the intermediate rounds, including the cost to store
-and erase unused branches, and external replication remain open.
+identification in the declared interface. The [native batched observer
+experiment](OBSERVER_NATIVE_RESULTS.md) measures the cost of storing and
+erasing prewired alternatives in a particular compiler. Third-party
+replication and measurements of physical latency remain open.

@@ -140,13 +140,15 @@ prove all-schedule behavior, or unfold the complete feedback compiler.
 
 ```sh
 python tests/size_family_integrity.py
-python ic_size_family_audit.py --report results/size_family_audit.json
-python ic_size_family_audit.py --verify-report results/size_family_audit.json
+python ic_size_family_audit.py --report results/size_family_generated.json
+python -m tests.legacy_family_archive tree
 ```
 
 Verification rebuilds every case, reruns primitive rules, checks whole outputs,
 and compares every report field and pair sequence. Source SHA-256 bindings cover
-the audit, reducer, tree helper and strict JSON reader. This is finite
+the audit, reducer, tree helper and strict JSON reader. The legacy replay
+reconstructs the exact fingerprinted files in a temporary directory when
+checkout line endings differ. This is finite
 reproducible evidence; [input validation](EVIDENCE_INPUTS.md) describes rejected
 malformed report inputs.
 

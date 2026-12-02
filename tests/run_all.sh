@@ -96,3 +96,5 @@ python -m unittest tests.observer_native_integrity -v
 python -m observer_native.campaign --verify results/observer_native/pilot.json.gz --workers 1
 python -m unittest tests.observer_compact_integrity -v
 python -m observer_native.compact_campaign --verify results/observer_native/compact-pilot.json.gz --workers 1
+python -m unittest tests.observer_predicate_integrity -v
+python -m observer_native.predicate_campaign --verify results/observer_native/predicate-pilot.json.gz --workers 1

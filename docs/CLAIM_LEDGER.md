@@ -1143,3 +1143,16 @@ initial size of `2(2^b' − 2^b)` for final block lengths `b` and `b'`.
 The measured peak equals initial size in the archived runs. The evidence
 concerns symbolic primitive resources for the specified implementations.
 [Protocol](OBSERVER_NATIVE_PROTOCOL.md) · [Results and replay](OBSERVER_NATIVE_RESULTS.md)
+
+## AL. Compact addressing for batched observation
+
+Rewiring each request selector to its addressed path changes its initial
+size from `2(2^d−2)` to `2d`. The balanced response table adds one gamma
+and one epsilon per executed request. Exact initial-cell and work
+differences match 72 same-contract cases at depths 3 and 7. All 108
+compact cases pass, including 18 cases at depth 10 with 29 probes each,
+at most 284,890 peak cells and 348,817 rewrites. A full-query depth-3
+control shows that compact addressing can save initial cells and still
+increase work. The result concerns the two declared layouts and primitive
+resource budgets. The reply table is still replicated per request.
+[Frozen protocol](OBSERVER_COMPACT_PROTOCOL.md) · [Proof, measurements and replay](OBSERVER_COMPACT_RESULTS.md)

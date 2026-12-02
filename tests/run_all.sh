@@ -64,7 +64,7 @@ python ic_coherent_feedback.py --input 0
 python ic_coherent_feedback.py --input 2
 python ic_coherent_feedback.py --verify-report results/coherent_feedback_81.json.gz --replay-trace results/coherent_feedback_81.ictrace.gz --verify-final results/coherent_feedback_81.final.json.gz
 python lafont_sigma_width_audit.py
-python lafont_phi_psi_split.py
+python -m tests.legacy_family_archive phi-psi
 python lafont_macro_budget_v2.py
 python tests/localization_backend_integrity.py
 python tests/localization_integrity.py
@@ -81,7 +81,7 @@ python tests/m14_integrity.py
 python tests/m15_baseline_integrity.py
 python ic_m15_baseline.py --verify
 python tests/m15_integrity.py
-python ic_m15_baseline.py --replay
+python -m tests.m15_archive_guard
 python tests/m16_integrity.py
 python -m ic_m16 --verify-report results/m16_end_to_end.json.gz
 python -m unittest tests.m17_attribution_integrity -v
@@ -94,3 +94,5 @@ python -m ic_observer_rounds --verify results/observer_rounds.json
 python -m unittest tests.observer_round_integrity -v
 python -m unittest tests.observer_native_integrity -v
 python -m observer_native.campaign --verify results/observer_native/pilot.json.gz --workers 1
+python -m unittest tests.observer_compact_integrity -v
+python -m observer_native.compact_campaign --verify results/observer_native/compact-pilot.json.gz --workers 1

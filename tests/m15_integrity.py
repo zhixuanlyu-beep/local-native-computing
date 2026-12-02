@@ -15,6 +15,7 @@ import ic_m15
 import ic_m15_evidence as evidence
 from ic_result_controlled_library import load_control_library
 from source_ic_coherent_compiler import CoherentICCompiler
+from tests.m15_archive_guard import restored_accepted_trace
 
 
 def case(name):
@@ -321,34 +322,36 @@ class Falsifiers(unittest.TestCase):
         if not evidence.REPORT.exists():
             self.skipTest("full M15 archive has not been generated yet")
         report = read_json(evidence.REPORT)
-        self.assertEqual(evidence.verify_report(report), 54)
-        changed = deepcopy(report)
-        changed["cases"][0]["record"]["decoded_results"] = [["BR", 0, 1]]
-        with self.assertRaises(ValueError):
-            evidence.verify_report(changed)
+        with restored_accepted_trace():
+            self.assertEqual(evidence.verify_report(report), 54)
+            changed = deepcopy(report)
+            changed["cases"][0]["record"]["decoded_results"] = [["BR", 0, 1]]
+            with self.assertRaises(ValueError):
+                evidence.verify_report(changed)
 
     def test_batch_digest_and_resource_mutations_are_rejected(self):
         if not evidence.REPORT.exists():
             self.skipTest("full M15 archive has not been generated yet")
         report = read_json(evidence.REPORT)
-        mutations = (
-            ("trace batch", lambda row: row["trace"]["batches"][0].__setitem__(
-                "sha256", "0" * 64)),
-            ("peak", lambda row: row["resources"].__setitem__("peak_live_cells", 0)),
-            ("stage cells", lambda row: row["stages"][0].__setitem__(
-                "stage_cells_count", row["stages"][0]["stage_cells_count"] + 1)),
-        )
-        for label, edit in mutations:
-            with self.subTest(label=label):
-                changed = deepcopy(report)
-                edit(changed["cases"][0]["record"])
-                with self.assertRaises(ValueError):
-                    evidence.verify_report(changed)
-        changed = deepcopy(report)
-        changed["negative_probes"]["premature_handoff"]["certificate"] = {
-            "case": "forged"}
-        with self.assertRaises(ValueError):
-            evidence.verify_report(changed)
+        with restored_accepted_trace():
+            mutations = (
+                ("trace batch", lambda row: row["trace"]["batches"][0].__setitem__(
+                    "sha256", "0" * 64)),
+                ("peak", lambda row: row["resources"].__setitem__("peak_live_cells", 0)),
+                ("stage cells", lambda row: row["stages"][0].__setitem__(
+                    "stage_cells_count", row["stages"][0]["stage_cells_count"] + 1)),
+            )
+            for label, edit in mutations:
+                with self.subTest(label=label):
+                    changed = deepcopy(report)
+                    edit(changed["cases"][0]["record"])
+                    with self.assertRaises(ValueError):
+                        evidence.verify_report(changed)
+            changed = deepcopy(report)
+            changed["negative_probes"]["premature_handoff"]["certificate"] = {
+                "case": "forged"}
+            with self.assertRaises(ValueError):
+                evidence.verify_report(changed)
 
 
 if __name__ == "__main__":

@@ -104,6 +104,10 @@ The completed run used the same cases, code, and per-case limits in
 separate shards, saving each result before moving to the next case.
 The canonical report was assembled in the original case order.
 
+The [compact-address follow-up](OBSERVER_COMPACT_RESULTS.md) uses the
+same observation contract and measures the effect of changing request
+and menu wiring, including cases at depths 8 and 10.
+
 ## Why the number of initial cells changes
 
 For two plans at the same depth with the same probe count `q` and the

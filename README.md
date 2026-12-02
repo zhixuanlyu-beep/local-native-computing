@@ -39,6 +39,9 @@ It archives finite checks of the proof and the batch strategy.
 [Native batched observation](docs/OBSERVER_NATIVE_RESULTS.md) compiles the
 strategy into one primitive interaction net and measures how block order
 affects work and live cells under the same query budget.
+[Compact addressing](docs/OBSERVER_COMPACT_RESULTS.md) derives exact
+changes in initial cells and primitive work and replay-tests the
+29-query, three-round observer through depth 10.
 
 The earlier route supplies the underlying obligations:
 

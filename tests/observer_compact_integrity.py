@@ -6,6 +6,7 @@ from unittest.mock import patch
 from ic_primitive_port_verifier import Net
 from ic_scale.storage import read
 from lafont_ic_macro_builder import macro_connect
+from observer_native.campaign import execute_case as legacy_execute
 from observer_native.compact_campaign import PROTOCOL, execute, inventory, layout_delta
 from observer_native.compact_selector import build_selector
 
@@ -67,6 +68,28 @@ class CompactObserverIntegrity(unittest.TestCase):
             row = execute((case, protocol['budget'], protocol['case_seconds']))
         self.assertEqual(row['status'], 'failed')
         self.assertRegex(row['reason'], 'transcript|expected probe')
+
+    def test_exact_work_delta_on_additional_plans(self):
+        protocol = read(PROTOCOL)
+        controls = (('01', [1, 1]), ('101', [3]), ('1001', [2, 2]), ('1001', [1, 3]))
+        for hidden, blocks in controls:
+            depth = len(hidden)
+            case = {'depth': depth, 'hidden': hidden, 'blocks': blocks, 'strategy': 'control',
+                    'schedule': 'lifo', 'seed': None, 'id': 'additional-work-control'}
+            job = case, protocol['budget'], protocol['case_seconds']
+            previous = legacy_execute(job)
+            compact = execute(job)
+            self.assertEqual(previous['status'], 'passed', previous['reason'])
+            self.assertEqual(compact['status'], 'passed', compact['reason'])
+            queries = compact['result']['probe_count']
+            self.assertEqual(compact['result']['output'], previous['result']['output'])
+            queries_in_graph = 2**depth - 1
+            per_selector_delta = 2 * (depth - queries_in_graph + 1)
+            expected_work_delta = (queries_in_graph - queries) * per_selector_delta + 2 * queries
+            changes = {'I': queries_in_graph * per_selector_delta + 2 * queries,
+                       'W': expected_work_delta, 'A': 2 * expected_work_delta, 'F': 0}
+            for metric, delta in changes.items():
+                self.assertEqual(compact['cost'][metric] - previous['cost'][metric], delta)
 
 
 if __name__ == '__main__':

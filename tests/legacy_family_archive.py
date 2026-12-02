@@ -1,4 +1,4 @@
-"""Reconstruct the exact source bytes bound by the two size-family archives."""
+"""Run historical checks with their archived bytes intact."""
 
 import argparse
 from hashlib import sha256
@@ -46,7 +46,21 @@ def replay(family):
                               cwd=snapshot, env=env).returncode
 
 
+def replay_phi_psi():
+    script = 'lafont_phi_psi_split.py'
+    artifact = 'lafont_15_rules_phi_psi_split.json'
+    with TemporaryDirectory(prefix='ic-source-split-') as directory:
+        snapshot = Path(directory)
+        (snapshot / script).write_bytes((ROOT / script).read_bytes())
+        env = {**os.environ, 'PYTHONPATH': str(ROOT)}
+        subprocess.run([sys.executable, str(snapshot / script)], cwd=snapshot, env=env, check=True)
+        if loads((snapshot / artifact).read_bytes()) != loads((ROOT / artifact).read_bytes()):
+            raise ValueError('Lafont source-split result differs from the bound ruleset')
+    return 0
+
+
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('family', choices=ARCHIVES)
-    raise SystemExit(replay(parser.parse_args().family))
+    parser.add_argument('family', choices=(*ARCHIVES, 'phi-psi'))
+    family = parser.parse_args().family
+    raise SystemExit(replay_phi_psi() if family == 'phi-psi' else replay(family))

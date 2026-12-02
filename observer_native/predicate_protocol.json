@@ -1,0 +1,18 @@
+{
+  "format": "IC-PREFIX-PREDICATE-PROTOCOL-1",
+  "budget": {"interactions": 2000000, "live_cells": 500000},
+  "case_seconds": 45,
+  "schedules": [["fifo", null], ["lifo", null], ["seeded", 17]],
+  "reference_commit": "3a7fb3a72c4bc95f3ceb9b7640b09af856043b54",
+  "cases": [
+    {"depth": 3, "words": "all", "blocks": [[1, 2], [2, 1]], "reference": "compact"},
+    {"depth": 7, "words": ["0010110", "0101001", "1010110", "1101001"],
+     "blocks": [[3, 4], [4, 3]], "reference": "compact"},
+    {"depth": 10, "words": ["0000000000", "0101101001", "1111111111"],
+     "blocks": [[3, 3, 4], [4, 3, 3]], "reference": "compact"},
+    {"depth": 11, "words": ["00000000000", "01011010010", "11111111111"],
+     "blocks": [[3, 4, 4], [4, 4, 3]]},
+    {"depth": 12, "words": ["000000000000", "010110100101", "111111111111"],
+     "blocks": [[4, 4, 4], [3, 3, 3, 3]]}
+  ]
+}

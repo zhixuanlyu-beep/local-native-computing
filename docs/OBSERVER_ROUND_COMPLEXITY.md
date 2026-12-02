@@ -78,9 +78,10 @@ These replacements preserve validity, never increase the number of cuts,
 and never increase the root's rank.
 
 By induction, the residual ranks of the child trees are `min(i, h−1)`
-for `i = 0, …, j−1`. Any `h` of those children, ordered by rank, can supply
-the `h` distinct root branches of `B_h`. Exactly `h−1` attached children
-give the parent rank `h−1` by the same ordering argument. Thus an optimum
+for `i = 0, …, j−1`. In any selection of `h` children, the `s`th smallest
+index is at least `s−1`, so the child at that index can supply `B_(s−1)`.
+With `h−1` attached children the same argument gives rank at least `h−1`,
+and the number of children bounds it above by `h−1`. Thus an optimum
 uses each child's internal optimum and detaches `j−h+1` children at the
 root. This proves the rank induction and the recurrence
 `C_h(j) = ∑_(i<j) C_h(i) + j−h+1` for `j ≥ h`. Starting at `C_h(h) = 1`,

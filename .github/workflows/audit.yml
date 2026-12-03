@@ -63,3 +63,15 @@ jobs:
         run: python -m pip install -r requirements.txt
       - name: Independently reconstruct the native block-transfer matrix
         run: python -m observer_native.stream_campaign --verify results/observer_native/stream-matrix.json.gz --workers 2
+  observer-batch-matrix:
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7.0.1
+      - uses: actions/setup-python@v7.1.0
+        with:
+          python-version: '3.11'
+      - name: Install observer dependencies
+        run: python -m pip install -r requirements.txt
+      - name: Independently reconstruct the native batch-readiness matrix
+        run: python -m observer_native.batch_campaign --verify results/observer_native/batch-matrix.json.gz --workers 2

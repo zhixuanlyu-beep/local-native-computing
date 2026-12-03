@@ -49,6 +49,9 @@ and replay-test two round budgets at depth 12.
 prefix coordinates between rounds in one primitive graph. Its exact cell
 count gives a quadratic resource bound for fixed block widths, with
 registered tests through depth 24.
+[Native batch readiness](docs/OBSERVER_BATCH_RESULTS.md) checks when
+every request of a block is simultaneously active and when the next
+block becomes enabled. A physical all-reply barrier separates blocks.
 
 The earlier route supplies the underlying obligations:
 

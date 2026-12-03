@@ -1188,3 +1188,20 @@ The resource result concerns the compiled gamma/epsilon fragment.
 Terminal equivalence is checked over the registered noiseless matrix
 with serial requests within logical rounds.
 [Registered protocol](OBSERVER_STREAM_PROTOCOL.md) · [Proof, measurements and replay](OBSERVER_STREAM_RESULTS.md)
+
+## AO. Native simultaneous readiness with an all-reply barrier
+
+A balanced request distributor exposes independent principal pairs.
+A joined reply token gates transfer to the next block. A witness
+schedule reaches a cut at which every request in the current block
+is active. The cut-level audit rejects premature activation even
+when the resulting query record and contraction chronology agree
+with the scalar contract. All 168 trials pass, including 126 matched
+serial cases and 42 witness trials. Among the 122 multi-request
+blocks per schedule, simultaneous readiness appears in 122 FIFO,
+34 LIFO, 38 seeded, and 122 witness observations. Depth 24 exhibits
+15 simultaneously ready requests in each round of its width-four
+plan, whose peak is 194,910 cells. The result concerns the symbolic
+graph and its primitive schedules. The witness reduces one pair at
+a time.
+[Registered protocol](OBSERVER_BATCH_PROTOCOL.md) · [Proof, measurements and replay](OBSERVER_BATCH_RESULTS.md)

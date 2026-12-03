@@ -169,3 +169,7 @@ stage digests, ordered native events, and resource ledgers. The verifier
 rebuilds and compares every registered case. An optional
 `--checkpoints DIRECTORY` retains finished cases. Use an empty directory
 to replay them from scratch.
+
+The subsequent [native batch experiment](OBSERVER_BATCH_RESULTS.md)
+uses this archive as its serial reference. It adds a request
+distributor and checks an all-reply barrier at physical activation.

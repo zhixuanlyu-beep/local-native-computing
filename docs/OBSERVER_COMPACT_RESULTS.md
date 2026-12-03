@@ -107,6 +107,10 @@ and the case wall-time cutoff. The exact work-difference formula predicts
 conditional on allowing the oversized initial graph to run. The legacy
 depth-10 costs in this comparison are structural deductions.
 
+The [structured reply-predicate follow-up](OBSERVER_PREDICATE_RESULTS.md)
+reduces the copied reply table and compares the two implementations on
+identical cases at depths 3, 7, and 10.
+
 ## Verification
 
 The literal reducer tests all admissible addresses at depths 1–4 against

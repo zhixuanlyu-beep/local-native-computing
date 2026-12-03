@@ -6,13 +6,16 @@ from unittest.mock import patch
 from ic_m21_runtime import _atom, _erase, _frame
 from ic_native_control_packets import control_packet
 from ic_observer_rounds import words
+from ic_primitive_port_verifier import Net
 from ic_research_artifacts import GraphSpec
 from ic_safe_program_activation import loop, take
 from ic_scale.storage import read
+from ic_schedule_audit import Schedule, ScheduledNet
 from lafont_ic_macro_builder import build_M_star, macro_connect
 from observer_native.predicate import build_observer
 from observer_native.predicate_campaign import PROTOCOL, execute, inventory
 from observer_native.predicate_component import build_component, query_packet
+from observer_native.predicate_splice import PredicateGraphSpec
 
 
 def literal_query(hidden, prefix):
@@ -34,6 +37,17 @@ def literal_query(hidden, prefix):
             return (_atom(net, net.adj['F', 'READY']), _atom(net, net.adj['F', 'BIT']), len(net.nodes))
         net.reduce(*pairs[0])
     raise AssertionError('literal predicate did not reach its terminal')
+
+
+def internal_matchings(ports):
+    if not ports:
+        yield ()
+        return
+    head, *tail = ports
+    yield from internal_matchings(tail)
+    for index, port in enumerate(tail):
+        for rest in internal_matchings(tail[:index] + tail[index + 1:]):
+            yield ((head, port), *rest)
 
 
 class PredicateObserverIntegrity(unittest.TestCase):
@@ -70,6 +84,27 @@ class PredicateObserverIntegrity(unittest.TestCase):
                 literal = execute(job)
             self.assertEqual(literal['status'], 'passed', literal['reason'])
             self.assertEqual(fast, literal)
+
+    def test_all_local_gamma_epsilon_auxiliary_matchings(self):
+        for kinds in (('g', 'g'), ('g', 'e'), ('e', 'e')):
+            ports = [(f'c{index}', port) for index, kind in enumerate(kinds)
+                     if kind == 'g' for port in (1, 2)]
+            for matching in internal_matchings(ports):
+                with self.subTest(kinds=kinds, matching=matching):
+                    net = Net()
+                    left, right = (net.cell(kind) for kind in kinds)
+                    net.link((left, 0), (right, 0))
+                    for a, b in matching:
+                        net.link(a, b)
+                    for cell, port in ports:
+                        if net.adj[cell, port] is None:
+                            net.link((cell, port), net.boundary(f'{cell}-{port}'))
+                    plain = GraphSpec.from_net(net).instantiate(ScheduledNet(Schedule()))
+                    direct = PredicateGraphSpec.from_net(net).instantiate(ScheduledNet(Schedule()))
+                    for candidate in (plain, direct):
+                        candidate.reduce(*candidate.next_active())
+                    self.assertEqual(GraphSpec.from_net(direct), GraphSpec.from_net(plain))
+                    self.assertEqual(direct.statistics(), plain.statistics())
 
     def test_changed_query_operand_is_rejected(self):
         protocol = read(PROTOCOL)

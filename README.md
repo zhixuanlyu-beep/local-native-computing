@@ -42,6 +42,9 @@ affects work and live cells under the same query budget.
 [Compact addressing](docs/OBSERVER_COMPACT_RESULTS.md) derives exact
 changes in initial cells and primitive work and replay-tests the
 29-query, three-round observer through depth 10.
+[Structured reply predicates](docs/OBSERVER_PREDICATE_RESULTS.md) replace
+the per-request table with coordinate tests, prove cell and work bounds,
+and replay-test two round budgets at depth 12.
 
 The earlier route supplies the underlying obligations:
 

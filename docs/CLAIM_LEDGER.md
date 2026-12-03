@@ -1156,3 +1156,19 @@ control shows that compact addressing can save initial cells and still
 increase work. The result concerns the two declared layouts and primitive
 resource budgets. The reply table is still replicated per request.
 [Frozen protocol](OBSERVER_COMPACT_PROTOCOL.md) · [Proof, measurements and replay](OBSERVER_COMPACT_RESULTS.md)
+
+## AM. Structured native prefix predicates
+
+One coordinate menu for each hidden bit implements the `p1` test by
+equality and a wildcard, with native conjunction and the existing
+reply packet. The hidden-component size is `q(30d+6)` for `q` issued
+probes at depth `d`. Initial size has a closed form. The gamma/epsilon
+fragment gives `P=I` and guarantees termination within `3I/2` rewrites.
+All 126 registered cases pass, including 90 exact output comparisons
+with compact addressing. Depth 12 uses at most 426,542 peak cells and
+495,300 rewrites across the declared three-round and four-round plans.
+Depth 3 records a measured overhead for the structured compiler. The
+remaining prewired observer scales with the number of admissible
+prefixes. The matrix concerns deterministic noiseless observations
+and symbolic primitive execution.
+[Registered protocol](OBSERVER_PREDICATE_PROTOCOL.md) · [Proof, measurements and replay](OBSERVER_PREDICATE_RESULTS.md)

@@ -45,6 +45,10 @@ changes in initial cells and primitive work and replay-tests the
 [Structured reply predicates](docs/OBSERVER_PREDICATE_RESULTS.md) replace
 the per-request table with coordinate tests, prove cell and work bounds,
 and replay-test two round budgets at depth 12.
+[Native block transfer](docs/OBSERVER_STREAM_RESULTS.md) carries learned
+prefix coordinates between rounds in one primitive graph. Its exact cell
+count gives a quadratic resource bound for fixed block widths, with
+registered tests through depth 24.
 
 The earlier route supplies the underlying obligations:
 

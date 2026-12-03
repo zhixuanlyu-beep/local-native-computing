@@ -138,3 +138,7 @@ resource ledgers. Complete records can be checkpointed with
 `--checkpoints DIRECTORY`. Use a fresh directory for an independent
 rerun. Both layouts still issue serial requests inside each logical
 round. The structured compiler still prewires all possible prefixes.
+
+The subsequent [block-transfer experiment](OBSERVER_STREAM_RESULTS.md)
+uses this same predicate with a different observer layout. Its registered
+comparison binds the archive on this page as the reference.

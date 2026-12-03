@@ -1172,3 +1172,19 @@ remaining prewired observer scales with the number of admissible
 prefixes. The matrix concerns deterministic noiseless observations
 and symbolic primitive execution.
 [Registered protocol](OBSERVER_PREDICATE_PROTOCOL.md) · [Proof, measurements and replay](OBSERVER_PREDICATE_RESULTS.md)
+
+## AN. Native transfer of learned prefix blocks
+
+A native bundle carries a learned block's coordinates into later query
+arguments and retained tags. The consumed bundle also releases the
+next logical round. The exact cell count gives `P=I=Θ(d²)` and
+`W=O(d²)` for fixed maximum block width. For a given multiset of
+widths, sorting them from smallest to largest minimizes peak cells.
+All 126 registered cases pass, including 90 exact output comparisons
+with the structured predicate observer. At depth 24, six rounds use
+90 probes, 194,770 peak cells, and at most 198,100 rewrites. Eight
+rounds use 56 probes, 87,038 peak cells, and at most 82,642 rewrites.
+The resource result concerns the compiled gamma/epsilon fragment.
+Terminal equivalence is checked over the registered noiseless matrix
+with serial requests within logical rounds.
+[Registered protocol](OBSERVER_STREAM_PROTOCOL.md) · [Proof, measurements and replay](OBSERVER_STREAM_RESULTS.md)

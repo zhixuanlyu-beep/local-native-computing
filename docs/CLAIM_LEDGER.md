@@ -1205,3 +1205,20 @@ plan, whose peak is 194,910 cells. The result concerns the symbolic
 graph and its primitive schedules. The witness reduces one pair at
 a time.
 [Registered protocol](OBSERVER_BATCH_PROTOCOL.md) · [Proof, measurements and replay](OBSERVER_BATCH_RESULTS.md)
+
+## AP. Exact primitive span and balanced transfer frames
+
+In a synchronous unit-wave model, every enabled principal pair can
+be moved earlier by commutation. Taking the entire eligible frontier
+therefore yields the minimum wave count of a fixed terminating graph.
+The pilot compares literal wave snapshots and enumerates small
+partial-wave schedules. Rebalancing a mirrored transfer frame changes
+its ready-token lag from `L−1` to `floor(log2(L))` for `L` leaves.
+Across all 42 matched triples, the two batch layouts have identical
+initial cells, peak and primitive work. The depth-24 six-round plan
+falls from 2,035 to 273 whole-graph waves, and the eight-round plan
+from 1,476 to 346. The depth-24 prediction holds in all six comparisons.
+Bounded-width plans still have quadratic span on all-one words due
+to the predicate's argument comb. The results concern abstract
+dependency time under the declared unit-wave model.
+[Registered protocol](OBSERVER_SPAN_PROTOCOL.md) · [Proof, measurements and replay](OBSERVER_SPAN_RESULTS.md)

@@ -129,3 +129,7 @@ the cases from scratch while retaining finished records. The archive
 binds the frozen cases, the serial reference and compiler sources,
 each request and reply anchor, each activation cut, and primitive
 trace digests.
+
+The subsequent [span experiment](OBSERVER_SPAN_RESULTS.md) uses
+this observer as a frozen reference. It tests how two graph layouts
+with identical work can differ in whole-graph dependency time.

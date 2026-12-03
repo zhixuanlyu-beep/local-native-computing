@@ -52,6 +52,9 @@ registered tests through depth 24.
 [Native batch readiness](docs/OBSERVER_BATCH_RESULTS.md) checks when
 every request of a block is simultaneously active and when the next
 block becomes enabled. A physical all-reply barrier separates blocks.
+[Native observer span](docs/OBSERVER_SPAN_RESULTS.md) compares whole-graph
+dependency time and balances the prefix transfer frames without adding
+cells to the batch observer.
 
 The earlier route supplies the underlying obligations:
 

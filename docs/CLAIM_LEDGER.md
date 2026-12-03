@@ -1113,3 +1113,129 @@ Direct assembly qualifies against M15 with **3,006 fewer interactions**,
 distribution reduced interactions by six and raised the worst peak to
 **130,042**, outside the resource criterion. [Methods and replay commands](M17_M18_NATIVE_COST.md) ·
 [Cost evidence](../results/m18_cost_experiments.json.gz)
+
+## AJ. Round complexity of the prefix observer
+
+For the M22 stateless prefix reply function, deterministic identification
+of every hidden depth-`d` word in at most `r` batches has an exact worst-case
+cost. With `d = ar + t` and `0 ≤ t < r`, it is
+`(r−t)(2^a−1) + t(2^(a+1)−1)` probes. A surviving rooted binomial subtree
+gives the adversary's hard branch at each round. Literal enumeration covers
+32,906 first batches through depth 4. Separate dynamic programs check the
+rooted-copy exclusion threshold at depths 7 and 10, and the two-round
+capacity criterion at depths 7 and 9. Depth 7 with two rounds requires 22
+probes, while depth 10 with three rounds requires 29. These query counts
+concern the declared observation interface. The native resource counts
+are recorded separately. Third-party replication remains open.
+[Proof and challenge protocol](OBSERVER_ROUND_COMPLEXITY.md) ·
+[Recomputable evidence](../results/observer_rounds.json)
+
+## AK. Primitive resources for batched prefix observation
+
+A single primitive interaction net implements logically batched requests
+using serialized ready gates and native continuation selection. The
+protocol and implementation were published before the main and holdout
+runs. All 408 main cases and 168 holdout cases passed under the declared
+three schedules. Reversing equally query-optimal blocks changed both work
+and peak cells in all 54 paired cases. In this compiler, plans with the
+same depth, probe count, and round count have an exact difference in
+initial size of `2(2^b' − 2^b)` for final block lengths `b` and `b'`.
+The measured peak equals initial size in the archived runs. The evidence
+concerns symbolic primitive resources for the specified implementations.
+[Protocol](OBSERVER_NATIVE_PROTOCOL.md) · [Results and replay](OBSERVER_NATIVE_RESULTS.md)
+
+## AL. Compact addressing for batched observation
+
+Rewiring each request selector to its addressed path changes its initial
+size from `2(2^d−2)` to `2d`. The balanced response table adds one gamma
+and one epsilon per executed request. Exact initial-cell and work
+differences match 72 same-contract cases at depths 3 and 7. All 108
+compact cases pass, including 18 cases at depth 10 with 29 probes each,
+at most 284,890 peak cells and 348,817 rewrites. A full-query depth-3
+control shows that compact addressing can save initial cells and still
+increase work. The result concerns the two declared layouts and primitive
+resource budgets. The reply table is still replicated per request.
+[Frozen protocol](OBSERVER_COMPACT_PROTOCOL.md) · [Proof, measurements and replay](OBSERVER_COMPACT_RESULTS.md)
+
+## AM. Structured native prefix predicates
+
+One coordinate menu for each hidden bit implements the `p1` test by
+equality and a wildcard, with native conjunction and the existing
+reply packet. The hidden-component size is `q(30d+6)` for `q` issued
+probes at depth `d`. Initial size has a closed form. The gamma/epsilon
+fragment gives `P=I` and guarantees termination within `3I/2` rewrites.
+All 126 registered cases pass, including 90 exact output comparisons
+with compact addressing. Depth 12 uses at most 426,542 peak cells and
+495,300 rewrites across the declared three-round and four-round plans.
+Depth 3 records a measured overhead for the structured compiler. The
+remaining prewired observer scales with the number of admissible
+prefixes. The matrix concerns deterministic noiseless observations
+and symbolic primitive execution.
+[Registered protocol](OBSERVER_PREDICATE_PROTOCOL.md) · [Proof, measurements and replay](OBSERVER_PREDICATE_RESULTS.md)
+
+## AN. Native transfer of learned prefix blocks
+
+A native bundle carries a learned block's coordinates into later query
+arguments and retained tags. The consumed bundle also releases the
+next logical round. The exact cell count gives `P=I=Θ(d²)` and
+`W=O(d²)` for fixed maximum block width. For a given multiset of
+widths, sorting them from smallest to largest minimizes peak cells.
+All 126 registered cases pass, including 90 exact output comparisons
+with the structured predicate observer. At depth 24, six rounds use
+90 probes, 194,770 peak cells, and at most 198,100 rewrites. Eight
+rounds use 56 probes, 87,038 peak cells, and at most 82,642 rewrites.
+The resource result concerns the compiled gamma/epsilon fragment.
+Terminal equivalence is checked over the registered noiseless matrix
+with serial requests within logical rounds.
+[Registered protocol](OBSERVER_STREAM_PROTOCOL.md) · [Proof, measurements and replay](OBSERVER_STREAM_RESULTS.md)
+
+## AO. Native simultaneous readiness with an all-reply barrier
+
+A balanced request distributor exposes independent principal pairs.
+A joined reply token gates transfer to the next block. A witness
+schedule reaches a cut at which every request in the current block
+is active. The cut-level audit rejects premature activation even
+when the resulting query record and contraction chronology agree
+with the scalar contract. All 168 trials pass, including 126 matched
+serial cases and 42 witness trials. Among the 122 multi-request
+blocks per schedule, simultaneous readiness appears in 122 FIFO,
+34 LIFO, 38 seeded, and 122 witness observations. Depth 24 exhibits
+15 simultaneously ready requests in each round of its width-four
+plan, whose peak is 194,910 cells. The result concerns the symbolic
+graph and its primitive schedules. The witness reduces one pair at
+a time.
+[Registered protocol](OBSERVER_BATCH_PROTOCOL.md) · [Proof, measurements and replay](OBSERVER_BATCH_RESULTS.md)
+
+## AP. Exact primitive span and balanced transfer frames
+
+In a synchronous unit-wave model, every enabled principal pair can
+be moved earlier by commutation. Taking the entire eligible frontier
+therefore yields the minimum wave count of a fixed terminating graph.
+The pilot compares literal wave snapshots and enumerates small
+partial-wave schedules. Rebalancing a mirrored transfer frame changes
+its ready-token lag from `L−1` to `floor(log2(L))` for `L` leaves.
+Across all 42 matched triples, the two batch layouts have identical
+initial cells, peak and primitive work. The depth-24 six-round plan
+falls from 2,035 to 273 whole-graph waves, and the eight-round plan
+from 1,476 to 346. The depth-24 prediction holds in all six comparisons.
+Bounded-width plans still have quadratic span on all-one words due
+to the predicate's argument comb. The results concern abstract
+dependency time under the declared unit-wave model.
+[Registered protocol](OBSERVER_SPAN_PROTOCOL.md) · [Proof, measurements and replay](OBSERVER_SPAN_RESULTS.md)
+
+## AQ. Logarithmic predicate stages with complete retirement
+
+Balancing the coordinate frames removes the remaining comb on the
+critical path. Two compiled layouts have worst-case `Θ(d log d)`
+whole-graph span for bounded block widths in the ideal wave model.
+Their work remains quadratic. The frame layout retains the existing
+control chain, whose selectors can resolve together because suffix
+continuations occupy data ports. The strict layout adds a balanced
+Boolean tree and requires both inputs at every node.
+All 90 registered runs pass. The depth-24 speed prediction for
+strict conjunction is falsified in all six pairs. Frame balancing
+takes 164–165 waves for six rounds and 201–202 for eight rounds
+while preserving work and peak. A delayed-input control confirms
+the strict layout's stronger physical reply guarantee. At depth 48
+this layout takes 1,463 waves, including complete graph retirement.
+[Registered protocol](OBSERVER_LOGIC_SPAN_PROTOCOL.md) · [Proof, measurements and replay](OBSERVER_LOGIC_SPAN_RESULTS.md)

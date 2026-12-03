@@ -33,6 +33,31 @@ observer can distinguish with passive, fixed, and response-driven probes.
 [M22–M25](docs/M22_M25_SCALE_BENCHMARK.md) extends these measurements across
 observer depth, reuse volume, and dataflow length with independent replay and
 budget-based strategy selection.
+[Observer round complexity](docs/OBSERVER_ROUND_COMPLEXITY.md) proves the
+exact query cost of the prefix interface at every depth and round budget.
+It archives finite checks of the proof and the batch strategy.
+[Native batched observation](docs/OBSERVER_NATIVE_RESULTS.md) compiles the
+strategy into one primitive interaction net and measures how block order
+affects work and live cells under the same query budget.
+[Compact addressing](docs/OBSERVER_COMPACT_RESULTS.md) derives exact
+changes in initial cells and primitive work and replay-tests the
+29-query, three-round observer through depth 10.
+[Structured reply predicates](docs/OBSERVER_PREDICATE_RESULTS.md) replace
+the per-request table with coordinate tests, prove cell and work bounds,
+and replay-test two round budgets at depth 12.
+[Native block transfer](docs/OBSERVER_STREAM_RESULTS.md) carries learned
+prefix coordinates between rounds in one primitive graph. Its exact cell
+count gives a quadratic resource bound for fixed block widths, with
+registered tests through depth 24.
+[Native batch readiness](docs/OBSERVER_BATCH_RESULTS.md) checks when
+every request of a block is simultaneously active and when the next
+block becomes enabled. A physical all-reply barrier separates blocks.
+[Native observer span](docs/OBSERVER_SPAN_RESULTS.md) compares whole-graph
+dependency time and balances the prefix transfer frames without adding
+cells to the batch observer.
+[Balanced predicate span](docs/OBSERVER_LOGIC_SPAN_RESULTS.md) compares
+balanced coordinate frames with a strict Boolean tree, measures complete
+normalization through depth 48, and bounds the span for fixed block width.
 
 The earlier route supplies the underlying obligations:
 
@@ -191,9 +216,9 @@ python source_feedback_audit.py
 python ic_primitive_port_verifier.py
 python ic_gamma_tree_copy_demo.py
 python tests/size_family_integrity.py
-python ic_size_family_audit.py --verify-report results/size_family_audit.json
+python -m tests.legacy_family_archive tree
 python tests/boolean_size_family_integrity.py
-python ic_boolean_size_family.py --verify-report results/boolean_size_family.json
+python -m tests.legacy_family_archive boolean
 python ic_reduced_package_copy_demo.py
 python ic_tree_erase_demo.py
 python source_ic_structure_encoding.py

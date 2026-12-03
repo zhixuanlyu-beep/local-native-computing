@@ -34,6 +34,9 @@ digest. `--restore` writes the original bytes only to a new path and refuses to
 overwrite an existing trace. `--replay` verifies the pack and uses an existing
 byte-identical canonical trace if one is present. Otherwise it restores the
 trace temporarily for the existing M15 verifier and removes it afterwards.
+The full test suite uses the same verified restoration for its archived
+report checks and its primitive replay. Those steps share a process lock
+while the canonical trace path is in use.
 
 The flat `results/m15_native_dataflow.ictrace.gz` is ignored so the pack remains
 the reproducible source of the large artifact. Removing it after a successful

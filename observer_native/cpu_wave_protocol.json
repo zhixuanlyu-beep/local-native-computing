@@ -1,0 +1,17 @@
+{
+  "format": "IC-CPU-WAVE-PROTOCOL-1",
+  "reference_commit": "7a1622d5dd502f41228342cb33bec992574e295b",
+  "reference_sha256": "016f32c99053df2ddc37031aeeaf58398819e1e06604292d30f64974481d3787",
+  "workers": [1, 2, 4],
+  "parallel_min_terminals_per_worker": 32,
+  "benchmark_passes": [[1, 2, 4], [2, 4, 1], [4, 1, 2], [4, 2, 1], [2, 1, 4], [1, 4, 2]],
+  "frontier_cases": [
+    {"depth": 3, "rounds": 2, "word": "010", "layouts": ["frame", "strict"], "both_plans": true},
+    {"depth": 7, "rounds": 2, "word": "0010110", "layouts": ["frame", "strict"], "both_plans": true},
+    {"depth": 24, "rounds": 6, "word": "one", "layouts": ["frame", "strict"]},
+    {"depth": 24, "rounds": 8, "word": "one", "layouts": ["frame", "strict"]},
+    {"depth": 48, "rounds": 24, "word": "one", "layouts": ["strict"]}
+  ],
+  "benchmark_depths": [24, 48],
+  "prediction_speedup": 1.1
+}

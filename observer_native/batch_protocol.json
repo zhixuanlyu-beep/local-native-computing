@@ -1,0 +1,19 @@
+{
+  "format": "IC-PREFIX-BATCH-PROTOCOL-1",
+  "budget": {"interactions": 2000000, "live_cells": 500000},
+  "case_seconds": 45,
+  "schedules": [["fifo", null], ["lifo", null], ["seeded", 17], ["witness", null]],
+  "reference_commit": "41636788c94d8a9e12d7d7ab38937c721e50a063",
+  "reference_sha256": "26e62bbc1f26e0dccf33b94cf50063fbd07ccd026e0ff695726800a43db1b8a4",
+  "cases": [
+    {"depth": 3, "words": "all", "blocks": [[1, 2], [2, 1]], "reference": "stream"},
+    {"depth": 7, "words": ["0010110", "0101001", "1010110", "1101001"],
+     "blocks": [[3, 4], [4, 3]], "reference": "stream"},
+    {"depth": 12, "words": ["000000000000", "010110100101", "111111111111"],
+     "blocks": [[4, 4, 4], [3, 3, 3, 3]], "reference": "stream"},
+    {"depth": 16, "words": ["0000000000000000", "0101101001010011", "1111111111111111"],
+     "blocks": [[4, 4, 4, 4], [3, 3, 3, 3, 4]], "reference": "stream"},
+    {"depth": 24, "words": ["000000000000000000000000", "010110100101001110100110", "111111111111111111111111"],
+     "blocks": [[4, 4, 4, 4, 4, 4], [3, 3, 3, 3, 3, 3, 3, 3]], "reference": "stream"}
+  ]
+}

@@ -1222,3 +1222,20 @@ Bounded-width plans still have quadratic span on all-one words due
 to the predicate's argument comb. The results concern abstract
 dependency time under the declared unit-wave model.
 [Registered protocol](OBSERVER_SPAN_PROTOCOL.md) · [Proof, measurements and replay](OBSERVER_SPAN_RESULTS.md)
+
+## AQ. Logarithmic predicate stages with complete retirement
+
+Balancing the coordinate frames removes the remaining comb on the
+critical path. Two compiled layouts have worst-case `Θ(d log d)`
+whole-graph span for bounded block widths in the ideal wave model.
+Their work remains quadratic. The frame layout retains the existing
+control chain, whose selectors can resolve together because suffix
+continuations occupy data ports. The strict layout adds a balanced
+Boolean tree and requires both inputs at every node.
+All 90 registered runs pass. The depth-24 speed prediction for
+strict conjunction is falsified in all six pairs. Frame balancing
+takes 164–165 waves for six rounds and 201–202 for eight rounds
+while preserving work and peak. A delayed-input control confirms
+the strict layout's stronger physical reply guarantee. At depth 48
+this layout takes 1,463 waves, including complete graph retirement.
+[Registered protocol](OBSERVER_LOGIC_SPAN_PROTOCOL.md) · [Proof, measurements and replay](OBSERVER_LOGIC_SPAN_RESULTS.md)

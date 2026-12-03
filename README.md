@@ -55,6 +55,9 @@ block becomes enabled. A physical all-reply barrier separates blocks.
 [Native observer span](docs/OBSERVER_SPAN_RESULTS.md) compares whole-graph
 dependency time and balances the prefix transfer frames without adding
 cells to the batch observer.
+[Balanced predicate span](docs/OBSERVER_LOGIC_SPAN_RESULTS.md) compares
+balanced coordinate frames with a strict Boolean tree, measures complete
+normalization through depth 48, and bounds the span for fixed block width.
 
 The earlier route supplies the underlying obligations:
 

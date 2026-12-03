@@ -91,3 +91,15 @@ jobs:
         run: python -m pip install -r requirements.txt
       - name: Independently reconstruct the native observer span matrix
         run: python -m observer_native.span_campaign --verify results/observer_native/span-matrix.json.gz --workers 2
+  observer-logic-span-matrix:
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7.0.1
+      - uses: actions/setup-python@v7.1.0
+        with:
+          python-version: '3.11'
+      - name: Install observer dependencies
+        run: python -m pip install -r requirements.txt
+      - name: Independently reconstruct the balanced predicate span matrix
+        run: python -m observer_native.logic_span_campaign --verify results/observer_native/logic-span-matrix.json.gz --workers 2

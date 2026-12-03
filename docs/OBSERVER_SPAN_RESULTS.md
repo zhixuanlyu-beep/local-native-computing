@@ -21,9 +21,12 @@ during a wave become eligible at the next cut. Consider a legal
 schedule ending at a normal form. Every initially active pair must
 occur somewhere because otherwise it would remain active at the
 end. Move each such pair into the first wave. It was already active
-at the initial cut, and commutation preserves every pair that was
-scheduled before its old position. Removing those original later
-occurrences leaves a legal schedule with no additional wave.
+at the initial cut. To move a pair earlier past a wave, apply it
+first and replace the wave by the residuals of its pairs. They are
+active at the new cut, and commutation preserves the graph after
+both operations up to fresh names. The pair can join the first wave
+because it was already active there. Deleting it at its old position
+leaves a legal schedule with no additional wave.
 Repeating the argument after each cut yields the policy that takes
 the entire frontier in every wave. Its wave count is therefore the
 minimum for the fixed graph. Exchanging the order within a frontier
@@ -63,13 +66,20 @@ balanced transfer. Indeed, the comb sum is `2 Σ_i b_i Q_i`, bounded
 below by `d²−Σ_i b_i²` since `2^b−1≥b`. For bounded widths each
 balanced lag is at most logarithmic and there are at most `d` blocks.
 The predicate still unpacks a depth-`d` comb of coordinate arguments
-and folds their controls. On the all-one word, each block has a
-positive probe that must unpack the first coordinate, whose path
-length is `d−1`. The all-reply barrier puts one such path from each
-logical block in succession. The bound from below is quadratic for
-bounded widths, and the existing quadratic work bound also bounds
-span from above. Thus the current balanced graph still has quadratic
-whole-graph span on this input family.
+and folds their controls. On the all-one word, the empty-tail probe
+of every block is positive. Its reply must wait for the leftmost
+coordinate, which has path length `d−1` from its request root. The
+all-reply barrier holds the next block's request behind a launch gate
+until those replies are available. The spans of these paths are
+disjoint across blocks. Width at most `B` gives at least `ceil(d/B)`
+blocks, so the lower bound is quadratic at fixed `B`. The existing
+`W≤3I/2` bound on primitive work is a quadratic upper bound on span.
+Thus this balanced-transfer graph has quadratic whole-graph span on
+the all-one input family.
+
+The [subsequent predicate experiment](OBSERVER_LOGIC_SPAN_RESULTS.md)
+changes the coordinate frames and tests whether the control chain itself
+needs to be balanced in the unit-wave model.
 
 ## Registered results
 

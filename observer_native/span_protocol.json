@@ -1,0 +1,18 @@
+{
+  "format": "IC-PREFIX-SPAN-PROTOCOL-1",
+  "budget": {"interactions": 2000000, "live_cells": 500000},
+  "case_seconds": 45,
+  "layouts": ["serial", "batch", "balanced"],
+  "reference_commit": "2b812d4f73f43ad3d7f54f30b6bd996ada9c392e",
+  "reference_sha256": {
+    "serial": "26e62bbc1f26e0dccf33b94cf50063fbd07ccd026e0ff695726800a43db1b8a4",
+    "batch": "2db7407e3f93a10837bf6284328ef42c0a3898385ec55e602d9305084c7f9e46"
+  },
+  "cases": [
+    {"depth": 3, "words": "all", "blocks": [[1, 2], [2, 1]]},
+    {"depth": 7, "words": ["0010110", "0101001", "1010110", "1101001"], "blocks": [[3, 4], [4, 3]]},
+    {"depth": 12, "words": ["000000000000", "010110100101", "111111111111"], "blocks": [[4, 4, 4], [3, 3, 3, 3]]},
+    {"depth": 16, "words": ["0000000000000000", "0101101001010011", "1111111111111111"], "blocks": [[4, 4, 4, 4], [3, 3, 3, 3, 4]]},
+    {"depth": 24, "words": ["000000000000000000000000", "010110100101001110100110", "111111111111111111111111"], "blocks": [[4, 4, 4, 4, 4, 4], [3, 3, 3, 3, 3, 3, 3, 3]]}
+  ]
+}

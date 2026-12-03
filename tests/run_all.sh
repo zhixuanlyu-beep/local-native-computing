@@ -104,3 +104,5 @@ python -m unittest tests.observer_batch_integrity -v
 python -m observer_native.batch_campaign --verify results/observer_native/batch-pilot.json.gz --workers 1
 python -m unittest tests.observer_span_integrity -v
 python -m observer_native.span_campaign --verify results/observer_native/span-pilot.json.gz --workers 1
+python -m unittest tests.observer_logic_span_integrity -v
+python -m observer_native.logic_span_campaign --verify results/observer_native/logic-span-pilot.json.gz --workers 1

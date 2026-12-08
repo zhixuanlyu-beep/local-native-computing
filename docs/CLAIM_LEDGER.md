@@ -1249,6 +1249,8 @@ The Rust implementation matches all ordered frontiers and terminal
 matchings for 18 registered graphs at one, two and four threads.
 All five measured Windows workloads miss the 1.10× four-thread
 speedup prediction, with paired ratios of 0.486× to 0.808×.
-The timing result covers the declared implementation, workload and
-host. The ideal wave model and the CPU timer measure different costs.
+An independent Linux run reproduces the deterministic evidence and
+also misses all five predictions, at 0.445× to 0.724×. The timing
+result covers the declared implementation, workloads and two hosts.
+The ideal wave model and the CPU timer measure different costs.
 [Registered protocol](OBSERVER_CPU_WAVE_PROTOCOL.md) · [Record and replay](OBSERVER_CPU_WAVE_RESULTS.md)

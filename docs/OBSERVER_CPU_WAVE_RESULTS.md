@@ -92,6 +92,23 @@ does not predict normalization time on this reducer and host.
 The Windows archive SHA-256 is
 `190ab1b6765f48cc6a027d27b43d39528405d92cf5ecff084a6086b4ff6d4364`.
 
+## Independent platform replay
+
+GitHub Actions rebuilt the reducer on an Ubuntu runner with four
+reported and available logical CPUs. It reconstructed all 18 graphs
+and the 54 exact comparisons, and repeated the full set of 90 elapsed
+samples. The deterministic records match the Windows archive.
+Linux four-thread paired ratios range from 0.445× to 0.724×.
+All five predictions miss on this runner as well. The depth-48 median
+resolution phase rises from 2.88 ms to 14.96 ms. The machines have
+different hardware and Rust toolchains, so this replay supports a
+qualitative replication for this implementation and workload set.
+[Linux job](https://github.com/zhixuanlyu-beep/local-native-computing/actions/runs/47970049229/job/147153544496)
+· [Linux raw samples](../results/observer_native/cpu-wave-linux.json.gz)
+
+The Linux archive SHA-256 is
+`fb03db22312fc78b60b776a2d44b054990b63d953d77ce61727e4f22263d909f`.
+
 ## Reproduction
 
 From the repository root, with a Rust toolchain and Python 3.11 or

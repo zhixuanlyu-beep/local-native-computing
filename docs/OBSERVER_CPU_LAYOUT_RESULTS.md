@@ -73,6 +73,34 @@ the archived evidence. The timed measurements use the frozen binary.
 The Windows archive SHA-256 is
 `b18a988552d51c577aae5d1e98685ef91e68ffc91ece603d2bd9369b67cdfae7`.
 
+## Linux replication
+
+The hosted Linux run reconstructed the same exact records for all
+12 graphs and both thread counts before repeating the timing schedule.
+It produced 192 observations across the six matched cases.
+[Successful Linux job](https://github.com/zhixuanlyu-beep/local-native-computing/actions/runs/47976907433/job/147176420124)
+· [Linux raw samples](../results/observer_native/cpu-layout-linux.json.gz)
+
+| Rounds | Hidden word | Frame / strict time, one thread | Frame / strict time, four threads |
+| ---: | --- | ---: | ---: |
+| 6 | All zero | 0.799 | 0.744 |
+| 6 | Mixed | 0.805 | 0.732 |
+| 6 | All one | 0.794 | 0.729 |
+| 8 | All zero | 0.729 | 0.703 |
+| 8 | Mixed | 0.723 | 0.687 |
+| 8 | All one | 0.733 | 0.702 |
+
+The registered Linux prediction holds for all three six-round words.
+At one thread, frame is 1.242× to 1.259× faster across those words.
+The frame graph finishes sooner in all 96 within-pass Linux layout
+comparisons across the tested cases and thread counts. The registered
+Windows prediction holds for two of the three six-round words, where
+strict has the higher symbolic work and wave counts and the lower
+elapsed time. The reversal identifies a limit of those symbolic
+counts as predictors of elapsed time for these layouts. The two hosts
+also differ in CPU environment and compiler, so the reversal is a
+comparison of the recorded configurations. [Published byte and timing-summary checks](OBSERVER_CPU_REPLICATION.md)
+
 ## Reconstruction
 
 From the repository root, use Python 3.11 or later and Rust. On Windows
@@ -86,4 +114,5 @@ python -m observer_native.cpu_layout --binary native/observer_wave/target/releas
 
 `--verify` recreates the exact deterministic records and recomputes the
 archived timing summaries. `--measure-output` records a fresh timing
-sample on the current host.
+sample on the current host. The Linux archive can also be passed to
+`--verify`.

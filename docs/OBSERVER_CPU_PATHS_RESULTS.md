@@ -73,6 +73,31 @@ reduced each list's disjoint union in both modes and checked identical
 frontier and terminal records and the exact bridge ratio on every wave
 of each union. These three unions had no boundary ports.
 
+## Linux replication
+
+The hosted Linux run reconstructed all 18 exact records. Both arms
+preserved the frontier and typed terminal matching. All 2,966 waves
+again gave exactly half as many open bridge visits in the one-walk arm.
+The run repeated the six paired passes on each of the five workloads.
+[Successful Linux job](https://github.com/zhixuanlyu-beep/local-native-computing/actions/runs/47973708082/job/147165814214)
+· [Linux raw samples](../results/observer_native/cpu-paths-linux.json.gz)
+
+| Workload | Resolution speed ratio | Normalization, two walks (ms) | Normalization, one walk (ms) |
+| --- | ---: | ---: | ---: |
+| Depth 24, six rounds, frame | 1.062× | 14.081 | 13.996 |
+| Depth 24, six rounds, strict | 1.085× | 17.414 | 17.279 |
+| Depth 24, eight rounds, frame | 1.053× | 5.519 | 5.512 |
+| Depth 24, eight rounds, strict | 1.141× | 7.628 | 7.453 |
+| Depth 48, twenty-four rounds, strict | 1.142× | 15.834 | 15.566 |
+
+Using the same numerical cutoff for comparison, all five Linux
+workloads reach the `1.05×` resolution ratio. The registered decision
+about Windows remains three of five. The Linux whole-normalization
+medians give speed ratios of 1.001× to 1.024×. The two hosts differ in
+environment and build toolchain. These data give two observations of
+the workload-dependent timing gain from the same exact reduction in
+bridge visits. [Published byte and timing-summary checks](OBSERVER_CPU_REPLICATION.md)
+
 ## Reconstruction
 
 The crate generator verifies the frozen reference hashes before making
@@ -93,4 +118,5 @@ python -m observer_native.cpu_paths --binary ../one-walk-replay/target/release/o
 On Windows use an MSVC developer shell and append `.exe` to the binary
 path. `--verify` reconstructs deterministic evidence and recomputes the
 archived timing summaries. `--measure-output` runs the registered timing
-order again and keeps the new host's raw samples.
+order again and keeps the new host's raw samples. The Linux archive can
+also be passed to `--verify`.

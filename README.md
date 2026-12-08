@@ -76,6 +76,8 @@ back to the coordinator.
 derive an exact bridge-visit saving and measure its effect on CPU time.
 [Interleaved CPU layout rankings](docs/OBSERVER_CPU_LAYOUT_RESULTS.md)
 compare the two predicate layouts at the same round and probe budgets.
+[Published Windows and Linux replications](docs/OBSERVER_CPU_REPLICATION.md)
+link both hosted runs and reproduce the registered timing comparisons.
 
 The earlier route supplies the underlying obligations:
 

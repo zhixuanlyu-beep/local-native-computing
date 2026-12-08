@@ -94,6 +94,7 @@ python -m ic_observer_rounds --verify results/observer_rounds.json
 python -m ic_observer_quotas verify results/observer_quotas.json
 python -m unittest tests.observer_quota_integrity -v
 python -m ic_observer_one_lie verify results/observer_one_lie.json
+python -m observer_native.cpu_replication
 python -m unittest tests.observer_round_integrity -v
 python -m unittest tests.observer_native_integrity -v
 python -m observer_native.campaign --verify results/observer_native/pilot.json.gz --workers 1

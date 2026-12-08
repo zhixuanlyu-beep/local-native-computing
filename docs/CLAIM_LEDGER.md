@@ -1345,3 +1345,20 @@ The finite bound is checked against every full cost profile through
 depth eight and is used in the sparse search through depth twelve. The
 binomial-tree leading constants are still open.
 [Proof, certificate, and falsification](OBSERVER_BINOMIAL_GAP.md)
+
+## AZ. Hosted Linux checks of the one-walk and layout experiments
+
+The hosted one-walk run reproduces all 18 graph records and the exact
+bridge-visit reduction in all 2,966 waves. The Linux resolution ratios
+reach the Windows numerical threshold in five of five workloads. The
+registered Windows decision stays at three of five. The interleaved
+layout run reproduces all 12 graph records at both thread counts and
+favors frame in all 96 paired Linux comparisons. Its registered
+six-round single-thread prediction holds in three of three words. The
+registered strict-favoring Windows prediction holds in two of three.
+These timing comparisons describe the two recorded host and build
+configurations. The report hashes and artifact ZIP digests tie the
+comparisons to the published raw records.
+[One-walk observed results](OBSERVER_CPU_PATHS_RESULTS.md#linux-replication)
+· [Layout observed results](OBSERVER_CPU_LAYOUT_RESULTS.md#linux-replication)
+· [Artifact and archive verification](OBSERVER_CPU_REPLICATION.md)

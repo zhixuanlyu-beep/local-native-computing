@@ -1,0 +1,33 @@
+{
+  "format": "IC-CPU-REPLICATION-SOURCES-1",
+  "studies": {
+    "layout": {
+      "linux": {
+        "artifact_id": 16133336182,
+        "artifact_zip_sha256": "fe06d981d905ca12802a6f6facb2b8645c2497740a8c6c6f0959468d5c19dc0c",
+        "head_sha": "926d392c755902f19f2f596442d7372ac21b9279",
+        "job_id": 147176420124,
+        "report_sha256": "fc5d890bc166e9c96009ca383996d70433bd2eca6ac9d4056a8ad2e99aa8c69a",
+        "run_id": 47976907433
+      },
+      "windows": {
+        "publication_commit": "513fdcc498cb84ece07c792290d59b8b8a1e4ff2",
+        "report_sha256": "b18a988552d51c577aae5d1e98685ef91e68ffc91ece603d2bd9369b67cdfae7"
+      }
+    },
+    "paths": {
+      "linux": {
+        "artifact_id": 16132832835,
+        "artifact_zip_sha256": "184203e2c9f56ef3d0911ca6611e8c485e8c6e78e8cd9f9e5179a0643cdd080e",
+        "head_sha": "eab5a731cf75da7ca94d7db59e470603b2bb46de",
+        "job_id": 147165814214,
+        "report_sha256": "b119c7ac5a6b356a3a67bc3e8189f03360100c2c58374b9414465983dfdf2221",
+        "run_id": 47973708082
+      },
+      "windows": {
+        "publication_commit": "32eed10f16f931db50568b623c79877352ea1852",
+        "report_sha256": "2b9950e211efe5d4601b718bb03f4040e83f9af673803c2d465ab8f4613c3c31"
+      }
+    }
+  }
+}

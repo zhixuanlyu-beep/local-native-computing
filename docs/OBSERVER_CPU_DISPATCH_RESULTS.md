@@ -104,3 +104,6 @@ python -m observer_native.cpu_dispatch --binary ../dispatch-replay/target/releas
 The verifier reconstructs the deterministic records exactly. A repeat
 with `--measure-output` keeps fresh timing samples for all six arm
 orders, while retaining the archived samples and prediction outcome.
+
+The [one-walk experiment](OBSERVER_CPU_PATHS_RESULTS.md) tests a
+separate change to path traversal with one thread in both arms.

@@ -64,6 +64,8 @@ and measures one, two, and four threads on the same predicate graphs.
 [Empty-dispatch control](docs/OBSERVER_CPU_DISPATCH_RESULTS.md) measures
 the effect of preserving worker round trips while moving path traversal
 back to the coordinator.
+[Single-traversal splice paths](docs/OBSERVER_CPU_PATHS_RESULTS.md)
+derive an exact bridge-visit saving and measure its effect on CPU time.
 
 The earlier route supplies the underlying obligations:
 

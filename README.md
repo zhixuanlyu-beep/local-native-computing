@@ -36,6 +36,9 @@ budget-based strategy selection.
 [Observer round complexity](docs/OBSERVER_ROUND_COMPLEXITY.md) proves the
 exact query cost of the prefix interface at every depth and round budget.
 It archives finite checks of the proof and the batch strategy.
+[Per-round query caps](docs/OBSERVER_ROUND_QUOTAS.md) give exact feasibility
+and worst-case total cost, with a literal solver and a checker for
+submitted counterexample strategies.
 [Native batched observation](docs/OBSERVER_NATIVE_RESULTS.md) compiles the
 strategy into one primitive interaction net and measures how block order
 affects work and live cells under the same query budget.

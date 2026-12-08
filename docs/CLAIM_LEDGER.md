@@ -1290,3 +1290,15 @@ single-thread cases, even though it uses more primitive work and waves.
 All six eight-round ratios favor frame. The result is scoped to these
 compiled layouts, measurements and host configuration.
 [Registered protocol](OBSERVER_CPU_LAYOUT_PROTOCOL.md) · [Raw samples and replay](OBSERVER_CPU_LAYOUT_RESULTS.md)
+
+## AV. Exact prefix-query costs under per-round caps
+
+Round caps `c_i` permit guaranteed identification at depth `d` exactly
+when `Σ_i floor(log2(c_i+1)) ≥ d`. The optimal worst-case total takes
+the `d` cheapest available marginal bit costs from the per-round
+doubling sequences. The lower bound uses the rooted binomial copy that
+survives a batch. A dependency-free literal minimax solver checks 5,786
+finite cases, including 322 infeasible cases, and replays every feasible
+strategy. Its separate checker accepts explicit counterexample trees.
+The theorem covers the declared noiseless prefix queries and fixed caps.
+[Proof, audit and counterexample format](OBSERVER_ROUND_QUOTAS.md)

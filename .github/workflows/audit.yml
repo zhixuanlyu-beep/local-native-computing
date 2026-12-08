@@ -25,6 +25,10 @@ jobs:
           python-version: '3.11'
       - name: Reconstruct the query audit
         run: python -m ic_observer_rounds --verify results/observer_rounds.json
+      - name: Reconstruct literal per-round quota optima
+        run: |
+          python -m ic_observer_quotas verify results/observer_quotas.json
+          python -m unittest tests.observer_quota_integrity -v
       - name: Run observer integration checks
         run: |
           python -m pip install -r requirements.txt

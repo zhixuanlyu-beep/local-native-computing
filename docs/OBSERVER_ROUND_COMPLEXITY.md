@@ -167,6 +167,11 @@ strategy over every word and round budget through depth 8, and records
 the exact costs through depth 12. An integration test compares the
 literal reply predicate against the existing M22 oracle.
 
+The [per-round quota theorem](OBSERVER_ROUND_QUOTAS.md) extends the
+rooted-copy argument to a different cap in each round. Its stand-alone
+literal minimax solver and strategy checker provide another way to
+challenge the exact cost independently of the tree proof.
+
 An independent implementation can challenge the depth-7 result by
 finding a set of `k` valid first-round prefixes whose largest reply
 group has at most `22−k` words. This would give a strategy costing at most

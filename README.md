@@ -66,6 +66,8 @@ the effect of preserving worker round trips while moving path traversal
 back to the coordinator.
 [Single-traversal splice paths](docs/OBSERVER_CPU_PATHS_RESULTS.md)
 derive an exact bridge-visit saving and measure its effect on CPU time.
+[Interleaved CPU layout rankings](docs/OBSERVER_CPU_LAYOUT_RESULTS.md)
+compare the two predicate layouts at the same round and probe budgets.
 
 The earlier route supplies the underlying obligations:
 

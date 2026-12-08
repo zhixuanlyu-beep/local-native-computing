@@ -1,0 +1,35 @@
+name: Interleaved CPU layout replay
+
+on:
+  push:
+    paths:
+      - .github/workflows/observer-layout.yml
+      - results/observer_native/cpu-layout-windows.json.gz
+
+permissions:
+  contents: read
+
+jobs:
+  linux-layout:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7.0.1
+      - uses: actions/setup-python@v7.1.0
+        with:
+          python-version: '3.11'
+      - name: Install observer dependencies
+        run: python -m pip install -r requirements.txt
+      - name: Build the frozen CPU reducer
+        run: cargo build --locked --offline --release --manifest-path native/observer_wave/Cargo.toml
+      - name: Verify the matched layouts and repeat the interleaved timings
+        run: |
+          python -m observer_native.cpu_layout \
+            --binary native/observer_wave/target/release/observer-wave \
+            --verify results/observer_native/cpu-layout-windows.json.gz \
+            --measure-output cpu-layout-linux.json.gz
+      - name: Preserve all Linux timing observations
+        uses: actions/upload-artifact@v7.0.2
+        with:
+          name: cpu-layout-linux
+          path: cpu-layout-linux.json.gz
+          if-no-files-found: error

@@ -1,0 +1,21 @@
+{
+  "format": "IC-CPU-LAYOUT-PROTOCOL-1",
+  "reference_commit": "32eed10f16f931db50568b623c79877352ea1852",
+  "predicate_sha256": "016f32c99053df2ddc37031aeeaf58398819e1e06604292d30f64974481d3787",
+  "cpu_sha256": "190ab1b6765f48cc6a027d27b43d39528405d92cf5ecff084a6086b4ff6d4364",
+  "depth": 24,
+  "rounds": [6, 8],
+  "arms": {"frame1": ["frame", 1], "strict1": ["strict", 1], "frame4": ["frame", 4], "strict4": ["strict", 4]},
+  "orders": [
+    ["frame1", "strict1", "strict4", "frame4"],
+    ["strict1", "frame4", "frame1", "strict4"],
+    ["frame4", "strict4", "strict1", "frame1"],
+    ["strict4", "frame1", "frame4", "strict1"],
+    ["frame4", "strict4", "strict1", "frame1"],
+    ["strict4", "frame1", "frame4", "strict1"],
+    ["frame1", "strict1", "strict4", "frame4"],
+    ["strict1", "frame4", "frame1", "strict4"]
+  ],
+  "minimum_ratio": 1.05,
+  "minimum_words": 2
+}

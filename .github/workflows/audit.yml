@@ -16,3 +16,173 @@ jobs:
         run: python -m pip install -r requirements.txt
       - name: Run formal graph and source-system audits
         run: bash tests/run_all.sh
+  observer-rounds:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7.0.1
+      - uses: actions/setup-python@v7.1.0
+        with:
+          python-version: '3.11'
+      - name: Reconstruct the query audit
+        run: python -m ic_observer_rounds --verify results/observer_rounds.json
+      - name: Reconstruct literal per-round quota optima
+        run: |
+          python -m ic_observer_quotas verify results/observer_quotas.json
+          python -m unittest tests.observer_quota_integrity -v
+      - name: Reconstruct two-batch one-flip optima
+        run: python -m ic_observer_one_lie verify results/observer_one_lie.json
+      - name: Run observer integration checks
+        run: |
+          python -m pip install -r requirements.txt
+          python -m observer_native.cpu_replication
+          python -m unittest tests.observer_round_integrity tests.observer_native_integrity tests.observer_compact_integrity tests.observer_predicate_integrity tests.observer_stream_integrity tests.observer_batch_integrity tests.observer_span_integrity tests.observer_logic_span_integrity tests.m22_scale_integrity -v
+      - name: Replay the primitive observer pilot
+        run: python -m observer_native.campaign --verify results/observer_native/pilot.json.gz --workers 1
+      - name: Replay compact addressing pilot
+        run: python -m observer_native.compact_campaign --verify results/observer_native/compact-pilot.json.gz --workers 1
+      - name: Replay coordinate predicate pilot
+        run: python -m observer_native.predicate_campaign --verify results/observer_native/predicate-pilot.json.gz --workers 1
+      - name: Replay native block-transfer pilot
+        run: python -m observer_native.stream_campaign --verify results/observer_native/stream-pilot.json.gz --workers 1
+      - name: Replay native batch-readiness pilot
+        run: python -m observer_native.batch_campaign --verify results/observer_native/batch-pilot.json.gz --workers 1
+      - name: Replay native span and balanced-transfer pilot
+        run: python -m observer_native.span_campaign --verify results/observer_native/span-pilot.json.gz --workers 1
+      - name: Replay balanced predicate span pilot
+        run: python -m observer_native.logic_span_campaign --verify results/observer_native/logic-span-pilot.json.gz --workers 1
+  observer-predicate-matrix:
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7.0.1
+      - uses: actions/setup-python@v7.1.0
+        with:
+          python-version: '3.11'
+      - name: Install observer dependencies
+        run: python -m pip install -r requirements.txt
+      - name: Independently reconstruct the structured predicate matrix
+        run: python -m observer_native.predicate_campaign --verify results/observer_native/predicate-matrix.json.gz --workers 1
+  observer-stream-matrix:
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7.0.1
+      - uses: actions/setup-python@v7.1.0
+        with:
+          python-version: '3.11'
+      - name: Install observer dependencies
+        run: python -m pip install -r requirements.txt
+      - name: Independently reconstruct the native block-transfer matrix
+        run: python -m observer_native.stream_campaign --verify results/observer_native/stream-matrix.json.gz --workers 2
+  observer-batch-matrix:
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7.0.1
+      - uses: actions/setup-python@v7.1.0
+        with:
+          python-version: '3.11'
+      - name: Install observer dependencies
+        run: python -m pip install -r requirements.txt
+      - name: Independently reconstruct the native batch-readiness matrix
+        run: python -m observer_native.batch_campaign --verify results/observer_native/batch-matrix.json.gz --workers 2
+  observer-span-matrix:
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7.0.1
+      - uses: actions/setup-python@v7.1.0
+        with:
+          python-version: '3.11'
+      - name: Install observer dependencies
+        run: python -m pip install -r requirements.txt
+      - name: Independently reconstruct the native observer span matrix
+        run: python -m observer_native.span_campaign --verify results/observer_native/span-matrix.json.gz --workers 2
+  observer-logic-span-matrix:
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7.0.1
+      - uses: actions/setup-python@v7.1.0
+        with:
+          python-version: '3.11'
+      - name: Install observer dependencies
+        run: python -m pip install -r requirements.txt
+      - name: Independently reconstruct the balanced predicate span matrix
+        run: python -m observer_native.logic_span_campaign --verify results/observer_native/logic-span-matrix.json.gz --workers 2
+  observer-cpu-waves:
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7.0.1
+      - uses: actions/setup-python@v7.1.0
+        with:
+          python-version: '3.11'
+      - name: Install observer dependencies
+        run: python -m pip install -r requirements.txt
+      - name: Build dependency-free native reducer
+        run: cargo build --locked --offline --release --manifest-path native/observer_wave/Cargo.toml
+      - name: Verify frontiers and repeat registered CPU timings
+        run: >-
+          python -m observer_native.cpu_wave
+          --binary native/observer_wave/target/release/observer-wave
+          --verify results/observer_native/cpu-wave-matrix.json.gz
+          --measure-output cpu-wave-linux.json.gz
+      - name: Preserve Linux timing samples
+        uses: actions/upload-artifact@v7.0.2
+        with:
+          name: cpu-wave-linux
+          path: cpu-wave-linux.json.gz
+          if-no-files-found: error
+  observer-dispatch-control:
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7.0.1
+      - uses: actions/setup-python@v7.1.0
+        with:
+          python-version: '3.11'
+      - name: Install observer dependencies
+        run: python -m pip install -r requirements.txt
+      - name: Rebuild the registered three-arm reducer
+        run: |
+          python -m observer_native.cpu_dispatch --prepare "$RUNNER_TEMP/dispatch"
+          cargo build --locked --offline --release --manifest-path "$RUNNER_TEMP/dispatch/Cargo.toml"
+      - name: Verify exact frontiers and repeat all timing passes
+        run: |
+          python -m observer_native.cpu_dispatch \
+            --binary "$RUNNER_TEMP/dispatch/target/release/observer-wave" \
+            --verify results/observer_native/cpu-dispatch-windows.json.gz \
+            --measure-output cpu-dispatch-linux.json.gz
+      - name: Preserve independent dispatch-control samples
+        uses: actions/upload-artifact@v7.0.2
+        with:
+          name: cpu-dispatch-linux
+          path: cpu-dispatch-linux.json.gz
+          if-no-files-found: error
+  observer-one-walk:
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7.0.1
+      - uses: actions/setup-python@v7.1.0
+        with:
+          python-version: '3.11'
+      - name: Install observer dependencies
+        run: python -m pip install -r requirements.txt
+      - name: Rebuild one-walk control from frozen inputs
+        run: |
+          python -m observer_native.cpu_paths --prepare "$RUNNER_TEMP/one-walk"
+          cargo build --locked --offline --release --manifest-path "$RUNNER_TEMP/one-walk/Cargo.toml"
+      - name: Verify both arms and repeat the paired timings
+        run: |
+          python -m observer_native.cpu_paths \
+            --binary "$RUNNER_TEMP/one-walk/target/release/observer-wave" \
+            --verify results/observer_native/cpu-paths-windows.json.gz \
+            --measure-output cpu-paths-linux.json.gz
+      - name: Preserve one-walk timing samples
+        uses: actions/upload-artifact@v7.0.2
+        with:
+          name: cpu-paths-linux
+          path: cpu-paths-linux.json.gz
+          if-no-files-found: error

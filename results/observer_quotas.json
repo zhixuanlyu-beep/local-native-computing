@@ -1,0 +1,40 @@
+{
+  "depths": [
+    {
+      "cases": 5,
+      "depth": 0,
+      "feasible": 5,
+      "impossible": 0,
+      "literal_values_sha256": "b22964f810ae6529482bbbd26a985ee6070003b433331299bb934ce99be889d7"
+    },
+    {
+      "cases": 31,
+      "depth": 1,
+      "feasible": 26,
+      "impossible": 5,
+      "literal_values_sha256": "5d6112b40aeab90c9d326f3480dccad7e04b37d7649acba3c9e24215d56444b6"
+    },
+    {
+      "cases": 341,
+      "depth": 2,
+      "feasible": 316,
+      "impossible": 25,
+      "literal_values_sha256": "e7476b4f95118776709f4be4147f5db004c0fb071ca5f8b0976113410d25ddca"
+    },
+    {
+      "cases": 4681,
+      "depth": 3,
+      "feasible": 4576,
+      "impossible": 105,
+      "literal_values_sha256": "548c412cc1bbf95af9676f3214415fe21e25c5bcd0f83e83618555de4d134ad4"
+    },
+    {
+      "cases": 728,
+      "depth": 4,
+      "feasible": 541,
+      "impossible": 187,
+      "literal_values_sha256": "3e9b1c14810e5153b38eee2688154163e629f2003b54303007e108855079cbf1"
+    }
+  ],
+  "format": "IC-PREFIX-QUOTA-AUDIT-1"
+}

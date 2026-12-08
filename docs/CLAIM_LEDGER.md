@@ -1113,3 +1113,252 @@ Direct assembly qualifies against M15 with **3,006 fewer interactions**,
 distribution reduced interactions by six and raised the worst peak to
 **130,042**, outside the resource criterion. [Methods and replay commands](M17_M18_NATIVE_COST.md) ·
 [Cost evidence](../results/m18_cost_experiments.json.gz)
+
+## AJ. Round complexity of the prefix observer
+
+For the M22 stateless prefix reply function, deterministic identification
+of every hidden depth-`d` word in at most `r` batches has an exact worst-case
+cost. With `d = ar + t` and `0 ≤ t < r`, it is
+`(r−t)(2^a−1) + t(2^(a+1)−1)` probes. A surviving rooted binomial subtree
+gives the adversary's hard branch at each round. Literal enumeration covers
+32,906 first batches through depth 4. Separate dynamic programs check the
+rooted-copy exclusion threshold at depths 7 and 10, and the two-round
+capacity criterion at depths 7 and 9. Depth 7 with two rounds requires 22
+probes, while depth 10 with three rounds requires 29. These query counts
+concern the declared observation interface. The native resource counts
+are recorded separately. Third-party replication remains open.
+[Proof and challenge protocol](OBSERVER_ROUND_COMPLEXITY.md) ·
+[Recomputable evidence](../results/observer_rounds.json)
+
+## AK. Primitive resources for batched prefix observation
+
+A single primitive interaction net implements logically batched requests
+using serialized ready gates and native continuation selection. The
+protocol and implementation were published before the main and holdout
+runs. All 408 main cases and 168 holdout cases passed under the declared
+three schedules. Reversing equally query-optimal blocks changed both work
+and peak cells in all 54 paired cases. In this compiler, plans with the
+same depth, probe count, and round count have an exact difference in
+initial size of `2(2^b' − 2^b)` for final block lengths `b` and `b'`.
+The measured peak equals initial size in the archived runs. The evidence
+concerns symbolic primitive resources for the specified implementations.
+[Protocol](OBSERVER_NATIVE_PROTOCOL.md) · [Results and replay](OBSERVER_NATIVE_RESULTS.md)
+
+## AL. Compact addressing for batched observation
+
+Rewiring each request selector to its addressed path changes its initial
+size from `2(2^d−2)` to `2d`. The balanced response table adds one gamma
+and one epsilon per executed request. Exact initial-cell and work
+differences match 72 same-contract cases at depths 3 and 7. All 108
+compact cases pass, including 18 cases at depth 10 with 29 probes each,
+at most 284,890 peak cells and 348,817 rewrites. A full-query depth-3
+control shows that compact addressing can save initial cells and still
+increase work. The result concerns the two declared layouts and primitive
+resource budgets. The reply table is still replicated per request.
+[Frozen protocol](OBSERVER_COMPACT_PROTOCOL.md) · [Proof, measurements and replay](OBSERVER_COMPACT_RESULTS.md)
+
+## AM. Structured native prefix predicates
+
+One coordinate menu for each hidden bit implements the `p1` test by
+equality and a wildcard, with native conjunction and the existing
+reply packet. The hidden-component size is `q(30d+6)` for `q` issued
+probes at depth `d`. Initial size has a closed form. The gamma/epsilon
+fragment gives `P=I` and guarantees termination within `3I/2` rewrites.
+All 126 registered cases pass, including 90 exact output comparisons
+with compact addressing. Depth 12 uses at most 426,542 peak cells and
+495,300 rewrites across the declared three-round and four-round plans.
+Depth 3 records a measured overhead for the structured compiler. The
+remaining prewired observer scales with the number of admissible
+prefixes. The matrix concerns deterministic noiseless observations
+and symbolic primitive execution.
+[Registered protocol](OBSERVER_PREDICATE_PROTOCOL.md) · [Proof, measurements and replay](OBSERVER_PREDICATE_RESULTS.md)
+
+## AN. Native transfer of learned prefix blocks
+
+A native bundle carries a learned block's coordinates into later query
+arguments and retained tags. The consumed bundle also releases the
+next logical round. The exact cell count gives `P=I=Θ(d²)` and
+`W=O(d²)` for fixed maximum block width. For a given multiset of
+widths, sorting them from smallest to largest minimizes peak cells.
+All 126 registered cases pass, including 90 exact output comparisons
+with the structured predicate observer. At depth 24, six rounds use
+90 probes, 194,770 peak cells, and at most 198,100 rewrites. Eight
+rounds use 56 probes, 87,038 peak cells, and at most 82,642 rewrites.
+The resource result concerns the compiled gamma/epsilon fragment.
+Terminal equivalence is checked over the registered noiseless matrix
+with serial requests within logical rounds.
+[Registered protocol](OBSERVER_STREAM_PROTOCOL.md) · [Proof, measurements and replay](OBSERVER_STREAM_RESULTS.md)
+
+## AO. Native simultaneous readiness with an all-reply barrier
+
+A balanced request distributor exposes independent principal pairs.
+A joined reply token gates transfer to the next block. A witness
+schedule reaches a cut at which every request in the current block
+is active. The cut-level audit rejects premature activation even
+when the resulting query record and contraction chronology agree
+with the scalar contract. All 168 trials pass, including 126 matched
+serial cases and 42 witness trials. Among the 122 multi-request
+blocks per schedule, simultaneous readiness appears in 122 FIFO,
+34 LIFO, 38 seeded, and 122 witness observations. Depth 24 exhibits
+15 simultaneously ready requests in each round of its width-four
+plan, whose peak is 194,910 cells. The result concerns the symbolic
+graph and its primitive schedules. The witness reduces one pair at
+a time.
+[Registered protocol](OBSERVER_BATCH_PROTOCOL.md) · [Proof, measurements and replay](OBSERVER_BATCH_RESULTS.md)
+
+## AP. Exact primitive span and balanced transfer frames
+
+In a synchronous unit-wave model, every enabled principal pair can
+be moved earlier by commutation. Taking the entire eligible frontier
+therefore yields the minimum wave count of a fixed terminating graph.
+The pilot compares literal wave snapshots and enumerates small
+partial-wave schedules. Rebalancing a mirrored transfer frame changes
+its ready-token lag from `L−1` to `floor(log2(L))` for `L` leaves.
+Across all 42 matched triples, the two batch layouts have identical
+initial cells, peak and primitive work. The depth-24 six-round plan
+falls from 2,035 to 273 whole-graph waves, and the eight-round plan
+from 1,476 to 346. The depth-24 prediction holds in all six comparisons.
+Bounded-width plans still have quadratic span on all-one words due
+to the predicate's argument comb. The results concern abstract
+dependency time under the declared unit-wave model.
+[Registered protocol](OBSERVER_SPAN_PROTOCOL.md) · [Proof, measurements and replay](OBSERVER_SPAN_RESULTS.md)
+
+## AQ. Logarithmic predicate stages with complete retirement
+
+Balancing the coordinate frames removes the remaining comb on the
+critical path. Two compiled layouts have worst-case `Θ(d log d)`
+whole-graph span for bounded block widths in the ideal wave model.
+Their work remains quadratic. The frame layout retains the existing
+control chain, whose selectors can resolve together because suffix
+continuations occupy data ports. The strict layout adds a balanced
+Boolean tree and requires both inputs at every node.
+All 90 registered runs pass. The depth-24 speed prediction for
+strict conjunction is falsified in all six pairs. Frame balancing
+takes 164–165 waves for six rounds and 201–202 for eight rounds
+while preserving work and peak. A delayed-input control confirms
+the strict layout's stronger physical reply guarantee. At depth 48
+this layout takes 1,463 waves, including complete graph retirement.
+[Registered protocol](OBSERVER_LOGIC_SPAN_PROTOCOL.md) · [Proof, measurements and replay](OBSERVER_LOGIC_SPAN_RESULTS.md)
+
+## AR. Simultaneous gamma/epsilon waves on a CPU
+
+An immutable frontier snapshot allows workers to resolve the old
+matching and rule bridges into paths before a single coordinator
+commits their endpoints. Closed components contribute cyclic wires.
+The Rust implementation matches all ordered frontiers and terminal
+matchings for 18 registered graphs at one, two and four threads.
+All five measured Windows workloads miss the 1.10× four-thread
+speedup prediction, with paired ratios of 0.486× to 0.808×.
+An independent Linux run reproduces the deterministic evidence and
+also misses all five predictions, at 0.445× to 0.724×. The timing
+result covers the declared implementation, workloads and two hosts.
+The ideal wave model and the CPU timer measure different costs.
+[Registered protocol](OBSERVER_CPU_WAVE_PROTOCOL.md) · [Record and replay](OBSERVER_CPU_WAVE_RESULTS.md)
+
+## AS. Empty-dispatch intervention on the CPU wave reducer
+
+The three arms reproduce all 15 exact workload-arm records on both
+platforms. The empty arm keeps the four-thread dispatch count and visits
+zero worker endpoints. On Windows it recovers 20.2%–49.6% of the median
+resolution penalty, missing the preregistered 50% threshold in all five
+workloads. On Linux the fraction is 74.4%–88.4%, reaching the same
+threshold in all five. This intervention compares two host configurations
+and includes different overlaps between worker wait and path traversal.
+[Registered protocol](OBSERVER_CPU_DISPATCH_PROTOCOL.md) · [Record and replay](OBSERVER_CPU_DISPATCH_RESULTS.md)
+
+## AT. Exact open-bridge saving with a single terminal traversal
+
+In a single-thread wave, the first terminal walk marks every internal
+port on its open path. The opposite terminal then skips the same path.
+Every open bridge is traversed once, with the same edges and closed
+cycles as the two-ended walk. Both arms reconstruct the complete
+frontier trace on 18 graphs, and 2,966 waves pass the exact bridge-count
+check. On Windows three of five workloads reach a resolution speed
+ratio of 1.05×, below the registered target of four. The bridge result
+counts structural work. The timing result includes memory access,
+terminal checks and the other work in the measured phase.
+[Registered protocol](OBSERVER_CPU_PATHS_PROTOCOL.md) · [Record and replay](OBSERVER_CPU_PATHS_RESULTS.md)
+
+## AU. Counterbalanced CPU timing and a symbolic ranking reversal
+
+The frame and strict layouts preserve the same probe sequence in six
+matched depth-24 cases. Both one- and four-thread arms pass exact native
+frontier and terminal reconstruction. Each case interleaves four arms
+across eight position- and adjacency-balanced passes. On the registered
+Windows host, strict is at least `1.05×` faster in two of three six-round
+single-thread cases, even though it uses more primitive work and waves.
+All six eight-round ratios favor frame. The result is scoped to these
+compiled layouts, measurements and host configuration.
+[Registered protocol](OBSERVER_CPU_LAYOUT_PROTOCOL.md) · [Raw samples and replay](OBSERVER_CPU_LAYOUT_RESULTS.md)
+
+## AV. Exact prefix-query costs under per-round caps
+
+Round caps `c_i` permit guaranteed identification at depth `d` exactly
+when `Σ_i floor(log2(c_i+1)) ≥ d`. The optimal worst-case total takes
+the `d` cheapest available marginal bit costs from the per-round
+doubling sequences. The lower bound uses the rooted binomial copy that
+survives a batch. A dependency-free literal minimax solver checks 5,786
+finite cases, including 322 infeasible cases, and replays every feasible
+strategy. Its separate checker accepts explicit counterexample trees.
+The theorem covers the declared noiseless prefix queries and fixed caps.
+[Proof, audit and counterexample format](OBSERVER_ROUND_QUOTAS.md)
+
+## AW. Two-batch prefix queries with one adversarial reply flip
+
+For any first batch, contracting unqueried edges gives an exact formula
+for the minimum worst-case second-batch length. The proof accounts for
+both truthful first transcripts and transcripts inconsistent with every
+word's truthful replies. A literal solver checks all 16,452 capped first
+batches at depths one through three. A cut-support search also verifies
+the depth-four optimum. A threshold dynamic program gives exact totals
+`3, 5, 9, 15, 23, 35, 51, 75` at depths one through eight. Querying the
+first block twice attains all eight totals and gives an upper bound at
+every depth. The scope is deterministic prefix queries, two batches, and
+one flip across both batches. Entry AX extends the finite optimum range.
+Implementation under native faults remains open.
+[Proof and reproduction](OBSERVER_ONE_LIE.md) · [Finite audit archive](../results/observer_one_lie.json)
+
+## AX. Universal one-flip lower bound and deeper prefix optima
+
+For any tree on `n >= 2` possible targets, deterministic edge queries
+in two batches with one adversarial flip cost at least
+`ceil(4 sqrt(n))-3` in the worst case. A family of maximum degree five
+attains the leading constant in the limit. The universal bound and the
+binomial rank bound certify skipped intervals in an exact threshold
+search. The sparse search matches the full cap profiles through depth
+eight and gives prefix-query optima `107, 155, 219, 315` at depths nine
+through twelve. The verifier decodes every target and allowed flip of
+the upper-bound strategy at all twelve depths. The gap between the
+universal asymptotic lower bound and the binomial-tree upper bound
+remains open.
+[Lower bound, tree family, and reproduction](OBSERVER_ONE_LIE.md#a-lower-bound-for-every-tree) · [Threshold certificates](../results/observer_one_lie.json)
+
+## AY. The prefix lower bound strictly exceeds the general-tree constant
+
+Edges between canonical dyadic blocks of the binomial tree join their roots.
+Accounting for those roots and for the unused capacity in truthful reply
+branches gives a stronger product lower bound on the two batch costs.
+In units of the square root of the number of targets, the asymptotic
+liminf is at least `827/200` for even depths and `287/(50 sqrt(2))`
+for odd depths. Exact rational interval enclosures certify the constants.
+The finite bound is checked against every full cost profile through
+depth eight and is used in the sparse search through depth twelve. The
+binomial-tree leading constants are still open.
+[Proof, certificate, and falsification](OBSERVER_BINOMIAL_GAP.md)
+
+## AZ. Hosted Linux checks of the one-walk and layout experiments
+
+The hosted one-walk run reproduces all 18 graph records and the exact
+bridge-visit reduction in all 2,966 waves. The Linux resolution ratios
+reach the Windows numerical threshold in five of five workloads. The
+registered Windows decision stays at three of five. The interleaved
+layout run reproduces all 12 graph records at both thread counts and
+favors frame in all 96 paired Linux comparisons. Its registered
+six-round single-thread prediction holds in three of three words. The
+registered strict-favoring Windows prediction holds in two of three.
+These timing comparisons describe the two recorded host and build
+configurations. The report hashes and artifact ZIP digests tie the
+comparisons to the published raw records.
+[One-walk observed results](OBSERVER_CPU_PATHS_RESULTS.md#linux-replication)
+· [Layout observed results](OBSERVER_CPU_LAYOUT_RESULTS.md#linux-replication)
+· [Artifact and archive verification](OBSERVER_CPU_REPLICATION.md)

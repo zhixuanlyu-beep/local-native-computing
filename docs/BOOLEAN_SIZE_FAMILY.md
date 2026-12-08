@@ -141,13 +141,15 @@ adversarial report edits.
 
 ```sh
 python tests/boolean_size_family_integrity.py
-python ic_boolean_size_family.py --report results/boolean_size_family.json
-python ic_boolean_size_family.py --verify-report results/boolean_size_family.json
+python ic_boolean_size_family.py --report results/boolean_family_generated.json
+python -m tests.legacy_family_archive boolean
 ```
 
 Verification rebuilds all frameworks and inputs, reruns every selected policy
 and small exploration, reconstructs the negative probes, and compares every
-semantic report field, primitive pair and source binding. The compact JSON
+semantic report field, primitive pair and source binding. The legacy replay
+verifies every reconstructed SHA-256 before the original verifier runs.
+The compact JSON
 retains the full data; detailed measured totals remain in ledger Y. This
 experiment does not extend M4 discovery, full-feedback compilation, native
 size-descriptor decompression, physical inventory, or reuse-benefit claims.

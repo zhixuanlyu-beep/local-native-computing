@@ -1,0 +1,17 @@
+{
+  "format": "IC-PREFIX-LOGIC-SPAN-PROTOCOL-1",
+  "budget": {"interactions": 2000000, "live_cells": 500000},
+  "case_seconds": 75,
+  "reference_commit": "26f8685a4db75bbab81ba66ffb7a02c7a912c744",
+  "reference_sha256": "bc742fd64bb69fdece942f81ba7beb530c760aac9b20e42c562e7662c7978601",
+  "cases": [
+    {"depth": 3, "words": "all", "blocks": [[1, 2], [2, 1]], "layouts": ["frame", "strict"]},
+    {"depth": 7, "words": ["0010110", "0101001", "1010110", "1101001"], "blocks": [[3, 4], [4, 3]], "layouts": ["frame", "strict"]},
+    {"depth": 12, "words": ["000000000000", "010110100101", "111111111111"], "blocks": [[4, 4, 4], [3, 3, 3, 3]], "layouts": ["frame", "strict"]},
+    {"depth": 16, "words": ["0000000000000000", "0101101001010011", "1111111111111111"], "blocks": [[4, 4, 4, 4], [3, 3, 3, 3, 4]], "layouts": ["frame", "strict"]},
+    {"depth": 24, "words": ["000000000000000000000000", "010110100101001110100110", "111111111111111111111111"], "blocks": [[4, 4, 4, 4, 4, 4], [3, 3, 3, 3, 3, 3, 3, 3]], "layouts": ["frame", "strict"]},
+    {"depth": 36, "words": ["zero", "periodic", "one"], "repeat_block": 2, "layouts": ["strict"]},
+    {"depth": 48, "words": ["zero", "periodic", "one"], "repeat_block": 2, "layouts": ["strict"]}
+  ],
+  "periodic_word": "0101101001010011"
+}

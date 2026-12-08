@@ -1,0 +1,9 @@
+{
+  "format": "IC-CPU-DISPATCH-PROTOCOL-1",
+  "reference_commit": "8ff21a5db520ee73c2ba2bb6fc25b836514c0816",
+  "reference_sha256": "190ab1b6765f48cc6a027d27b43d39528405d92cf5ecff084a6086b4ff6d4364",
+  "orders": [["serial", "parallel", "empty"], ["parallel", "empty", "serial"], ["empty", "serial", "parallel"], ["empty", "parallel", "serial"], ["parallel", "serial", "empty"], ["serial", "empty", "parallel"]],
+  "calibrations_per_arm": 1,
+  "prediction_min_recovered_fraction": 0.5,
+  "prediction_min_cases": 4
+}

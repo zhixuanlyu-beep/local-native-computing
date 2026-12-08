@@ -1278,3 +1278,15 @@ ratio of 1.05×, below the registered target of four. The bridge result
 counts structural work. The timing result includes memory access,
 terminal checks and the other work in the measured phase.
 [Registered protocol](OBSERVER_CPU_PATHS_PROTOCOL.md) · [Record and replay](OBSERVER_CPU_PATHS_RESULTS.md)
+
+## AU. Counterbalanced CPU timing and a symbolic ranking reversal
+
+The frame and strict layouts preserve the same probe sequence in six
+matched depth-24 cases. Both one- and four-thread arms pass exact native
+frontier and terminal reconstruction. Each case interleaves four arms
+across eight position- and adjacency-balanced passes. On the registered
+Windows host, strict is at least `1.05×` faster in two of three six-round
+single-thread cases, even though it uses more primitive work and waves.
+All six eight-round ratios favor frame. The result is scoped to these
+compiled layouts, measurements and host configuration.
+[Registered protocol](OBSERVER_CPU_LAYOUT_PROTOCOL.md) · [Raw samples and replay](OBSERVER_CPU_LAYOUT_RESULTS.md)

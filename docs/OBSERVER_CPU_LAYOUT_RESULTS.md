@@ -53,6 +53,23 @@ reducer and default topology-construction pipeline. It varies the whole
 compiled layout. The observed ranking reversal therefore leaves open
 which graph or implementation details account for the timing difference.
 
+The exploratory phase summaries locate the reversal in preparation.
+In the six-round all-zero case, its single-thread median is 37.349 ms
+for frame and 28.737 ms for strict. Strict has the higher medians in
+both resolution and commit. Preparation includes active-pair sorting,
+bridge construction and fresh cell allocation. The current timer
+combines those operations, so their separate contributions remain open.
+
+A separate untimed counting build reproduced both exact all-zero
+six-round traces. It counted 2,322,964 active-pair comparisons for frame
+and 2,698,003 for strict. Comparison count alone therefore gives the
+opposite ranking from the measured preparation medians in this case.
+To repeat the diagnostic, add a `usize` counter to Rust `Statistics` and
+replace `active.sort_unstable()` with
+`active.sort_unstable_by(|a, b| { stats.sort_compares += 1; a.cmp(b) })`.
+Print the count after normalization and compare the frontier trace with
+the archived evidence. The timed measurements use the frozen binary.
+
 The Windows archive SHA-256 is
 `b18a988552d51c577aae5d1e98685ef91e68ffc91ece603d2bd9369b67cdfae7`.
 

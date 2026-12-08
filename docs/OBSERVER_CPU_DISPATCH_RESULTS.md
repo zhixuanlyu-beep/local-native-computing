@@ -64,6 +64,30 @@ archive includes all 90 runs and the binary digest.
 The archive SHA-256 is
 `8dc198ad0da6d6bba97d1a83d9fd6935f1f1ab51d67c11793f39b26f10dc9011`.
 
+## Linux transfer test
+
+The Ubuntu GitHub Actions runner reconstructed the same deterministic
+records and repeated all 90 timings. All five cases exceed the same
+50% threshold on this runner. Every workload has the same order of
+median resolution times on both hosts, from serial through empty
+dispatch to parallel, and the size of the recovered fraction is
+host-dependent in this experiment.
+
+| Workload | Serial resolution (ms) | Parallel resolution (ms) | Empty-dispatch resolution (ms) | Recovered fraction |
+| --- | ---: | ---: | ---: | ---: |
+| Depth 24, six rounds, frame | 2.714 | 5.336 | 5.032 | 88.4% |
+| Depth 24, six rounds, strict | 3.678 | 8.944 | 8.096 | 83.9% |
+| Depth 24, eight rounds, frame | 1.156 | 4.640 | 4.027 | 82.4% |
+| Depth 24, eight rounds, strict | 1.740 | 7.176 | 5.783 | 74.4% |
+| Depth 48, twenty-four rounds, strict | 3.799 | 19.206 | 16.628 | 83.3% |
+
+These two runs differ in operating system, CPU environment and Rust
+toolchain. Their separate effects on dispatch and traversal timing
+remain unresolved. The Linux archive SHA-256 is
+`b776d4ad4bd7abbed117ba9edde6024974c5576a27f51fbc467622a2c0cc1792`.
+[Linux replay](https://github.com/zhixuanlyu-beep/local-native-computing/actions/runs/47971769794/job/147159345915)
+· [Linux archive](../results/observer_native/cpu-dispatch-linux.json.gz)
+
 ## Reproduce
 
 From the repository root with Python 3.11 or later and a Rust toolchain,

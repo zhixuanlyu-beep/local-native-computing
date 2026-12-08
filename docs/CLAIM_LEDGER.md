@@ -1254,3 +1254,14 @@ also misses all five predictions, at 0.445× to 0.724×. The timing
 result covers the declared implementation, workloads and two hosts.
 The ideal wave model and the CPU timer measure different costs.
 [Registered protocol](OBSERVER_CPU_WAVE_PROTOCOL.md) · [Record and replay](OBSERVER_CPU_WAVE_RESULTS.md)
+
+## AS. Empty-dispatch intervention on the CPU wave reducer
+
+The three arms reproduce all 15 exact workload-arm records on both
+platforms. The empty arm keeps the four-thread dispatch count and visits
+zero worker endpoints. On Windows it recovers 20.2%–49.6% of the median
+resolution penalty, missing the preregistered 50% threshold in all five
+workloads. On Linux the fraction is 74.4%–88.4%, reaching the same
+threshold in all five. This intervention compares two host configurations
+and includes different overlaps between worker wait and path traversal.
+[Registered protocol](OBSERVER_CPU_DISPATCH_PROTOCOL.md) · [Record and replay](OBSERVER_CPU_DISPATCH_RESULTS.md)

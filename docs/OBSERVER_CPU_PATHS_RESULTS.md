@@ -56,8 +56,22 @@ workload. The one-walk arm still checks both terminals for each path, and
 frontier construction, cycle detection and commit are also charged by
 the normalization timer. [Windows raw samples and evidence](../results/observer_native/cpu-paths-windows.json.gz)
 
+An exploratory within-pass comparison finds that only the depth-24
+six-round strict case finishes normalization faster in all six one-walk
+runs. In the six-round frame case, the resolution median ratio is
+1.102×, and one-walk resolution is faster in three of six individual
+pairs. The predeclared decision uses the ratio of medians.
+
 The Windows archive SHA-256 is
 `2b9950e211efe5d4601b718bb03f4040e83f9af673803c2d465ab8f4613c3c31`.
+
+The clean-checkout run independently rebuilt the executable and
+matched all 18 archived records. A supplemental literal-reference
+check enumerated every perfect port matching of the cell lists
+`ggee`, `ggeeee`, and `ggge`, with 105, 945 and 945 matchings. It
+reduced each list's disjoint union in both modes and checked identical
+frontier and terminal records and the exact bridge ratio on every wave
+of each union. These three unions had no boundary ports.
 
 ## Reconstruction
 

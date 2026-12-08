@@ -1265,3 +1265,16 @@ workloads. On Linux the fraction is 74.4%–88.4%, reaching the same
 threshold in all five. This intervention compares two host configurations
 and includes different overlaps between worker wait and path traversal.
 [Registered protocol](OBSERVER_CPU_DISPATCH_PROTOCOL.md) · [Record and replay](OBSERVER_CPU_DISPATCH_RESULTS.md)
+
+## AT. Exact open-bridge saving with a single terminal traversal
+
+In a single-thread wave, the first terminal walk marks every internal
+port on its open path. The opposite terminal then skips the same path.
+Every open bridge is traversed once, with the same edges and closed
+cycles as the two-ended walk. Both arms reconstruct the complete
+frontier trace on 18 graphs, and 2,966 waves pass the exact bridge-count
+check. On Windows three of five workloads reach a resolution speed
+ratio of 1.05×, below the registered target of four. The bridge result
+counts structural work. The timing result includes memory access,
+terminal checks and the other work in the measured phase.
+[Registered protocol](OBSERVER_CPU_PATHS_PROTOCOL.md) · [Record and replay](OBSERVER_CPU_PATHS_RESULTS.md)

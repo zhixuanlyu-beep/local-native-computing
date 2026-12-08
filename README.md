@@ -61,6 +61,9 @@ normalization through depth 48, and bounds the span for fixed block width.
 [Native CPU wave execution](docs/OBSERVER_CPU_WAVE_RESULTS.md) checks
 simultaneous gamma/epsilon contraction against Python reference traces
 and measures one, two, and four threads on the same predicate graphs.
+[Empty-dispatch control](docs/OBSERVER_CPU_DISPATCH_RESULTS.md) measures
+the effect of preserving worker round trips while moving path traversal
+back to the coordinator.
 
 The earlier route supplies the underlying obligations:
 

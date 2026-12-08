@@ -126,3 +126,6 @@ With `--verify`, topology, frontier and terminal evidence must
 reconstruct exactly. `--measure-output` runs the same timing schedule
 on the local host and preserves all elapsed samples. Clock values
 are host measurements and vary across reruns.
+
+The [subsequent empty-dispatch experiment](OBSERVER_CPU_DISPATCH_RESULTS.md)
+tests a controlled change to the resolution phase on the same five inputs.

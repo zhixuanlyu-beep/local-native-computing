@@ -1,0 +1,8 @@
+{
+  "format": "IC-CPU-ONE-WALK-PROTOCOL-1",
+  "reference_commit": "b836d655cc5fdf87d7801c9b45f75d323cd0a04e",
+  "reference_sha256": "190ab1b6765f48cc6a027d27b43d39528405d92cf5ecff084a6086b4ff6d4364",
+  "orders": [["both", "once"], ["once", "both"], ["once", "both"], ["both", "once"], ["both", "once"], ["once", "both"]],
+  "minimum_resolution_ratio": 1.05,
+  "minimum_cases": 4
+}

@@ -1,0 +1,498 @@
+{
+  "depth_two_strategy": {
+    "first": [
+      "",
+      ""
+    ],
+    "second": {
+      "00": [
+        "0",
+        "0",
+        "0"
+      ],
+      "01": [
+        "",
+        "0",
+        "1"
+      ],
+      "10": [
+        "",
+        "0",
+        "1"
+      ],
+      "11": [
+        "1",
+        "1",
+        "1"
+      ]
+    }
+  },
+  "depth_two_strategy_cost": {
+    "first": 2,
+    "first_transcripts": 4,
+    "worst_second": 3,
+    "worst_total": 5
+  },
+  "format": "IC-PREFIX-ONE-LIE-AUDIT-1",
+  "literal": [
+    {
+      "batches_checked": 4,
+      "best_second_by_first_cost": [
+        3,
+        2,
+        1,
+        0
+      ],
+      "depth": 1,
+      "literal_candidate_states": 8,
+      "minimum_total": 3,
+      "optimal_first_batches": [
+        [
+          0
+        ],
+        [
+          1
+        ],
+        [
+          2
+        ],
+        [
+          3
+        ]
+      ]
+    },
+    {
+      "batches_checked": 64,
+      "best_second_by_first_cost": [
+        9,
+        6,
+        3,
+        3,
+        2,
+        2,
+        1,
+        1,
+        1,
+        0
+      ],
+      "depth": 2,
+      "literal_candidate_states": 50,
+      "minimum_total": 5,
+      "optimal_first_batches": [
+        [
+          0,
+          2,
+          0
+        ]
+      ]
+    },
+    {
+      "batches_checked": 16384,
+      "best_second_by_first_cost": [
+        21,
+        14,
+        9,
+        9,
+        6,
+        6,
+        3,
+        3,
+        3,
+        3,
+        2,
+        2,
+        2,
+        2,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        0
+      ],
+      "depth": 3,
+      "literal_candidate_states": 896,
+      "minimum_total": 9,
+      "optimal_first_batches": [
+        [
+          0,
+          2,
+          0,
+          2,
+          0,
+          2,
+          0
+        ]
+      ]
+    }
+  ],
+  "structural": [
+    {
+      "assignment_nodes": 5,
+      "complete_assignments_after_pruning": 4,
+      "depth": 1,
+      "minimum_total": 3,
+      "optimal_first_batches": [
+        [
+          0
+        ],
+        [
+          1
+        ],
+        [
+          2
+        ],
+        [
+          3
+        ]
+      ],
+      "supports": 2,
+      "supports_rejected_at_root": 0
+    },
+    {
+      "assignment_nodes": 32,
+      "complete_assignments_after_pruning": 1,
+      "depth": 2,
+      "minimum_total": 5,
+      "optimal_first_batches": [
+        [
+          0,
+          2,
+          0
+        ]
+      ],
+      "supports": 8,
+      "supports_rejected_at_root": 3
+    },
+    {
+      "assignment_nodes": 387,
+      "complete_assignments_after_pruning": 1,
+      "depth": 3,
+      "minimum_total": 9,
+      "optimal_first_batches": [
+        [
+          0,
+          2,
+          0,
+          2,
+          0,
+          2,
+          0
+        ]
+      ],
+      "supports": 128,
+      "supports_rejected_at_root": 89
+    },
+    {
+      "assignment_nodes": 35081,
+      "complete_assignments_after_pruning": 1,
+      "depth": 4,
+      "minimum_total": 15,
+      "optimal_first_batches": [
+        [
+          0,
+          0,
+          0,
+          2,
+          0,
+          0,
+          0,
+          2,
+          0,
+          0,
+          0,
+          2,
+          0,
+          0,
+          0
+        ]
+      ],
+      "supports": 32768,
+      "supports_rejected_at_root": 29262
+    }
+  ],
+  "threshold_dynamic_program": [
+    {
+      "depth": 1,
+      "double_block_total": 3,
+      "first_costs_by_second_cap": [
+        3,
+        2,
+        1,
+        0
+      ],
+      "minimum_total": 3
+    },
+    {
+      "depth": 2,
+      "double_block_total": 5,
+      "first_costs_by_second_cap": [
+        9,
+        6,
+        4,
+        2,
+        2,
+        2
+      ],
+      "minimum_total": 5
+    },
+    {
+      "depth": 3,
+      "double_block_total": 9,
+      "first_costs_by_second_cap": [
+        21,
+        14,
+        10,
+        6,
+        6,
+        6,
+        4,
+        4,
+        4,
+        2
+      ],
+      "minimum_total": 9
+    },
+    {
+      "depth": 4,
+      "double_block_total": 15,
+      "first_costs_by_second_cap": [
+        45,
+        30,
+        22,
+        14,
+        14,
+        14,
+        10,
+        10,
+        10,
+        6,
+        6,
+        6,
+        6,
+        6,
+        4,
+        4
+      ],
+      "minimum_total": 15
+    },
+    {
+      "depth": 5,
+      "double_block_total": 23,
+      "first_costs_by_second_cap": [
+        93,
+        62,
+        46,
+        30,
+        30,
+        30,
+        22,
+        22,
+        22,
+        14,
+        14,
+        14,
+        14,
+        14,
+        10,
+        10,
+        10,
+        10,
+        10,
+        8,
+        8,
+        6,
+        6,
+        6
+      ],
+      "minimum_total": 23
+    },
+    {
+      "depth": 6,
+      "double_block_total": 35,
+      "first_costs_by_second_cap": [
+        189,
+        126,
+        94,
+        62,
+        62,
+        62,
+        46,
+        46,
+        46,
+        30,
+        30,
+        30,
+        30,
+        29,
+        22,
+        22,
+        22,
+        22,
+        22,
+        18,
+        18,
+        14,
+        14,
+        14,
+        14,
+        14,
+        14,
+        14,
+        12,
+        12,
+        10,
+        10,
+        10,
+        10,
+        10,
+        10
+      ],
+      "minimum_total": 35
+    },
+    {
+      "depth": 7,
+      "double_block_total": 51,
+      "first_costs_by_second_cap": [
+        381,
+        254,
+        190,
+        126,
+        126,
+        126,
+        94,
+        94,
+        94,
+        62,
+        62,
+        62,
+        62,
+        60,
+        46,
+        46,
+        46,
+        46,
+        45,
+        38,
+        38,
+        30,
+        30,
+        30,
+        30,
+        30,
+        29,
+        29,
+        26,
+        26,
+        22,
+        22,
+        22,
+        22,
+        22,
+        22,
+        22,
+        20,
+        20,
+        18,
+        18,
+        18,
+        18,
+        18,
+        18,
+        14,
+        14,
+        14,
+        14,
+        14,
+        14,
+        14
+      ],
+      "minimum_total": 51
+    },
+    {
+      "depth": 8,
+      "double_block_total": 75,
+      "first_costs_by_second_cap": [
+        765,
+        510,
+        382,
+        254,
+        254,
+        254,
+        190,
+        190,
+        190,
+        126,
+        126,
+        126,
+        126,
+        122,
+        94,
+        94,
+        94,
+        94,
+        92,
+        78,
+        78,
+        62,
+        62,
+        62,
+        62,
+        62,
+        60,
+        59,
+        54,
+        54,
+        46,
+        46,
+        46,
+        46,
+        46,
+        45,
+        45,
+        42,
+        42,
+        38,
+        38,
+        38,
+        38,
+        38,
+        38,
+        30,
+        30,
+        30,
+        30,
+        30,
+        30,
+        30,
+        30,
+        30,
+        28,
+        28,
+        26,
+        26,
+        26,
+        26,
+        26,
+        26,
+        22,
+        22,
+        22,
+        22,
+        22,
+        22,
+        22,
+        22,
+        22,
+        21,
+        21,
+        20,
+        20,
+        20
+      ],
+      "minimum_total": 75
+    }
+  ]
+}

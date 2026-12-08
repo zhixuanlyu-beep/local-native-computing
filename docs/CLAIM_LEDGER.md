@@ -1302,3 +1302,18 @@ finite cases, including 322 infeasible cases, and replays every feasible
 strategy. Its separate checker accepts explicit counterexample trees.
 The theorem covers the declared noiseless prefix queries and fixed caps.
 [Proof, audit and counterexample format](OBSERVER_ROUND_QUOTAS.md)
+
+## AW. Two-batch prefix queries with one adversarial reply flip
+
+For any first batch, contracting unqueried edges gives an exact formula
+for the minimum worst-case second-batch length. The proof accounts for
+both truthful first transcripts and transcripts inconsistent with every
+word's truthful replies. A literal solver checks all 16,452 capped first
+batches at depths one through three. A cut-support search also verifies
+the depth-four optimum. A threshold dynamic program gives exact totals
+`3, 5, 9, 15, 23, 35, 51, 75` at depths one through eight. Querying the
+first block twice attains all eight totals and gives an upper bound at
+every depth. The scope is deterministic prefix queries, two batches, and
+one flip across both batches. Optimality of this block strategy beyond
+depth eight and implementations under native faults remain open here.
+[Proof and reproduction](OBSERVER_ONE_LIE.md) · [Finite audit archive](../results/observer_one_lie.json)

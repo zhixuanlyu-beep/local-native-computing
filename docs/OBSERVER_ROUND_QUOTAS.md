@@ -99,3 +99,6 @@ verified strategy for a predicted infeasible vector, or a verified
 strategy with a smaller total than the allocation formula, is a
 counterexample. A proof error or a mismatched independently enumerated
 reply partition can also be reported with the depth, caps and witness.
+
+The [one-flip extension](OBSERVER_ONE_LIE.md) treats two batches with at
+most one adversarial reply flip and minimizes worst-case total cost.

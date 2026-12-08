@@ -39,6 +39,9 @@ It archives finite checks of the proof and the batch strategy.
 [Per-round query caps](docs/OBSERVER_ROUND_QUOTAS.md) give exact feasibility
 and worst-case total cost, with a literal solver and a checker for
 submitted counterexample strategies.
+[One adversarial reply flip](docs/OBSERVER_ONE_LIE.md) gives the exact
+second-batch cost for any first batch and computes global optima through
+depth eight.
 [Native batched observation](docs/OBSERVER_NATIVE_RESULTS.md) compiles the
 strategy into one primitive interaction net and measures how block order
 affects work and live cells under the same query budget.

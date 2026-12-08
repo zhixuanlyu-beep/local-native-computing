@@ -140,3 +140,7 @@ python -m observer_native.logic_span_campaign --verify results/observer_native/l
 Use a fresh `--checkpoints DIRECTORY` to retain completed replay rows.
 Waves are units of the ideal synchronous graph model. Wire composition
 within a wave carries no separately charged distance or dispatch cost.
+
+The [CPU experiment](OBSERVER_CPU_WAVE_RESULTS.md) implements that
+wire composition and records its cost together with synchronization,
+frontier discovery, and commit.

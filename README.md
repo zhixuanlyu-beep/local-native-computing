@@ -58,6 +58,9 @@ cells to the batch observer.
 [Balanced predicate span](docs/OBSERVER_LOGIC_SPAN_RESULTS.md) compares
 balanced coordinate frames with a strict Boolean tree, measures complete
 normalization through depth 48, and bounds the span for fixed block width.
+[Native CPU wave execution](docs/OBSERVER_CPU_WAVE_RESULTS.md) checks
+simultaneous gamma/epsilon contraction against Python reference traces
+and measures one, two, and four threads on the same predicate graphs.
 
 The earlier route supplies the underlying obligations:
 

@@ -1239,3 +1239,16 @@ while preserving work and peak. A delayed-input control confirms
 the strict layout's stronger physical reply guarantee. At depth 48
 this layout takes 1,463 waves, including complete graph retirement.
 [Registered protocol](OBSERVER_LOGIC_SPAN_PROTOCOL.md) · [Proof, measurements and replay](OBSERVER_LOGIC_SPAN_RESULTS.md)
+
+## AR. Simultaneous gamma/epsilon waves on a CPU
+
+An immutable frontier snapshot allows workers to resolve the old
+matching and rule bridges into paths before a single coordinator
+commits their endpoints. Closed components contribute cyclic wires.
+The Rust implementation matches all ordered frontiers and terminal
+matchings for 18 registered graphs at one, two and four threads.
+All five measured Windows workloads miss the 1.10× four-thread
+speedup prediction, with paired ratios of 0.486× to 0.808×.
+The timing result covers the declared implementation, workload and
+host. The ideal wave model and the CPU timer measure different costs.
+[Registered protocol](OBSERVER_CPU_WAVE_PROTOCOL.md) · [Record and replay](OBSERVER_CPU_WAVE_RESULTS.md)

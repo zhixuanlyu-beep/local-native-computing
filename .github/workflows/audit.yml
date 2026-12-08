@@ -103,3 +103,27 @@ jobs:
         run: python -m pip install -r requirements.txt
       - name: Independently reconstruct the balanced predicate span matrix
         run: python -m observer_native.logic_span_campaign --verify results/observer_native/logic-span-matrix.json.gz --workers 2
+  observer-cpu-waves:
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7.0.1
+      - uses: actions/setup-python@v7.1.0
+        with:
+          python-version: '3.11'
+      - name: Install observer dependencies
+        run: python -m pip install -r requirements.txt
+      - name: Build dependency-free native reducer
+        run: cargo build --locked --offline --release --manifest-path native/observer_wave/Cargo.toml
+      - name: Verify frontiers and repeat registered CPU timings
+        run: >-
+          python -m observer_native.cpu_wave
+          --binary native/observer_wave/target/release/observer-wave
+          --verify results/observer_native/cpu-wave-matrix.json.gz
+          --measure-output cpu-wave-linux.json.gz
+      - name: Preserve Linux timing samples
+        uses: actions/upload-artifact@v7.0.2
+        with:
+          name: cpu-wave-linux
+          path: cpu-wave-linux.json.gz
+          if-no-files-found: error

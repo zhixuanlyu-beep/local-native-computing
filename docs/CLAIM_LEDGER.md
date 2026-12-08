@@ -1332,3 +1332,16 @@ the upper-bound strategy at all twelve depths. The gap between the
 universal asymptotic lower bound and the binomial-tree upper bound
 remains open.
 [Lower bound, tree family, and reproduction](OBSERVER_ONE_LIE.md#a-lower-bound-for-every-tree) · [Threshold certificates](../results/observer_one_lie.json)
+
+## AY. The prefix lower bound strictly exceeds the general-tree constant
+
+Edges between canonical dyadic blocks of the binomial tree join their roots.
+Accounting for those roots and for the unused capacity in truthful reply
+branches gives a stronger product lower bound on the two batch costs.
+In units of the square root of the number of targets, the asymptotic
+liminf is at least `827/200` for even depths and `287/(50 sqrt(2))`
+for odd depths. Exact rational interval enclosures certify the constants.
+The finite bound is checked against every full cost profile through
+depth eight and is used in the sparse search through depth twelve. The
+binomial-tree leading constants are still open.
+[Proof, certificate, and falsification](OBSERVER_BINOMIAL_GAP.md)

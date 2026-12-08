@@ -123,8 +123,9 @@ the three attachment edges at each center once each. The first cost is
 most `12t+7`. There are `3t(12t+1)` vertices. The ratio of the total to
 the square root of the number of vertices tends to four even though the
 maximum vertex degree is five. This construction applies to arbitrary
-edge queries on this tree family. The prefix problem uses the specific
-binomial trees, where a larger leading constant remains possible.
+edge queries on this tree family. The binomial trees of the prefix
+problem have a strictly higher leading lower bound at both depth
+parities. [Structural bound and rational certificate](OBSERVER_BINOMIAL_GAP.md)
 
 ## Optimal costs and a constructive bound
 
@@ -163,14 +164,14 @@ is the optimum.
 A sparse scan finds the same minimum. At cap `H`, any smaller cap has
 first-batch cost at least `K(H)`. Therefore one calculation certifies a
 whole interval of caps when their totals are at least the best feasible
-cost. Two analytical bounds can certify an interval without evaluating
-the dynamic program. The first is the all-tree bound above. For the
-second, let `r = floor(log2(floor(H/3)+1))`. A feasible first batch must
+cost. The scan uses the all-tree bound above, the binomial block-root
+bound, and a rank bound. For the rank bound, let
+`r = floor(log2(floor(H/3)+1))`. A feasible first batch must
 leave no component larger than `floor(H/3)+1`. By the noiseless
 binomial-tree lemma, fewer than `2^max(0,d-r)-1` distinct first queries
 would leave an intact copy of the binomial tree of rank at least `r+1`
-in some component. This yields a lower bound on the first cost. Both
-lower bounds are nonincreasing in the cap on the prefix trees.
+in some component. Each bound at a given cap also lower-bounds the
+optimum first cost at all smaller caps.
 
 | Depth | Exact two-batch minimum | Tripling the noiseless two-batch optimum |
 | ---: | ---: | ---: |

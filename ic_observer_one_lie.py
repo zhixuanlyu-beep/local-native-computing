@@ -4,8 +4,10 @@ from __future__ import annotations
 
 import argparse
 import json
+from fractions import Fraction
 from functools import cache
 from itertools import combinations, product
+from math import ceil
 from pathlib import Path
 
 
@@ -321,6 +323,61 @@ def _double_block_strategy(depth):
     return {'first': first, 'second': second}
 
 
+def _binomial_first_bound(depth, cap):
+    """Lower bound from the number of roots in each dyadic block partition."""
+    if cap < 9:
+        return 0
+    n = 1 << depth
+    load = cap + 3
+    leaf_limit = Fraction(cap + 2, 3)
+    root_credit = leaf_limit * load / (2 * load + leaf_limit)
+    neighbor_share = root_credit / load
+    bound = 0
+    for rank in range(depth + 1):
+        size = 1 << rank
+        if not root_credit < size < leaf_limit:
+            continue
+        rootless = size / (3 * (2 * leaf_limit - size))
+        one_root = ((1 - neighbor_share) * size - root_credit) / (3 * (leaf_limit - size))
+        residual = n * (1 - root_credit / size) / (1 + 2 * max(rootless, one_root))
+        bound = max(bound, ceil((4 * n + residual) / (cap + 1)) - 2)
+    return bound
+
+
+def _rho_interval_lower(left, right):
+    if left <= 1 or right >= Fraction(7, 3):
+        return Fraction(0)
+    penalty = max(1 / (6 * left - 3), (2 - left) / (7 * (left - 1)))
+    return (1 - 3 * right / 7) / (1 + 2 * penalty)
+
+
+def binomial_asymptotic_certificate():
+    """Check the parity-specific leading constants with exact rational arithmetic."""
+    grid = 2048
+    rows = []
+    for parity, left, right, claim in (
+        (0, Fraction(3, 2), Fraction(3), Fraction(827, 200)),
+        (1, Fraction(2), Fraction(4), Fraction(287, 50)),
+    ):
+        ratio = 1 << parity
+        boundary = min(left + 4 * ratio / left, right + 4 * ratio / right)
+        if not left**2 <= 4 * ratio <= right**2 or boundary < claim:
+            raise ValueError('universal lower bound fails to cover caps outside the grid')
+        margin = boundary - claim
+        start, stop = int(grid * left), int(grid * right)
+        for i in range(start, stop):
+            low, high = Fraction(i, grid), Fraction(i + 1, grid)
+            residual = max(_rho_interval_lower(low * factor, high * factor)
+                           for factor in (Fraction(1, 3), Fraction(2, 3), Fraction(4, 3)))
+            margin = min(margin, low + ratio * (4 + residual) / high - claim)
+        if margin < 0:
+            raise ValueError(f'asymptotic interval certificate fails for parity {parity}')
+        rows.append({'depth_parity': parity, 'lower_bound_per_2_to_floor_half_depth': str(claim),
+                     'first_grid_index': start, 'last_grid_index': stop,
+                     'interval_count': stop - start, 'least_verified_margin': str(margin)})
+    return {'mesh_denominator': grid, 'rows': rows}
+
+
 def _first_lower_bounds(depth, cap):
     n = 1 << depth
     # The noiseless hard branch survives every support of smaller size.
@@ -334,7 +391,7 @@ def _first_lower_bounds(depth, cap):
         mass_bound = 2 * (n - 1) - n // 2
     else:
         mass_bound = (4 * n + cap) // (cap + 1) - 2
-    return rank_bound, max(0, mass_bound)
+    return rank_bound, max(0, mass_bound), _binomial_first_bound(depth, cap)
 
 
 def _sparse_optimum(depth):
@@ -344,13 +401,13 @@ def _sparse_optimum(depth):
     cap = upper - 1
     scans = []
     while cap >= 0:
-        rank_bound, mass_bound = _first_lower_bounds(depth, cap)
-        bound = max(rank_bound, mass_bound)
+        rank_bound, mass_bound, binomial_bound = _first_lower_bounds(depth, cap)
+        bound = max(rank_bound, mass_bound, binomial_bound)
         if cap + bound >= total:
-            # Both bounds hold for every smaller cap.
+            # The optimum first cost cannot decrease at a smaller cap.
             low = max(0, total - bound)
             scans.append({'cap': cap, 'through': low, 'rank_first_lower_bound': rank_bound,
-                          'mass_first_lower_bound': mass_bound})
+                          'mass_first_lower_bound': mass_bound, 'binomial_first_lower_bound': binomial_bound})
         else:
             first = min_first_for_tail(depth, cap)
             total = min(total, cap + first)
@@ -391,24 +448,31 @@ def audit():
         raise ValueError('the double-block witness misses a measured optimum')
     if example_cost['worst_total'] != literal[1]['minimum_total']:
         raise ValueError('the explicit depth-two witness misses the optimum')
+    checked_caps, improved_caps = 0, 0
     for full, skipped in zip(thresholds, sparse[:len(thresholds)], strict=True):
         depth = full['depth']
         if skipped['minimum_total'] != full['minimum_total']:
             raise ValueError(f'sparse and full threshold searches disagree at depth {depth}')
         for cap, first in enumerate(full['first_costs_by_second_cap']):
-            if max(_first_lower_bounds(depth, cap)) > first:
+            rank_bound, mass_bound, binomial_bound = _first_lower_bounds(depth, cap)
+            if max(rank_bound, mass_bound, binomial_bound) > first:
                 raise ValueError(f'first-batch lower bound fails at depth {depth}, cap {cap}')
+            checked_caps += 1
+            improved_caps += binomial_bound > max(rank_bound, mass_bound)
     for row in sparse:
         depth = row['depth']
         cost = check_strategy(depth, _double_block_strategy(depth))
         if cost['worst_total'] != row['double_block_total']:
             raise ValueError(f'the explicit double-block witness misses its bound at depth {depth}')
         witness_costs.append({'depth': depth, **cost})
-    return {'format': 'IC-PREFIX-ONE-LIE-AUDIT-2', 'literal': literal, 'structural': structural,
+    return {'format': 'IC-PREFIX-ONE-LIE-AUDIT-3', 'literal': literal, 'structural': structural,
             'threshold_dynamic_program': thresholds, 'depth_two_strategy': example,
             'depth_two_strategy_cost': example_cost, 'sparse_threshold_search': sparse,
             'double_block_witness_costs': witness_costs,
-            'tree_lower_bound_literal': _small_tree_bound_audit()}
+            'tree_lower_bound_literal': _small_tree_bound_audit(),
+            'binomial_finite_checks': {'exact_cap_cases': checked_caps,
+                                       'strict_gain_over_rank_and_mass_bounds': improved_caps},
+            'binomial_asymptotic_certificate': binomial_asymptotic_certificate()}
 
 
 def main():
@@ -424,6 +488,7 @@ def main():
     check.add_argument('strategy', type=Path)
     optimum = modes.add_parser('optimum')
     optimum.add_argument('depth', type=int)
+    modes.add_parser('asymptotic')
     args = parser.parse_args()
     if args.action == 'batch':
         if (args.depth < 0 or len(args.multiplicities) != (1 << args.depth) - 1
@@ -441,6 +506,8 @@ def main():
         if args.depth < 0:
             parser.error('depth must be nonnegative')
         observed = _sparse_optimum(args.depth)
+    elif args.action == 'asymptotic':
+        observed = binomial_asymptotic_certificate()
     else:
         observed = audit()
     if args.action == 'verify':

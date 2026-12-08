@@ -93,11 +93,16 @@ def check_strategy(depth, strategy):
 
 
 def _literal(depth):
-    """Find branch optima from explicit answer strings and error masks."""
     n = 1 << depth
     prefixes = tuple(first_prefixes(depth))
     words = [format(i, f'0{depth}b') for i in range(n)]
     answers = [tuple(word.startswith(prefix + '1') for prefix in prefixes) for word in words]
+    return _literal_evaluator(answers)
+
+
+def _literal_evaluator(answers):
+    """Find branch optima from explicit answer strings and error masks."""
+    n, queries = len(answers), len(answers[0])
     pairs = list(combinations(range(n), 2))
     # Independent finite search over all second-round multiplicities.
     differences = [
@@ -105,7 +110,7 @@ def _literal(depth):
         for a, b in pairs
     ]
     feasible = []
-    for counts in product(range(MAX_MULTIPLICITY + 1), repeat=len(prefixes)):
+    for counts in product(range(MAX_MULTIPLICITY + 1), repeat=queries):
         mask = 0
         for i, changes in enumerate(differences):
             distance = min(3, sum(counts[j] for j in changes))
@@ -157,6 +162,30 @@ def _literal_audit(depth):
     return {'depth': depth, 'batches_checked': (MAX_MULTIPLICITY + 1)**m,
             'literal_candidate_states': cache_stats().currsize,
             'best_second_by_first_cost': profile, 'minimum_total': best, 'optimal_first_batches': optimizers}
+
+
+def _small_tree_bound_audit():
+    # The unlabeled trees on two through five vertices, with one rooted
+    # representative per shape. Edges join each child to its listed parent.
+    trees = [(0,), (0, 1), (0, 1, 2), (0, 0, 0),
+             (0, 1, 2, 3), (0, 0, 0, 0), (0, 0, 0, 3)]
+    evidence = []
+    for parents in trees:
+        n = len(parents) + 1
+        answers = [tuple(False for _ in parents)]
+        for child, parent in enumerate(parents, 1):
+            answers.append(tuple(seen or edge == child for edge, seen in enumerate(answers[parent], 1)))
+        worst, _ = _literal_evaluator(answers)
+        optimum, boundary = 3 * (n - 1), 0
+        for first in product(range(MAX_MULTIPLICITY + 1), repeat=n - 1):
+            k, tail = sum(first), worst(first)
+            if (k + tail + 3)**2 < 16 * n or (tail >= 3 and (k + 2) * (tail + 1) < 4 * n):
+                raise ValueError(f'tree lower bound fails for parents {parents} and batch {first}')
+            boundary += tail >= 3 and (k + 2) * (tail + 1) == 4 * n
+            optimum = min(optimum, k + tail)
+        evidence.append({'parents': list(parents), 'capped_batches': (MAX_MULTIPLICITY + 1)**(n - 1),
+                         'minimum_total': optimum, 'product_bound_equalities': boundary})
+    return evidence
 
 
 def optimize_supports(depth):
@@ -228,40 +257,111 @@ def _pareto(table):
 
 def min_first_for_tail(depth, tail):
     """Least first-batch size under an absolute cap on the second batch."""
+    if depth < 0 or tail < 0:
+        raise ValueError('depth and second-batch cap must be nonnegative')
     size_limit = min(1 << depth, tail // 3 + 1)
-    open_ranks, closed_ranks = [], []
-    for rank in range(depth + 1):
+    open_previous = {size: {(1, 0): 0} for size in range(1, size_limit + 1)}
+    closed_previous = {1: [(0, 0)]}
+    # A binomial tree of the next rank joins two copies of the previous
+    # rank at their roots.
+    for _ in range(depth):
         open_at_rank, closed_at_rank = {}, {}
         for target in range(1, size_limit + 1):
             room = tail - 3 * (target - 1)
-            states = {(1, 0): 0}
-            for child in range(rank):
-                options = open_ranks[child][target].copy()
-                for size, closes in closed_ranks[child].items():
-                    for load, cost in closes:
+            previous = open_previous[target]
+            options = previous.copy()
+            for size, closes in closed_previous.items():
+                if size + 1 <= room:
+                    for load, cost in reversed(closes):
                         if load + target + 1 <= tail - 3 * (size - 1):
-                            _keep(options, (0, size + 1), cost + 1)
-                        cut = 2 if target + size - 1 <= tail else 3
-                        _keep(options, (0, 0), cost + cut)
-                merged = {}
-                for (a, load), cost in states.items():
-                    for (extra, extra_load), extra_cost in options.items():
-                        if a + extra <= target and load + extra_load <= room:
-                            _keep(merged, (a + extra, load + extra_load), cost + extra_cost)
-                states = _pareto(merged)
-                if not states:
-                    break
+                            options[0, size + 1] = cost + 1
+                            break
+                cut = 2 if target + size - 1 <= tail else 3
+                _keep(options, (0, 0), closes[-1][1] + cut)
+            merged = {}
+            for (a, load), cost in previous.items():
+                for (extra, extra_load), extra_cost in options.items():
+                    if a + extra <= target and load + extra_load <= room:
+                        _keep(merged, (a + extra, load + extra_load), cost + extra_cost)
+            states = _pareto(merged)
             open_at_rank[target] = states
-            closed_at_rank[target] = [(load, cost) for (a, load), cost in states.items() if a == target]
-        open_ranks.append(open_at_rank)
-        closed_ranks.append(closed_at_rank)
-    return min(cost for rows in closed_ranks[-1].values() for _, cost in rows)
+            closes = [(load, cost) for (a, load), cost in states.items() if a == target]
+            if closes:
+                closed_at_rank[target] = closes
+        open_previous, closed_previous = open_at_rank, closed_at_rank
+    return min(closes[-1][1] for closes in closed_previous.values())
+
+
+def _double_block_upper(depth):
+    if depth == 0:
+        return 0
+    width = (depth + 1) // 2
+    size = 1 << (depth - width)
+    return 2 * ((1 << width) - 1) + max(3 * (size - 1), 2 * size - 1)
+
+
+def _double_block_strategy(depth):
+    if depth == 0:
+        return {'first': [], 'second': {'': []}}
+    width = (depth + 1) // 2
+    first = [p for p in first_prefixes(width) for _ in range(2)]
+    tails = tuple(first_prefixes(depth - width))
+    second = {}
+    spent = {}
+    for word in range(1 << width):
+        block = format(word, f'0{width}b')
+        honest = ''.join('1' if block.startswith(p + '1') else '0' for p in first)
+        inner = [block + p for p in tails]
+        second[honest] = inner * 3
+        for i, bit in enumerate(honest):
+            flip = '0' if bit == '1' else '1'
+            corrupt = honest[:i] + flip + honest[i + 1:]
+            spent.setdefault(corrupt, [first[i]]).extend(inner)
+    second.update(spent)
+    return {'first': first, 'second': second}
+
+
+def _first_lower_bounds(depth, cap):
+    n = 1 << depth
+    # The noiseless hard branch survives every support of smaller size.
+    rank = (cap // 3 + 1).bit_length() - 1
+    rank_bound = (1 << max(0, depth - rank)) - 1
+    if cap == 0:
+        mass_bound = 3 * (n - 1)
+    elif cap == 1:
+        mass_bound = 2 * (n - 1)
+    elif cap == 2:
+        mass_bound = 2 * (n - 1) - n // 2
+    else:
+        mass_bound = (4 * n + cap) // (cap + 1) - 2
+    return rank_bound, max(0, mass_bound)
+
+
+def _sparse_optimum(depth):
+    """Minimize total while recording intervals justified by monotonicity."""
+    upper = _double_block_upper(depth)
+    total = upper
+    cap = upper - 1
+    scans = []
+    while cap >= 0:
+        rank_bound, mass_bound = _first_lower_bounds(depth, cap)
+        bound = max(rank_bound, mass_bound)
+        if cap + bound >= total:
+            # Both bounds hold for every smaller cap.
+            low = max(0, total - bound)
+            scans.append({'cap': cap, 'through': low, 'rank_first_lower_bound': rank_bound,
+                          'mass_first_lower_bound': mass_bound})
+        else:
+            first = min_first_for_tail(depth, cap)
+            total = min(total, cap + first)
+            low = max(0, total - first)
+            scans.append({'cap': cap, 'through': low, 'first_cost': first})
+        cap = low - 1
+    return {'depth': depth, 'minimum_total': total, 'double_block_total': upper, 'cap_intervals': scans}
 
 
 def _threshold_audit(depth):
-    stride = 1 << (depth // 2)
-    candidate = [2 if child % stride == 0 else 0 for child in range(1, 1 << depth)]
-    upper = sum(candidate) + continuation(candidate)
+    upper = _double_block_upper(depth)
     costs = [min_first_for_tail(depth, tail) for tail in range(upper + 1)]
     optimum = min(tail + first for tail, first in enumerate(costs))
     return {'depth': depth, 'first_costs_by_second_cap': costs, 'minimum_total': optimum,
@@ -269,12 +369,13 @@ def _threshold_audit(depth):
 
 
 def audit():
-    example = {'first': ['', ''], 'second': {'00': ['0'] * 3, '01': ['', '0', '1'],
-                                             '10': ['', '0', '1'], '11': ['1'] * 3}}
+    example = _double_block_strategy(2)
     example_cost = check_strategy(2, example)
     literal = [_literal_audit(d) for d in range(1, 4)]
     structural = [optimize_supports(d) for d in range(1, 5)]
     thresholds = [_threshold_audit(d) for d in range(1, 9)]
+    sparse = [_sparse_optimum(d) for d in range(1, 13)]
+    witness_costs = []
     for direct, derived in zip(literal, structural[:3], strict=True):
         if (direct['minimum_total'] != derived['minimum_total']
                 or sorted(direct['optimal_first_batches']) != sorted(derived['optimal_first_batches'])):
@@ -290,9 +391,24 @@ def audit():
         raise ValueError('the double-block witness misses a measured optimum')
     if example_cost['worst_total'] != literal[1]['minimum_total']:
         raise ValueError('the explicit depth-two witness misses the optimum')
-    return {'format': 'IC-PREFIX-ONE-LIE-AUDIT-1', 'literal': literal, 'structural': structural,
+    for full, skipped in zip(thresholds, sparse[:len(thresholds)], strict=True):
+        depth = full['depth']
+        if skipped['minimum_total'] != full['minimum_total']:
+            raise ValueError(f'sparse and full threshold searches disagree at depth {depth}')
+        for cap, first in enumerate(full['first_costs_by_second_cap']):
+            if max(_first_lower_bounds(depth, cap)) > first:
+                raise ValueError(f'first-batch lower bound fails at depth {depth}, cap {cap}')
+    for row in sparse:
+        depth = row['depth']
+        cost = check_strategy(depth, _double_block_strategy(depth))
+        if cost['worst_total'] != row['double_block_total']:
+            raise ValueError(f'the explicit double-block witness misses its bound at depth {depth}')
+        witness_costs.append({'depth': depth, **cost})
+    return {'format': 'IC-PREFIX-ONE-LIE-AUDIT-2', 'literal': literal, 'structural': structural,
             'threshold_dynamic_program': thresholds, 'depth_two_strategy': example,
-            'depth_two_strategy_cost': example_cost}
+            'depth_two_strategy_cost': example_cost, 'sparse_threshold_search': sparse,
+            'double_block_witness_costs': witness_costs,
+            'tree_lower_bound_literal': _small_tree_bound_audit()}
 
 
 def main():
@@ -306,6 +422,8 @@ def main():
     check = modes.add_parser('check')
     check.add_argument('depth', type=int)
     check.add_argument('strategy', type=Path)
+    optimum = modes.add_parser('optimum')
+    optimum.add_argument('depth', type=int)
     args = parser.parse_args()
     if args.action == 'batch':
         if (args.depth < 0 or len(args.multiplicities) != (1 << args.depth) - 1
@@ -319,6 +437,10 @@ def main():
             observed = check_strategy(args.depth, json.loads(args.strategy.read_text(encoding='utf-8')))
         except (OSError, ValueError) as error:
             parser.error(str(error))
+    elif args.action == 'optimum':
+        if args.depth < 0:
+            parser.error('depth must be nonnegative')
+        observed = _sparse_optimum(args.depth)
     else:
         observed = audit()
     if args.action == 'verify':

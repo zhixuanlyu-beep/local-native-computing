@@ -1314,6 +1314,21 @@ the depth-four optimum. A threshold dynamic program gives exact totals
 `3, 5, 9, 15, 23, 35, 51, 75` at depths one through eight. Querying the
 first block twice attains all eight totals and gives an upper bound at
 every depth. The scope is deterministic prefix queries, two batches, and
-one flip across both batches. Optimality of this block strategy beyond
-depth eight and implementations under native faults remain open here.
+one flip across both batches. Entry AX extends the finite optimum range.
+Implementation under native faults remains open.
 [Proof and reproduction](OBSERVER_ONE_LIE.md) · [Finite audit archive](../results/observer_one_lie.json)
+
+## AX. Universal one-flip lower bound and deeper prefix optima
+
+For any tree on `n >= 2` possible targets, deterministic edge queries
+in two batches with one adversarial flip cost at least
+`ceil(4 sqrt(n))-3` in the worst case. A family of maximum degree five
+attains the leading constant in the limit. The universal bound and the
+binomial rank bound certify skipped intervals in an exact threshold
+search. The sparse search matches the full cap profiles through depth
+eight and gives prefix-query optima `107, 155, 219, 315` at depths nine
+through twelve. The verifier decodes every target and allowed flip of
+the upper-bound strategy at all twelve depths. The gap between the
+universal asymptotic lower bound and the binomial-tree upper bound
+remains open.
+[Lower bound, tree family, and reproduction](OBSERVER_ONE_LIE.md#a-lower-bound-for-every-tree) · [Threshold certificates](../results/observer_one_lie.json)

@@ -33,7 +33,8 @@ distinguishes zero, one, two and three or more.
 
 The same formula holds for any finite tree whose vertices are the possible
 targets and whose queries test membership in one chosen side of an edge.
-The proof uses only these edge cuts.
+The proof uses only these edge cuts. Edge queries also occur in fully
+adaptive graph search with reply errors. [Dereniowski et al. on noisy graph search](https://doi.org/10.4230/OASIcs.SOSA.2019.4)
 
 ### Proof
 
@@ -80,6 +81,51 @@ weight-two edge, the two-copy reply block can be made inconsistent by flipping
 one reply. This gives a first transcript feasible for both endpoints' words,
 so their combined size minus one is attained. This proves the second term.
 
+## A lower bound for every tree
+
+For a tree with `n >= 2` possible targets, every guaranteed two-batch
+strategy costs at least $\lceil 4\sqrt n\rceil-3$ queries. This bound has
+the best leading constant among bounds that hold for all finite trees.
+
+Fix a first batch of cost `k` and a second-batch cap `H`. There are `c`
+contracted components and `a` edges of weight one between them. The
+weight-one edges form a forest with `g = c-a` connected groups. Let
+`c0` be its number of isolated components and let `n0` count the
+original vertices in those components. Every nonisolated component
+contributes its mass to a neighboring truthful branch at least once.
+Summing the truthful-branch inequalities gives
+
+$$
+4n \le (H+3)c + n_0 - 2a
+    \le (H+3)(c+c_0/3) - 2a.
+$$
+
+The second inequality uses `3(s(C)-1) <= H` for the isolated components.
+The first batch costs at least `a + 2(c-1-a) = c+g-2`, since every
+other edge of the contracted tree has weight at least two. For `H >= 3`,
+the difference between $(H+1)(c+g)$ and the last expression in the
+display is $(H-1)g-(H+3)c_0/3 \ge 0$. It follows that
+
+$$ 4n \le (H+1)(k+2). $$
+
+The arithmetic–geometric mean inequality now gives
+`k+H >= 4 sqrt(n)-3`. For `H = 0, 1, 2` all components are
+singletons. Cap zero requires three copies of every edge. Cap one needs
+two copies of every edge. At cap two, weight-one edges form a matching,
+so the first cost is at least `2(n-1) - floor(n/2)`. These three cases
+also give `k+H >= 4 sqrt(n)-3` for `n >= 2`.
+
+For sharpness of the leading constant, join `3t` center vertices in a
+path and attach three paths of `4t` new vertices to each center, for
+positive integer `t`. In the first batch query the center-path edges and
+the three attachment edges at each center once each. The first cost is
+`12t-1`, and the continuation formula gives a second-batch cap of at
+most `12t+7`. There are `3t(12t+1)` vertices. The ratio of the total to
+the square root of the number of vertices tends to four even though the
+maximum vertex degree is five. This construction applies to arbitrary
+edge queries on this tree family. The prefix problem uses the specific
+binomial trees, where a larger leading constant remains possible.
+
 ## Optimal costs and a constructive bound
 
 One batch requires exactly `3(2^d - 1)` queries. Adjacent words are separated
@@ -114,6 +160,18 @@ are nonnegative. Subtrees of each binomial rank share tables. The minimum of
 `H + K(H)` over integer caps from zero through the constructive upper bound
 is the optimum.
 
+A sparse scan finds the same minimum. At cap `H`, any smaller cap has
+first-batch cost at least `K(H)`. Therefore one calculation certifies a
+whole interval of caps when their totals are at least the best feasible
+cost. Two analytical bounds can certify an interval without evaluating
+the dynamic program. The first is the all-tree bound above. For the
+second, let `r = floor(log2(floor(H/3)+1))`. A feasible first batch must
+leave no component larger than `floor(H/3)+1`. By the noiseless
+binomial-tree lemma, fewer than `2^max(0,d-r)-1` distinct first queries
+would leave an intact copy of the binomial tree of rank at least `r+1`
+in some component. This yields a lower bound on the first cost. Both
+lower bounds are nonincreasing in the cap on the prefix trees.
+
 | Depth | Exact two-batch minimum | Tripling the noiseless two-batch optimum |
 | ---: | ---: | ---: |
 | 1 | 3 | 3 |
@@ -124,15 +182,23 @@ is the optimum.
 | 6 | 35 | 42 |
 | 7 | 51 | 66 |
 | 8 | 75 | 90 |
+| 9 | 107 | 138 |
+| 10 | 155 | 186 |
+| 11 | 219 | 282 |
+| 12 | 315 | 378 |
 
-The double-prefix strategy attains the optimum at these eight depths. Its
-optimality at greater depths is open here. The proof concerns a single flip
-of one binary reply. The archive concerns finite combinatorial costs. Native
-interaction-net costs and physical fault rates require separate experiments.
+The double-prefix strategy attains the optimum at these twelve depths. The
+all-depth conjecture is that for every `d >= 2` the optimum is
+$2(2^{\lceil d/2\rceil}-1)+3(2^{\lfloor d/2\rfloor}-1)$.
+A valid two-batch strategy below this number at any depth refutes it. The
+proofs concern a single flip of one binary reply. The archive concerns finite
+combinatorial costs. Native interaction-net costs and physical fault rates
+require separate experiments.
 
 ## Reproduction and falsification
 
-The [archive](../results/observer_one_lie.json) records three checks. A literal
+The [archive](../results/observer_one_lie.json) records the original checks
+and the deeper sparse search. A literal
 minimax solver generates binary replies with the string prefix predicate,
 enumerates zero or one flips, and minimizes second-batch length by testing
 signature distances for the remaining words. At depths one through three it
@@ -141,11 +207,18 @@ a cut-support search exhausts the supports and prunes partial assignments by
 lower bounds on their first cost plus `L`. The dynamic program checks every
 integer cap through the constructive upper bound at depths one through eight.
 Its profiles agree with the literal profiles where both run, and its minima
-agree with the cut-support search on their common depths.
+agree with the cut-support search on their common depths. The sparse search
+archives the intervals and their justifications through depth twelve. It
+agrees with the complete cap scan through depth eight. A literal check of
+the universal bound covers all 916 first batches on the seven unlabeled
+tree shapes with two through five vertices. At each prefix depth through
+twelve, an explicit upper-bound strategy is replayed for every target word
+and every allowed flip to check both uniqueness and the worst-case cost.
 
 ```sh
 python -m ic_observer_one_lie verify results/observer_one_lie.json
 python -m ic_observer_one_lie batch 2 0 2 0
+python -m ic_observer_one_lie optimum 10
 python -m ic_observer_one_lie audit rebuilt-one-lie.json
 ```
 
